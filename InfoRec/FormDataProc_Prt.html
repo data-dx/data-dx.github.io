@@ -1,132 +1,96 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>資料處理設定－進階設定</title>
-    <link rel="stylesheet" href="../css/site.css" />
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>資料處理設定－進階功能｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-  <body class="ir-page">
-    <h1>資料處理設定－進階設定</h1>
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>資料處理設定－進階功能</h1>
     <hr />
-
-    <p class="ir-lead">
-      「進階設定」工作頁，主要提供使用者在列印前將資料再次進行調整。
+    <!-- 同 FormPrinter.html 格式（ir-doc）；功能名稱、參數照 InfoRec 語言檔 TranslationsCtrl_zh-TW.ini [PRTCTRL.*]，行為照 Src/2_prt/FrmPrt.pas（AcE_LayoutText*、AcE_Annex*、AcE_NothingFollowsIfEmpty） -->
+    <p>
+      進階功能在列印前調整資料內容，例如文字太長時自動縮小字體、沒有資料時印出「以下空白」。
     </p>
 
-    <h2>功能列表</h2>
-    <table class="ir-table">
-      <thead>
-        <tr>
-          <th style="width: 8%">類別</th>
-          <th style="width: 6%">編號</th>
-          <th style="width: 22%">功能</th>
-          <th style="width: 36%">功能代碼</th>
-          <th style="width: 14%">參數一</th>
-          <th style="width: 14%">參數二</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td rowspan="6"><strong>列印前</strong></td>
-          <td>1</td>
-          <td>限制行數顯示文字</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Layout<wbr />Text<wbr />Limit<wbr />Rows
-          </td>
-          <td>行數上限</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>文字自動適配</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Layout<wbr />Text<wbr />Auto<wbr />Fit
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>文字緊密靠左排列</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Layout<wbr />Text<wbr />Compact<wbr />Left
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>文字緊密靠上排列</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Layout<wbr />Text<wbr />Compact<wbr />Top
-          </td>
-          <td>Y | 排列起點</td>
-          <td>附件名稱</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>有內容時顯示附加項目</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Annex<wbr />Show<wbr />If<wbr />Has<wbr />Value
-          </td>
-          <td>附件一</td>
-          <td>附件二</td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>無內容時顯示附加項目</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Annex<wbr />Show<wbr />If<wbr />Empty
-          </td>
-          <td>附件一</td>
-          <td>附件二</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>使用方式</h2>
+    <p class="ir-note">位置：「文件 &gt; 內容設計 &gt; 資料處理 &gt; 進階功能」。</p>
+    <p class="ir-note">新增功能：於「資料項目一覽表」點選項目，雙擊要加入的功能，或將功能拖曳到「已設定處理功能」。</p>
+    <p class="ir-note">管理功能：於「已設定處理功能」點選功能，可在「參數設定」輸入參數；雙擊功能即可刪除；拖曳可調整順序。</p>
+    <p class="ir-note">
+      備註：
+    </p>
+    <ol>
+      <li>「資料項目一覽表」可多選，一次新增或刪除多個項目的功能（刪除前會先確認）。</li>
+      <li>「附加項目」是文件上的另一個套印項目（例如「弄」「以下空白」等固定文字），參數填該項目的名稱。</li>
+      <li>縮小字體的功能最小縮到 7 號，再小就看不清楚。</li>
+    </ol>
 
     <h2>功能說明</h2>
-    <ol class="ol-l1">
+    <ol>
       <li>
-        <strong>限制行數顯示文字：</strong
-        >當資料長度無法在指定的行數完整顯示或列印時，文字會自動縮小字體以符合行數上限。
+        限制行數顯示文字：文字超過指定行數時，自動縮小字體。<br>
+        參數一「行數上限」：未填時為 2 行。<br>
+        範例：地址欄設 2 行，地址較長時字體自動縮小，仍在 2 行內印完。
       </li>
       <li>
-        <strong>文字自動適配</strong>
-        <ul>
-          <li>
-            <strong>文字長度：</strong
-            >當文字長度無法在指定範圍顯示或列印時，文字大小可以自動縮小以符合列印範圍。
-          </li>
-          <li>
-            <strong>前後字串：</strong
-            >前端及後端可以加入指定的字串（如將「100」變成「$100-」）。請注意「前置字串」參數：若輸入「-」符號，系統會自動填滿未使用的欄位。例如設有「萬、千、百、拾、個」五個欄位，當輸入「100」時，會分別顯示為「-
-            - 1 0 0」或「- - 壹 零 零」。
-          </li>
-        </ul>
+        文字自動適配：文字放不進欄位時，自動縮小字體；可在前後加上文字。已包含「直接套用」，不必另外加。<br>
+        參數一「前置字串」、參數二「附加字串」。<br>
+        範例：金額「100」，前置字串「NT$」、附加字串「元整」，印出「NT$100元整」。
       </li>
       <li>
-        <strong>文字緊密靠左排列：</strong
-        >輸入地址時，若部分欄位缺少里、巷、弄，此時「號」的相關資料會自動水平向左靠攏緊貼路名，以校正相對位置。
+        文字緊密靠左排列：本項目緊接在前一個項目後面印出，中間不留空白。<br>
+        範例：路名「中山路」後面接門牌「100號」，印成「中山路100號」。
       </li>
       <li>
-        <strong>文字緊密靠上排列：</strong
-        >用於多行排版，當上方某些行數無資料時，下方的文字會自動垂直向上緊密靠攏，消除多餘的空白行。
+        文字緊密靠上排列：直式排列的多個項目依序往上接，沒有資料的項目不佔位置。<br>
+        參數一：第一個項目填「Y」（排列起點），其他項目不填。<br>
+        參數二「附件名稱」：接在本項目下方的附加項目；本項目沒有資料時不印。<br>
+        範例：直式信封地址「中山路、10巷、5弄、3號」，沒有巷時，「5弄」直接接在「中山路」下方。
       </li>
       <li>
-        <strong>有內容時顯示附加項目：</strong
-        >例如輸入地址時含有「10」，系統偵測到有內容，於顯示或列印時就會自動代出「弄」字。
+        有內容時顯示附加項目：本項目有資料時，才印出附加項目。<br>
+        參數一「附件一」：附加項目名稱。<br>
+        範例：「弄」欄位填了「10」，才印出「弄」字；沒填就不印。
       </li>
       <li>
-        <strong>無內容時顯示附加項目：</strong
-        >例如套印手開統一發票時，若第二行以後就沒有資料，系統偵測為無內容，則在第二行自動出現「---以下空白---」。
+        無內容時顯示附加項目：本項目沒有資料時，印出附加項目；整份文件只印一次。<br>
+        參數一「附件一」、參數二「附件二」：附加項目名稱。<br>
+        範例：「備註」沒有資料時，印出事先放好的「無」字。
+      </li>
+      <li>
+        以下空白（第一個空欄位印一次）：明細欄位都加上這個功能，第一個沒有資料的欄位印出「以下空白」，後面的空欄位不印。<br>
+        參數一：要印的文字，未填時依介面語言印「以下空白」。<br>
+        範例：發票明細「品名2」～「品名7」都加上，只填 3 筆時，「品名4」印出「以下空白」。明細項目要依由上到下的順序排列。
       </li>
     </ol>
-  </body>
+
+    <figure>
+      <img class="winimg" src="images/FormDataProc_Prt.png" alt="資料處理設定－進階功能工作頁">
+      <figcaption class="TACenter">資料處理設定－進階功能工作頁</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>

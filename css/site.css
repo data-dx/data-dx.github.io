@@ -275,6 +275,45 @@ body{
   font-size: 1.25rem;
   margin-right: .2em;
 }
+/* 大綱：h2 大節 → h3 第一層（不編號）→ ol 第二層（編號）。h3 比 h2 小、比內文略大，只調間距 */
+.ir-page.ir-doc h3{
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.1rem 0 .25rem;
+  line-height: 1.35;
+}
+.ir-page.ir-doc h2 + h3{
+  margin-top: .4rem;
+}
+/* 更下層：h3 底下還要分小節用 h4（不編號，與內文同大小、粗體）；不使用 h5 以下 */
+.ir-page.ir-doc h4{
+  font-size: 1rem;
+  font-weight: 700;
+  margin: .8rem 0 .2rem;
+  line-height: 1.35;
+}
+.ir-page.ir-doc h3 + h4{
+  margin-top: .3rem;
+}
+/* 清單第二層 ol（1. 2. 3.）之下的第三層 ol 用 (1) (2) (3)；清單最多三層 */
+.ir-page.ir-doc ol ol{
+  list-style: none;
+  counter-reset: ir-sub;
+  margin: .1rem 0 .2rem;
+  padding-left: 2.2em;
+}
+.ir-page.ir-doc ol ol > li{
+  counter-increment: ir-sub;
+  position: relative;
+}
+.ir-page.ir-doc ol ol > li::before{
+  content: "(" counter(ir-sub) ")";
+  position: absolute;
+  left: -2.2em;
+  width: 2em;
+  text-align: right;
+  padding-right: .3em;
+}
 
 /* 引導段落（ir-lead）不縮排、稍淡 */
 .ir-page .ir-lead{
@@ -603,6 +642,7 @@ body.ir-focus #footerBlock{
   .ir-page h1,
   .ir-page h2,
   .ir-page h3,
+  .ir-page h4,
   .ir-page .ir-lead{
     color: rgba(230,232,238,.92) !important;
   }
