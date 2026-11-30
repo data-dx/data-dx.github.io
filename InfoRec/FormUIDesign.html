@@ -1,80 +1,80 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>輸入介面設計｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>輸入介面設計｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-  </head>
-
-  <body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
     <h1>輸入介面設計</h1>
     <hr />
-
+    <!-- 同 FormDataProc_Prt.html 格式（ir-doc）；名稱照 InfoRec 語言檔 Translations_zh-TW.ini [FormUIDesign]，行為照 Src/1_rec/FrmUIDesign.pas -->
     <p>
-      本頁用來設定表單的輸入欄位、處理規則、資料查詢及顯示樣式，讓資料輸入流程符合實際作業需求。
+      輸入介面設計設定文件的輸入欄位及輸入時的處理方式，例如自動帶入日期、計算稅額，讓輸入更快、更不易出錯。
     </p>
 
-    <h2>畫面功能</h2>
-    <ul class="ul-l1">
-      <li>
-        <strong>輸入欄位管理：</strong>新增、刪除、重新命名及調整欄位順序。
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; 輸入介面設計」，須先於主視窗選擇文件。</li>
+      <li>新增功能：於「輸入欄位一覽表」點選欄位，再於「輸入處理」或「資料取得」工作頁中雙擊功能，或直接拖曳到「已設定處理功能」。</li>
+      <li>管理功能：於「已設定處理功能」點選功能，可輸入參數；雙擊功能即可刪除；拖曳可調整順序。</li>
+      <li>備註：
+        <ol>
+          <li>第一次開啟時，會自動加入文件上的套印項目。</li>
+          <li>「輸入欄位一覽表」的順序就是輸入順序，拖曳可調整。</li>
+          <li>「輸入欄位一覽表」可多選，一次新增或刪除多個欄位的功能。</li>
+        </ol>
       </li>
-      <li><strong>欄位功能：</strong>查看目前欄位已套用的處理或查詢功能。</li>
-      <li>
-        <strong>輸入處理：</strong>依數值、金額、字串或日期選擇驗證與處理功能。
-      </li>
-      <li>
-        <strong>資料查詢：</strong
-        >從指定資料表加入查詢功能，協助帶入或核對資料。
-      </li>
-      <li><strong>欄位屬性：</strong>設定字型、大小、顏色、底色及對齊方式。</li>
-    </ul>
-
-    <figure>
-      <img
-        class="winimg"
-        src="images/FormUIDesign.png"
-        alt="輸入介面設計畫面"
-      />
-      <figcaption class="TACenter">輸入介面設計畫面</figcaption>
-    </figure>
-
-    <h2>基本操作</h2>
-    <ol class="ol-l1">
-      <li>在左側「輸入欄位一覽表」選取要設定的欄位。</li>
-      <li>切換右側「輸入處理」或「資料查詢」，選擇需要的功能。</li>
-      <li>雙擊功能，或將功能拖曳至「欄位功能」清單，即可套用。</li>
-      <li>在「欄位功能」清單拖曳項目可調整執行順序；雙擊項目可移除功能。</li>
-      <li>如需修改外觀，切換至「欄位屬性」完成設定。</li>
     </ol>
 
-    <h2>欄位管理</h2>
-    <ul class="ul-l1">
-      <li><strong>新增欄位：</strong>建立自訂輸入欄位，再輸入欄位名稱。</li>
-      <li><strong>刪除欄位：</strong>刪除選取欄位及其相關設定。</li>
-      <li><strong>顯示全部：</strong>列出尚未加入畫面的可用欄位。</li>
-      <li>
-        <strong>重設：</strong
-        >清除目前的輸入欄位設定。執行前請確認是否仍需保留既有處理功能。
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>輸入欄位一覽表</b>：輸入畫面上的欄位。</li>
+      <li><b>名稱、編號</b>：選取欄位的名稱（可修改）及編號；其他功能的參數以編號指定欄位。</li>
+      <li><b>新增</b>：加入不印在文件上的輸入欄位，例如只用於存檔的資料。</li>
+      <li><b>刪除</b>：刪除選取的欄位及其處理功能。</li>
+      <li><b>同步</b>：加入於「內容設計」新增、尚未加入的套印項目。</li>
+      <li><b>重設</b>：移除所有欄位並重新加入套印項目，可選擇是否保留原有的處理功能。</li>
+      <li><b>同名補齊</b>：名稱去掉結尾數字後相同的欄位視為同一組（例如「品名1」「品名2」），其他欄位照組內第一個欄位設定功能及參數，原有的功能會先刪除。</li>
+      <li><b>已設定處理功能</b>：選取欄位已加入的功能，由上而下依序執行。</li>
+      <li><b>輸入處理</b>：自動帶入、計算、日期、輸入限制等功能，詳見<a href="FormUIDesign_Proc.html">輸入處理</a>。</li>
+      <li><b>資料取得</b>：輸入代號後，自動帶入資料表中的資料，詳見<a href="FormUIDesign_Query.html">資料取得</a>。</li>
+      <li><b>下方按鈕</b>：
+        <ol>
+          <li>「資料取得」：設定可查詢的資料表及要帶入的欄位。</li>
+          <li>「紀錄儲存」：設定列印紀錄的存檔方式。</li>
+          <li>「紀錄顯示」：設定列印紀錄在主視窗顯示的欄位。</li>
+          <li>「輸入版面」：調整輸入欄位在畫面上的位置。</li>
+        </ol>
       </li>
-    </ul>
+    </ol>
 
-    <h2>進階設定</h2>
-    <p>
-      畫面下方可進入「查詢設計」、「記錄存檔」、「紀錄顯示」及「介面設計」，分別設定查詢條件、存檔方式、紀錄顯示規則與欄位位置。
-    </p>
+    <figure>
+      <img class="winimg" src="images/FormUIDesign.png" alt="輸入介面設計視窗">
+      <figcaption class="TACenter">輸入介面設計視窗</figcaption>
+    </figure>
+  </main>
 
-    <h2>操作提醒</h2>
-    <ul class="ul-l1">
-      <li>功能執行順序會影響處理結果，調整後請實際測試輸入流程。</li>
-      <li>刪除欄位或重設會影響既有設定，請先確認提示訊息再執行。</li>
-    </ul>
-  </body>
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>

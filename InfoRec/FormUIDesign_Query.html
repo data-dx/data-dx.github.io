@@ -1,63 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>輸入管理設計－資料取得｜InfoRec</title>
+  <title>輸入介面設計－資料取得｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>輸入介面設計－資料取得</h1>
+    <hr />
+    <!-- 同 FormDataProc_Prt.html 格式（ir-doc）；名稱照 InfoRec 語言檔 Translations_zh-TW.ini [FormUIDesign]、[FormQueryDesign]，行為照 Src/1_rec/FrmUIDesign.pas（AcLBSQL*）、Src/0_pub/FrmKeyinLib.pas（ACSQL） -->
+    <p>
+      資料取得在輸入代號後，自動從資料表帶入相關資料，例如輸入客戶代號帶出名稱、地址，不用重複輸入。
+    </p>
 
-  <h1>輸入管理設計－資料取得</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; 輸入介面設計 &gt; 資料取得」。</li>
+      <li>設定查詢：按視窗下方「資料取得」，設定資料表、查詢欄位及要帶入的輸入欄位。</li>
+      <li>新增功能：於「輸入欄位一覽表」點選代號欄位，於「資料表」點選資料表，再於「查詢功能」雙擊功能，或直接拖曳到「已設定處理功能」。</li>
+      <li>備註：
+        <ol>
+          <li>「資料表」只列出這份文件已設定查詢的資料表。</li>
+          <li>離開代號欄位時帶入資料；查無資料時，清空要帶入的欄位。</li>
+          <li>代號的英文大小寫不同，也可以找到資料。</li>
+        </ol>
+      </li>
+    </ol>
 
-  <p>
-    資料查詢功能可由套印者自行設計，因此每個使用者、每一種文件可使用的查詢能力可能都不同。
-    若需要設定「引用功能」，請先進入
-    <strong>引用設定</strong> 工作頁。
-  </p>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>資料表</b>：這份文件已設定查詢的資料表，例如客戶資料「CUSTOMER」。</li>
+      <li>
+        <b>查詢功能</b>：所選資料表的查詢功能，名稱為設定查詢時輸入的「功能描述」。<br>
+        範例說明：支票的「收票人代號」加上「以收票人代號查詢」，輸入代號後，自動帶入收票人名稱。
+      </li>
+    </ol>
 
-  <figure>
-    <img class="winimg" src="images/FormUIDesign_DataQuery.png" alt="資料查詢工作頁">
-    <figcaption class="TACenter">資料查詢工作頁</figcaption>
-  </figure>
+    <figure>
+      <img class="winimg" src="images/FormUIDesign_DataQuery.png" alt="輸入介面設計－資料取得工作頁">
+      <figcaption class="TACenter">輸入介面設計－資料取得工作頁</figcaption>
+    </figure>
+  </main>
 
-  <h2>資料查詢功能一覽</h2>
-
-  <table>
-    <tbody>
-      <tr class="trtitle">
-        <th>類別</th>
-        <th>編號</th>
-        <th>功能</th>
-        <th>說明</th>
-      </tr>
-
-      <tr>
-        <td><strong>ACCOUNT</strong></td>
-        <td class="TACenter">1</td>
-        <td></td>
-        <td>未設定</td>
-      </tr>
-
-      <tr>
-        <td rowspan="2"><strong>CUSTOMER</strong></td>
-        <td class="TACenter">2</td>
-        <td>以收票人代號查詢</td>
-        <td>輸入代號即可查詢相關資料。</td>
-      </tr>
-
-      <tr>
-        <td class="TACenter">3</td>
-        <td>以收票人名稱查詢</td>
-        <td>輸入名稱後查詢客戶資料，可搭配「關鍵字查詢客戶名稱」功能加速輸入。</td>
-      </tr>
-    </tbody>
-  </table>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>

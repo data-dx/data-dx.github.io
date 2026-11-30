@@ -1,419 +1,170 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>資料處理設定－資料處理</title>
-    <link rel="stylesheet" href="../css/site.css" />
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>資料處理設定－處理功能｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-  <body class="ir-page">
-    <h1>資料處理設定－資料處理</h1>
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>資料處理設定－處理功能</h1>
     <hr />
-
+    <!-- 同 FormDataProc_Prt.html 格式（ir-doc）；功能名稱、參數照 InfoRec 語言檔 TranslationsCtrl_zh-TW.ini [DATACTRL.*]（「類型」清單以範例當名稱），行為照 Src/0_pub/FrmCtrlLib.pas、FrmDataDPLib.pas -->
     <p>
-      「資料處理」工作頁，主要是對資料進行轉換或分配，以產生符合文件需要的格式。
+      處理功能將輸入的資料轉成文件需要的格式，例如日期拆成年、月、日，金額轉成中文大寫。
     </p>
 
-    <h2>功能列表</h2>
-    <table class="ir-table">
-      <thead>
-        <tr>
-          <th>類別</th>
-          <th>編號</th>
-          <th>功能</th>
-          <th>功能代碼</th>
-          <th>參數一</th>
-          <th>參數二</th>
-          <th>參數三</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td rowspan="5"><strong>日期</strong></td>
-          <td>1</td>
-          <td>每月一張</td>
-          <td class="ir-code-cell">
-            AcMonthly<wbr />One<wbr />Per<wbr />Month
-          </td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>西元日期格式化</td>
-          <td class="ir-code-cell">AcDate<wbr />Symbol<wbr />AD</td>
-          <td>分隔符號 1</td>
-          <td>分隔符號 2</td>
-          <td>日</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>西元日期拆分</td>
-          <td class="ir-code-cell">AcDate<wbr />Split<wbr />AD</td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>臺灣日期格式化</td>
-          <td class="ir-code-cell">AcDate<wbr />Symbol<wbr />TW</td>
-          <td>分隔符號 1</td>
-          <td>分隔符號 2</td>
-          <td>日</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>臺灣日期拆分</td>
-          <td class="ir-code-cell">AcDate<wbr />Split<wbr />TW</td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td rowspan="13"><strong>數字</strong></td>
-          <td>1</td>
-          <td>數字千分位格式化</td>
-          <td class="ir-code-cell">AcNumber<wbr />Format<wbr />Thousands</td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td>小數位數</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>數字由左至右拆分填碼</td>
-          <td class="ir-code-cell">
-            AcDistribute<wbr />Digits<wbr />Left<wbr />To<wbr />Right
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>數字由右至左拆分填碼</td>
-          <td class="ir-code-cell">
-            AcDistribute<wbr />Digits<wbr />Right<wbr />To<wbr />Left
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>數字轉英文金額</td>
-          <td class="ir-code-cell">
-            AcCurrency<wbr />To<wbr />English<wbr />Words
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>數字轉簡體中文金額</td>
-          <td class="ir-code-cell">AcCurrency<wbr />To<wbr />CN</td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>數字轉簡體大寫拆分</td>
-          <td class="ir-code-cell">
-            AcCurrency<wbr />To<wbr />CN<wbr />Word<wbr />Split
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>數字轉香港中文金額</td>
-          <td class="ir-code-cell">AcCurrency<wbr />To<wbr />HK</td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>數字轉香港大寫拆分</td>
-          <td class="ir-code-cell">
-            AcCurrency<wbr />To<wbr />HK<wbr />Word<wbr />Split
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>數字轉臺灣中文金額</td>
-          <td class="ir-code-cell">AcCurrency<wbr />To<wbr />TW</td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>數字轉臺灣大寫拆分</td>
-          <td class="ir-code-cell">
-            AcCurrency<wbr />To<wbr />TW<wbr />Word<wbr />Split
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>11</td>
-          <td>臺灣大寫萬元合併拆分</td>
-          <td class="ir-code-cell">
-            AcCurrency<wbr />To<wbr />TW<wbr />Word<wbr />Split<wbr />Ex
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>12</td>
-          <td>數字轉西班牙文金額</td>
-          <td class="ir-code-cell">
-            AcCurrency<wbr />To<wbr />Spanish<wbr />Words
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>13</td>
-          <td>依間距值編號</td>
-          <td class="ir-code-cell">AcReindex<wbr />By<wbr />Step</td>
-          <td>間距值</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td rowspan="10"><strong>字串</strong></td>
-          <td>1</td>
-          <td>直接套用</td>
-          <td class="ir-code-cell">
-            AcApply<wbr />Text<wbr />With<wbr />Affix
-          </td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>取得部份字串</td>
-          <td class="ir-code-cell">AcGet<wbr />Text<wbr />Part</td>
-          <td>由左往右</td>
-          <td>由右往左</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>字串逐字拆分</td>
-          <td class="ir-code-cell">AcSplit<wbr />Text<wbr />By<wbr />Char</td>
-          <td>前置字串</td>
-          <td>附加字串</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>依分隔符號拆分</td>
-          <td class="ir-code-cell">AcSplit<wbr />By<wbr />Delimiter</td>
-          <td>分隔符號</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>指定字數拆分</td>
-          <td class="ir-code-cell">AcSplit<wbr />By<wbr />Length</td>
-          <td>字數</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>多選一</td>
-          <td class="ir-code-cell">
-            AcSelect<wbr />Single<wbr />Item<wbr />By<wbr />Order
-          </td>
-          <td>符號</td>
-          <td>尾值內容</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>移除尾字</td>
-          <td class="ir-code-cell">AcRemove<wbr />Last<wbr />Char</td>
-          <td>位數</td>
-          <td>符號</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>依條件移除尾字</td>
-          <td class="ir-code-cell">
-            AcRemove<wbr />Last<wbr />Char<wbr />By<wbr />Set
-          </td>
-          <td>指定範圍</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>置中補字對齊</td>
-          <td class="ir-code-cell">
-            AcCenter<wbr />Align<wbr />With<wbr />Padding
-          </td>
-          <td>最大長度（置中）</td>
-          <td>插入字串</td>
-          <td>附加字串</td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>長度不足補齊</td>
-          <td class="ir-code-cell">AcPad<wbr />To<wbr />Group<wbr />Length</td>
-          <td>長度</td>
-          <td>補碼字串</td>
-          <td></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>功能說明</h2>
-    <p>
-      請注意「前置字串」參數：若輸入「-」符號，系統會自動填滿未使用的欄位。例如設有「萬、千、百、拾、個」五個欄位，當輸入「100」時，會分別顯示為「-
-      - 1 0 0」或「- - 壹 零 零」。
-    </p>
-    <ol class="ol-l1">
-      <li>
-        日期：功能的參考日期，會呈現使用時的日期。
-        <ul>
-          <li>
-            <strong>每月一張：</strong
-            >當一次要列印多張文件但月份不能相同時使用。例如一次印 24 張支票，作為銀行借款還款使用，此時在支票的日期加上這個選項，於主頁列印時，將選取「每月一張」，並於「列印張數」輸入 24，再按列印，此時就可以依輸入的日期（第 1 張），每張日期會加上 1 個月，連續印出 24 張不同月份日期的支票。
-          </li>
-          <li>
-            <strong>西元日期格式化：</strong
-            >將西元日期轉換為指定符號格式的日期。
-          </li>
-          <li>
-            <strong>西元日期拆分：</strong
-            >將西元日期拆分為無分隔符號的年、月、日。
-          </li>
-          <li>
-            <strong>臺灣日期格式化：</strong
-            >將西元日期轉換為指定符號格式的臺灣民國日期。
-          </li>
-          <li>
-            <strong>臺灣日期拆分：</strong
-            >將西元日期拆分為無分隔符號的臺灣民國日期格式的年、月、日。
-          </li>
-        </ul>
-      </li>
-      <li>
-        數字：
-        <ul>
-          <li>
-            <strong>數字千分位格式化：</strong
-            >為數值資料加入千分位符號，並可指定前置字串如「$」或「-」、附加字串與指定的小數位數。
-          </li>
-          <li>
-            <strong>數字由左至右拆分填碼：</strong
-            >將數字依位數拆開，採取由左至右的順序填入指定的欄位，用於字串類的資料，如銀行帳號。
-          </li>
-          <li>
-            <strong>數字由右至左拆分填碼：</strong
-            >將數字依位數拆開，採取由右至左的順序填入指定欄位，用於數值類的資料，如金額。
-          </li>
-          <li>
-            <strong>數字轉英文金額：</strong
-            >將數值轉換為標準英文大寫金融金額格式，可自由搭配前置或附加字串。
-          </li>
-          <li>
-            <strong>數字轉簡體中文金額：</strong
-            >將數字資料轉換為簡體中文金額表示法（含元、角、分之單位），並支援附加項目宣告。
-          </li>
-          <li>
-            <strong>數字轉簡體大寫拆分：</strong
-            >將數值轉換為簡體中文金融大寫數字，並將字元逐一拆分以利填入對應的欄位。
-          </li>
-          <li>
-            <strong>數字轉香港中文金額：</strong
-            >將數字轉換為香港習慣之中文金額表示法，精確處理元、角、分單位轉換。
-          </li>
-          <li>
-            <strong>數字轉香港大寫拆分：</strong
-            >將數值轉換為香港習慣之繁體金融大寫數字，並進行逐字拆分填碼。
-          </li>
-          <li>
-            <strong>數字轉臺灣中文金額：</strong
-            >將數值資料轉換為臺灣習慣之中文金額格式，可自行搭配前置與附加字串。
-          </li>
-          <li>
-            <strong>數字轉臺灣大寫拆分：</strong
-            >將數字轉換為臺灣標準金融大寫數字（壹、貳、參），並自動進行逐字拆分。
-          </li>
-          <li>
-            <strong>臺灣大寫萬元合併拆分：</strong
-            >將數值轉換為臺灣金融大寫格式，並針對萬元以上或以下進行不同的合併與拆分，以對特殊文件進行套印。
-          </li>
-          <li>
-            <strong>數字轉西班牙文金額：</strong
-            >將數字轉換為標準西班牙文大寫金額格式。
-          </li>
-          <li>
-            <strong>依間距值編號：</strong
-            >讓文件列印產生流水號，例如「連續報表式標籤紙」件數為 3，此時需要 3-1、3-2、3-3 印於那 3 張標籤紙，這個功能可以分別產生 1、2、3 的內容。
-          </li>
-        </ul>
-      </li>
-      <li>
-        字串：
-        <ul>
-          <li><strong>直接套用：</strong>資料不做任何處理，直接使用。</li>
-          <li><strong>取得部份字串：</strong>依設定取得指定的資料。</li>
-          <li>
-            <strong>字串逐字拆分：</strong
-            >將資料逐字分開，以供群組成員（欄位）使用。
-          </li>
-          <li>
-            <strong>依分隔符號拆分：</strong
-            >依據指定符號（如連字號「-」）將原始字串切分（例如將電話號碼「04-12345678」拆分為區域碼與電話號碼）。
-          </li>
-          <li>
-            <strong>指定字數拆分：</strong
-            >設定固定的字數上限，當原始字串長度超過該設定值時，系統即自動將其切割成多個段落或行數。
-          </li>
-          <li>
-            <strong>多選一（依共享順序選擇）：</strong
-            >文件上面有多個選項可以選擇，依使用者輸入的數字，於該位置印出指定符號，例如文件上有 4 個選項「現金、支票、信用卡、轉帳」，當輸入 2 時，就會勾選支票。
-          </li>
-          <li><strong>移除尾字：</strong>將指定的字串去除。</li>
-          <li>
-            <strong>依條件移除尾字：</strong
-            >例如套印時，信封上面地址項目如（鄉鎮市區）已印刷完成，當資料有該字串時如「台中市」，此功能就能將「市」去除，只套印出必要的字串（台中）。
-          </li>
-          <li>
-            <strong>置中補字對齊：</strong
-            >列印信封收件人置中列印時，如果人名太短，可先告知，收件人可列印的最大字數，並將插入字串設為空白，在不超過可列印範圍長度時，會在收信人每個字的中間插入空白。
-          </li>
-          <li>
-            <strong>長度不足補齊：</strong
-            >指定目標長度，當原始資料長度不足時，可設定長度與補碼字串，此功能將在原始資料的左邊補到指定長度。
-          </li>
-        </ul>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; 內容設計 &gt; 資料處理 &gt; 處理功能」。</li>
+      <li>新增功能：於「資料項目一覽表」點選項目，再於「類別」點選日期、數字或字串，於「類型」清單中雙擊功能，或直接拖曳到「已設定處理功能」。</li>
+      <li>管理功能：於「已設定處理功能」點選功能，可在「參數設定」輸入參數；雙擊功能即可刪除；拖曳可調整順序。</li>
+      <li>備註：
+        <ol>
+          <li>「資料項目一覽表」可多選，一次新增或刪除多個項目的功能。</li>
+          <li>「類型」清單以範例表示功能，例如「1000 -&gt; 1,000」。</li>
+          <li>金額大寫只列出文件地區適用的功能；要使用其他地區的功能，請勾選「全部地區」。</li>
+        </ol>
       </li>
     </ol>
-  </body>
+
+    <h2>功能說明</h2>
+
+    <h3>日期</h3>
+    <ol>
+      <li>
+        <b>每月一張</b>：一次列印多張、每張日期依序加 1 個月。<br>
+        範例說明：一次印 24 張還款支票，於支票日期加上此功能，列印時勾選「每月一張」，並於「列印張數」輸入 24，即從輸入的日期起，每張加 1 個月印出。
+      </li>
+      <li>
+        <b>2024/7/20 --&gt; 2024-7-20</b>：西元日期加上分隔符號。<br>
+        參數：「分隔符號1」（年、月之間）、「分隔符號2」（月、日之間）、「日」（日後面的文字），分隔符號未填時預設為「-」。<br>
+        範例說明：分隔符號填「年」「月」、日填「日」，印出「2024年7月20日」。
+      </li>
+      <li><b>2026/2/1 --&gt; 2026 2 1</b>：西元日期拆成年、月、日，分別印在 3 個資料欄位。</li>
+      <li>
+        <b>2026/2/1 --&gt; 115-2-1</b>：轉成民國日期並加上分隔符號。<br>
+        參數：同「2024/7/20 --&gt; 2024-7-20」。
+      </li>
+      <li><b>2026/2/1 --&gt; 115 2 1</b>：轉成民國日期並拆成年、月、日，分別印在 3 個資料欄位。</li>
+    </ol>
+
+    <h3>數字</h3>
+    <ol>
+      <li>
+        <b>1000 -&gt; 1,000</b>：加上千分位符號。<br>
+        參數：「前置字串」、「附加字串」、「小數位數」。<br>
+        範例說明：前置字串「NT$」、附加字串「-」，「1000」印出「NT$1,000-」。
+      </li>
+      <li>
+        <b>1000 -&gt; 1 0 0 0</b>：數字由左至右逐位填入多格欄位，適用於帳號等文字資料。<br>
+        參數：「前置字串」、「附加字串」。
+      </li>
+      <li>
+        <b>1000 -&gt; &nbsp;&nbsp;&nbsp;&nbsp;1 0 0 0</b>：數字由右至左逐位填入多格欄位，適用於金額。<br>
+        參數：「前置字串」、「附加字串」。<br>
+        範例說明：支票金額有「萬、千、百、拾、元」5 格，前置字串填「-」，「100」印出「- - 1 0 0」，沒有數字的格子印「-」。
+      </li>
+      <li><b>1.23 → ONE AND 23/100 ONLY</b>：轉成英文金額大寫。</li>
+      <li><b>1.23 → 1元2角3分(简体)</b>：轉成簡體中文金額。</li>
+      <li><b>123 → 壹 贰 叁(简体)</b>：轉成簡體中文大寫，逐字填入多格欄位。</li>
+      <li><b>1.23 → 1元2角3分(香港)</b>：轉成香港中文金額。</li>
+      <li><b>123 → 壹 貳 叁(香港)</b>：轉成香港中文大寫，逐字填入多格欄位。</li>
+      <li><b>1.23 → 1元2角3分(臺灣)</b>：轉成臺灣中文金額。</li>
+      <li>
+        <b>123 → 壹 貳 參(臺灣)</b>：轉成臺灣中文大寫，逐字填入多格欄位。<br>
+        範例說明：支票金額 5 格、前置字串填「-」，「100」印出「- - 壹 零 零」。
+      </li>
+      <li><b>123456 → 壹拾貳 參 肆 伍 陸(萬元合併，臺灣)</b>：同上，但萬元以上合併印在第 1 格，適用於萬元以上只有一格的文件。</li>
+      <li><b>1.23 → UN CON 23/100 EUROS</b>：轉成西班牙文金額大寫。</li>
+      <li>
+        <b>1.23 → 金額大寫（依文件地區）</b>：依地區轉成該地區的金額大寫。<br>
+        參數：
+        <ol>
+          <li>「前置字串」、「附加字串」。</li>
+          <li>「地區代碼」：例如「TW」，未填時依文件地區。</li>
+          <li>「非金額(Y)」：填「Y」只轉數字，不加「元整」等金額用字。</li>
+        </ol>
+      </li>
+      <li>
+        <b>依間距值編號</b>：一次列印多張時，依序產生 1、2、3…的編號。<br>
+        參數：「間距值」。<br>
+        範例說明：一件貨物 3 箱、要印 3 張標籤「3-1」「3-2」「3-3」，在編號欄位加上此功能，即可依序印出 1、2、3。
+      </li>
+    </ol>
+
+    <h3>字串</h3>
+    <ol>
+      <li>
+        <b>直接套用</b>：資料不轉換，可在前後加上字串。<br>
+        參數：「前置字串」、「附加字串」。
+      </li>
+      <li>
+        <b>取得部份字串</b>：只取資料的前段或後段。<br>
+        參數：「由左往右」、「由右往左」，填要取的字數；兩者都填時，先取左邊再從中取右邊。<br>
+        範例說明：「由右往左」填 4，「0912345678」印出「5678」。
+      </li>
+      <li>
+        <b>逐字拆分</b>：資料逐字填入多格欄位。<br>
+        參數：「前置字串」、「附加字串」（加在最後一個字後面）。
+      </li>
+      <li>
+        <b>依分隔符號拆分</b>：依指定符號將資料拆開，依序填入多格欄位。<br>
+        參數：「分隔符號」。<br>
+        範例說明：分隔符號填「-」，「04-12345678」拆成「04」及「12345678」。
+      </li>
+      <li>
+        <b>指定字數拆分</b>：依固定字數將資料拆開，依序填入多格欄位。<br>
+        參數：「字數」。
+      </li>
+      <li>
+        <b>多選一(依共享順序選擇)</b>：文件上有多個選項時，依輸入的內容在對應選項印出符號。<br>
+        參數：
+        <ol>
+          <li>「符號」：要印出的符號，例如「✓」。</li>
+          <li>「尾值內容」：依輸入的最後一個字選擇，例如填「甲乙丙」，輸入「乙」選第 2 項；未填時依輸入的數字選擇。</li>
+        </ol>
+        範例說明：付款方式有「現金、支票、信用卡、轉帳」4 個選項，輸入 2 時，在「支票」印出符號。
+      </li>
+      <li><b>移除尾字</b>：去掉資料的最後一個字。</li>
+      <li>
+        <b>依條件移除尾字</b>：最後一個字是指定的字時，才將它去掉。<br>
+        參數：「指定範圍」，填可去掉的字，例如「縣市」。<br>
+        範例說明：信封已印好「市」，輸入「臺中市」時印出「臺中」。
+      </li>
+      <li>
+        <b>置中補字對齊</b>：字數較少時，在字與字之間插入字串，使內容平均排滿。<br>
+        參數：「最大長度(置中)」、「插入字串」、「附加字串」。<br>
+        範例說明：信封收件人最多印 5 個字，插入字串填空白，「王小明」印出「王 小 明」並置中。
+      </li>
+      <li><b>長度不足補齊</b>：資料長度不足欄位格數時，在左邊補空白到滿格。</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDataProc_DataStr.png" alt="資料處理設定－處理功能工作頁">
+      <figcaption class="TACenter">資料處理設定－處理功能工作頁</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>

@@ -1,647 +1,265 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>輸入管理設計－輸入處理</title>
-    <link class="ir-asset" rel="stylesheet" href="../css/site.css" />
-    <script class="ir-asset" src="../js/redirect.js"></script>
-    <script class="ir-asset" src="../js/page-note.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>輸入介面設計－輸入處理｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-  <body class="ir-page">
-    <h1>輸入管理設計－輸入處理</h1>
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>輸入介面設計－輸入處理</h1>
     <hr />
+    <!-- 同 FormDataProc_Prt.html 格式（ir-doc）；類別順序、功能名稱、參數照 InfoRec 資料庫 INPUTCTRL 與語言檔 TranslationsCtrl_zh-TW.ini [INPUTCTRL.*]，行為照 Src/0_pub/FrmKeyinLib.pas -->
+    <p>
+      輸入處理在輸入資料時自動帶入、計算或檢查內容，減少重複輸入及輸入錯誤。
+    </p>
 
-    <p>「輸入處理」工作頁，於輸入過程可以提升使用者輸入的時間及體驗。</p>
-
-    <h2>功能列表</h2>
-    <table class="ir-table">
-      <thead>
-        <tr>
-          <th width="45">類別</th>
-          <th width="40">編號</th>
-          <th>功能</th>
-          <th>功能代碼</th>
-          <th width="65">參數一</th>
-          <th width="65">參數二</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- 自動加入 (9) -->
-        <tr>
-          <td rowspan="9"><strong>自動加入</strong></td>
-          <td>1</td>
-          <td>使用單位代碼</td>
-          <td class="ir-code-cell">AcE_<wbr />Apply<wbr />Owner<wbr />Code</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>使用單位名稱</td>
-          <td class="ir-code-cell">AcE_<wbr />Apply<wbr />Owner<wbr />Name</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>帶入銀行帳號</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Apply<wbr />Bank<wbr />Account
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>帶入前次資料</td>
-          <td class="ir-code-cell">AcE_<wbr />Apply<wbr />Last<wbr />Value</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>預設值</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Apply<wbr />Default<wbr />Value
-          </td>
-          <td>預設值</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>取用已登錄流水號</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Apply<wbr />Registered<wbr />Serial
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>產生西元日期流水號</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Generate<wbr />Date<wbr />Serial<wbr />AD
-          </td>
-          <td>序號長度</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>產生自訂流水號</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Generate<wbr />Custom<wbr />Serial
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>空白時帶入指定欄位資料</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Apply<wbr />Value<wbr />From<wbr />Field<wbr />If<wbr />Empty
-          </td>
-          <td>欄位編號</td>
-          <td></td>
-        </tr>
-
-        <!-- 計算功能 (7) -->
-        <tr>
-          <td rowspan="7"><strong>計算功能</strong></td>
-          <td>1</td>
-          <td>前段欄位金額合計</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Sum<wbr />Previous<wbr />Fields
-          </td>
-          <td>欄位數量</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>計算公式</td>
-          <td class="ir-code-cell">AcE_<wbr />Calc<wbr />Formula</td>
-          <td>計算式</td>
-          <td>小數位數</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>次數計算</td>
-          <td class="ir-code-cell">AcE_<wbr />Calc<wbr />By<wbr />Count</td>
-          <td>指定欄位計算</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>計算稅額（未稅）</td>
-          <td class="ir-code-cell">AcE_<wbr />Without<wbr />VAT</td>
-          <td>稅率</td>
-          <td>小數位數</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>計算稅額（含稅）</td>
-          <td class="ir-code-cell">AcE_<wbr />Include<wbr />VAT</td>
-          <td>稅率</td>
-          <td>小數位數</td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>四捨五入</td>
-          <td class="ir-code-cell">AcE_<wbr />Apply<wbr />Rounding</td>
-          <td>小數位數</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>小數位數</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Set<wbr />Decimal<wbr />Places
-          </td>
-          <td>小數位數</td>
-          <td></td>
-        </tr>
-
-        <!-- 日期 (4) -->
-        <tr>
-          <td rowspan="4"><strong>日期</strong></td>
-          <td>1</td>
-          <td>免輸入分隔符號轉西元日期</td>
-          <td class="ir-code-cell">AcX_<wbr />Normalize<wbr />Date<wbr />AD</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>免輸入分隔符號轉臺灣日期</td>
-          <td class="ir-code-cell">AcX_<wbr />Normalize<wbr />Date<wbr />TW</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>自動填入日期</td>
-          <td class="ir-code-cell">AcE_<wbr />Auto<wbr />Add<wbr />Date</td>
-          <td>月調整值</td>
-          <td>日調整值</td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>自動填入時間</td>
-          <td class="ir-code-cell">AcE_<wbr />Auto<wbr />Add<wbr />Time</td>
-          <td></td>
-          <td></td>
-        </tr>
-
-        <!-- 進階處理 (10) -->
-        <tr>
-          <td rowspan="10"><strong>進階處理</strong></td>
-          <td>1</td>
-          <td>超過字數自動換行</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Wrap<wbr />Text<wbr />By<wbr />Length
-          </td>
-          <td>分割</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>關鍵字查詢</td>
-          <td class="ir-code-cell">AcC_<wbr />Find<wbr />By<wbr />Keyword</td>
-          <td>TABLE</td>
-          <td>Field</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>依客戶名稱關鍵字查詢</td>
-          <td class="ir-code-cell">
-            AcC_<wbr />Find<wbr />Customer<wbr />By<wbr />Name
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>查詢客戶代碼</td>
-          <td class="ir-code-cell">
-            AcC_<wbr />Find<wbr />Customer<wbr />By<wbr />Code
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>轉為半形文字</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Convert<wbr />To<wbr />Half<wbr />Width
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>轉為全形文字</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Convert<wbr />To<wbr />Full<wbr />Width
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>補齊文字（進入時）</td>
-          <td class="ir-code-cell">
-            AcE_<wbr />Pad<wbr />String<wbr />On<wbr />Enter
-          </td>
-          <td>長度</td>
-          <td>左 0 右 1</td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>補齊文字（離開時）</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Pad<wbr />String<wbr />On<wbr />Exit
-          </td>
-          <td>長度</td>
-          <td>左 0 右 1</td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>轉為固定文字</td>
-          <td class="ir-code-cell">
-            AcC_<wbr />Replace<wbr />With<wbr />Fixed<wbr />Text
-          </td>
-          <td>符號</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>設定列印張數</td>
-          <td class="ir-code-cell">AcX_<wbr />Set<wbr />Print<wbr />Copies</td>
-          <td></td>
-          <td></td>
-        </tr>
-
-        <!-- 輸入限制 (4) -->
-        <tr>
-          <td rowspan="4"><strong>輸入限制</strong></td>
-          <td>1</td>
-          <td>二選一輸入</td>
-          <td class="ir-code-cell">AcX_<wbr />Select<wbr />One<wbr />Input</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>未輸入就跳過指定欄位數量</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Skip<wbr />Field<wbr />When<wbr />Empty
-          </td>
-          <td>幾個欄位</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>未輸入就跳至指定欄位編號</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Jump<wbr />To<wbr />Field<wbr />When<wbr />Empty
-          </td>
-          <td>欄位編號</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>切換欄位群組編輯模式</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Toggle<wbr />Editable<wbr />Groups
-          </td>
-          <td>第 1 組</td>
-          <td>第 2 組</td>
-        </tr>
-
-        <!-- 欄位屬性 (10) -->
-        <tr>
-          <td rowspan="10"><strong>欄位屬性</strong></td>
-          <td>1</td>
-          <td>英文以小寫呈現</td>
-          <td class="ir-code-cell">
-            AcP_<wbr />Lower<wbr />Case<wbr />English
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>英文以大寫呈現</td>
-          <td class="ir-code-cell">
-            AcP_<wbr />Upper<wbr />Case<wbr />English
-          </td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>限定輸入數字</td>
-          <td class="ir-code-cell">AcP_<wbr />Validate<wbr />Number</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>限制輸入長度</td>
-          <td class="ir-code-cell">
-            AcP_<wbr />Limit<wbr />Input<wbr />Length
-          </td>
-          <td>長度</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>輸入_檢查按鈕</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Input<wbr />Toggle<wbr />Check
-          </td>
-          <td>指定符號</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>輸入_單選按鍵</td>
-          <td class="ir-code-cell">
-            AcX_<wbr />Input<wbr />Select<wbr />Single
-          </td>
-          <td>指定符號</td>
-          <td>成員編號</td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>密碼遮蔽</td>
-          <td class="ir-code-cell">AcP_<wbr />Set<wbr />Password<wbr />Mask</td>
-          <td>指定符號</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>唯讀</td>
-          <td class="ir-code-cell">AcP_<wbr />Set<wbr />Read<wbr />Only</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>滑鼠單擊_檢查按鈕</td>
-          <td class="ir-code-cell">
-            AcK_<wbr />Mouse<wbr />Toggle<wbr />Check
-          </td>
-          <td>指定符號</td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>滑鼠單擊_單選按鈕</td>
-          <td class="ir-code-cell">
-            AcK_<wbr />Mouse<wbr />Select<wbr />Single
-          </td>
-          <td>指定符號</td>
-          <td>成員編號</td>
-        </tr>
-
-        <!-- 元件組 (3) -->
-        <tr>
-          <td rowspan="3"><strong>元件組</strong></td>
-          <td>1</td>
-          <td>下拉式選單</td>
-          <td class="ir-code-cell">AcV_<wbr />Drop<wbr />Down<wbr />List</td>
-          <td>取序號 0 取值 1</td>
-          <td>檔案來源</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>多行文字</td>
-          <td class="ir-code-cell">AcV_<wbr />Memo</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>圖片顯示</td>
-          <td class="ir-code-cell">AcV_<wbr />Insert<wbr />Image</td>
-          <td></td>
-          <td></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>功能說明</h2>
-    <ol class="ol-l1">
-      <li>
-        自動加入：
-        <ul>
-          <li>
-            <strong>使用單位代碼：</strong
-            >自動加入填寫文件時，所需的填寫人代碼。
-          </li>
-          <li>
-            <strong>使用單位名稱：</strong>自動填入填寫文件時所需的填寫人名稱。
-          </li>
-          <li>
-            <strong>帶入銀行帳號：</strong
-            >自動帶入填寫文件時，所需的填寫人銀行帳號。
-          </li>
-          <li>
-            <strong>帶入前次資料：</strong
-            >於輸入第2筆開始，會自動帶入前1次輸入的資料。
-          </li>
-          <li><strong>預設值：</strong>自動填入指定的預設值內容。</li>
-          <li>
-            <strong>取用已登錄流水號：</strong
-            >直接取用此文件最早登錄且屬性為「未使用」已登錄的文件編號。
-          </li>
-          <li>
-            <strong>產生西元日期流水號：</strong
-            >以依當日的西元日期加上流水號，自動生成不重複流水號。
-          </li>
-          <li>
-            <strong>產生自訂流水號：</strong
-            >當第一筆編號輸入完成後，系統即依該自訂的編碼規則與格式，自動生成不重複流水號。
-          </li>
-          <li>
-            <strong>空白時帶入指定欄位資料：</strong>當本欄位未輸入 any
-            內容時，自動複製指定欄位編號的資料填入。
-          </li>
-        </ul>
-      </li>
-      <li>
-        計算功能：欄位代為3碼，@ + 2碼的流水號，如 @01 指定一個資料欄位，
-        <ul>
-          <li>
-            <strong>前段欄位金額合計：</strong
-            >自動加總本欄位上方指定數量欄位之金額總和。
-          </li>
-          <li><strong>計算公式：</strong>依設定之數學計算式進行即時運算。</li>
-          <li>
-            <strong>次數計算：</strong
-            >針對此文件指定欄位，有填入資料的數量，進行次數累計計算。
-          </li>
-          <li>
-            <strong>計算稅額（未稅）：</strong
-            >依指定稅率與小數位數，反推並計算未稅金額之稅額。
-          </li>
-          <li>
-            <strong>計算稅額（含稅）：</strong
-            >依指定稅率與小數位數，計算含稅總額之應納稅額。
-          </li>
-          <li>
-            <strong>四捨五入：</strong>將欄位數值四捨五入，可以設定小數位數。
-          </li>
-          <li>
-            <strong>小數位數：</strong
-            >強制限制並格式化數值資料之小數呈現位數，以供於顯示或列印使用。
-          </li>
-        </ul>
-      </li>
-      <li>
-        日期：
-        <ul>
-          <li>
-            <strong>免輸入分隔符號轉西元日期：</strong
-            >使用者直接輸入純數字時（如 20260714 或
-            1150714），自動轉換並標準化為西元日期格式 2026/7/14。
-          </li>
-          <li>
-            <strong>免輸入分隔符號轉臺灣日期：</strong>輸入純數字時（如 20260714
-            或 1150714），自動標準化轉換為臺灣民國日期格式 115/7/4。
-          </li>
-          <li>
-            <strong>自動填入日期：</strong
-            >自動帶入當前日期，並支援指定月份與日期調整值（加減天數）。
-          </li>
-          <li><strong>自動填入時間：</strong>自動帶入當前系統標準時間。</li>
-        </ul>
-      </li>
-      <li>
-        進階處理：
-        <ul>
-          <li>
-            <strong>超過字數自動換行：</strong
-            >偵測欄位內文字長度，超出設定限制時自動執行換行切割。用於長文字型的字串。
-          </li>
-          <li>
-            <strong>關鍵字查詢：</strong
-            >關聯指定的資料表、欄位，實作關鍵字查詢、取值與焦點轉移。
-          </li>
-          <li>
-            <strong>依客戶名稱關鍵字查詢：</strong
-            >專用於客戶管理，透過名稱關鍵字取得客戶相關資料。
-          </li>
-          <li>
-            <strong>查詢客戶代碼：</strong
-            >直接依客戶代碼於快速載入關聯的客戶資料。
-          </li>
-          <li>
-            <strong>轉為半形文字：</strong
-            >於離開該欄位時，將輸入的英文字、標點等全形字元轉換為標準半形字元。
-          </li>
-          <li>
-            <strong>轉為全形文字：</strong
-            >自動將輸入的半形字元轉換為標準全形文字。
-          </li>
-          <li>
-            <strong>補齊文字（進入時）：</strong
-            >游標進入欄位時，依設定長度與對齊方向自動在左側或右側補碼。
-          </li>
-          <li>
-            <strong>補齊文字（離開時）：</strong
-            >游標離開欄位時，依設定長度在指定側自動補齊字元（如補 0）。
-          </li>
-          <li>
-            <strong>轉為固定文字：</strong
-            >強制將輸入內容替換為指定的固定符號或字串。
-          </li>
-          <li>
-            <strong>設定列印張數：</strong>設定該資料列印時的預設輸出份數。
-          </li>
-        </ul>
-      </li>
-      <li>
-        輸入限制：
-        <ul>
-          <li>
-            <strong>二選一輸入：</strong
-            >設定特定兩個欄位之間互斥，僅能擇一輸入。
-          </li>
-          <li>
-            <strong>未輸入就跳過指定欄位數量：</strong
-            >當本欄位為空白時，自動略過隨後指定數量的欄位。例如第 2
-            筆未輸入，就直接移至總計欄位。
-          </li>
-          <li>
-            <strong>未輸入就跳至指定欄位編號：</strong
-            >當本欄位空白時，焦點自動跳轉至指定編號的目標欄位。
-          </li>
-          <li>
-            <strong>切換欄位群組編輯模式：</strong
-            >依輸入值切換可編輯的欄位群組（共 4 組，第 1 組至第 4 組）。
-          </li>
-        </ul>
-      </li>
-      <li>
-        欄位屬性：
-        <ul>
-          <li>
-            <strong>英文以小寫呈現：</strong
-            >強制將所有輸入的英文字母轉換為小寫顯示。
-          </li>
-          <li>
-            <strong>英文以大寫呈現：</strong
-            >強制將所有輸入的英文字母轉換為大寫顯示。
-          </li>
-          <li>
-            <strong>限定輸入數字：</strong
-            >嚴格限制欄位僅能輸入數值，阻擋非數字字元。
-          </li>
-          <li>
-            <strong>限制輸入長度：</strong
-            >限制該欄位最大可允許輸入之字元長度上限。
-          </li>
-          <li>
-            <strong>輸入_檢查按鈕：</strong
-            >提供可點擊的核取按鈕，依輸入填入指定符號。
-          </li>
-          <li>
-            <strong>輸入_單選按鍵：</strong
-            >提供單選按鍵機制，於輸入符合條件時選取對應成員。
-          </li>
-          <li>
-            <strong>密碼遮蔽：</strong>以指定的屏蔽符號（如
-            *）隱藏真實輸入文字以資保護。
-          </li>
-          <li><strong>唯讀：</strong>鎖定該欄位內容，僅供閱讀禁止修改。</li>
-          <li>
-            <strong>滑鼠單擊_檢查按鈕：</strong>支援滑鼠單擊事件，可以多選欄位。
-          </li>
-          <li>
-            <strong>滑鼠單擊_單選按鈕：</strong>支援滑鼠單擊事件，擇一選取欄位。
-          </li>
-        </ul>
-      </li>
-      <li>
-        元件組：
-        <ul>
-          <li>
-            <strong>下拉式選單：</strong
-            >建立下拉選單，並支援指定取序號或取值模式，資料來源可為外部檔案。
-          </li>
-          <li>
-            <strong>多行文字：</strong
-            >設定欄位為多行編輯區域，可用於輸入長篇文字或多行紀錄。
-          </li>
-          <li><strong>圖片顯示：</strong>欄位可呈現圖案類的資料。</li>
-        </ul>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; 輸入介面設計 &gt; 輸入處理」。</li>
+      <li>新增功能：於「輸入欄位一覽表」點選欄位，再於「輸入類型」點選類別，於「處理功能」清單中雙擊功能，或直接拖曳到「已設定處理功能」。</li>
+      <li>管理功能：於「已設定處理功能」點選功能，可輸入參數；雙擊功能即可刪除；拖曳可調整順序。</li>
+      <li>備註：
+        <ol>
+          <li>「輸入欄位一覽表」可多選，一次新增或刪除多個欄位的功能。</li>
+          <li>參數要指定其他欄位時，填欄位編號（見「輸入欄位一覽表」的「編號」）；之後調整欄位順序，仍會指向同一個欄位。</li>
+        </ol>
       </li>
     </ol>
-  </body>
+
+    <h2>功能說明</h2>
+
+    <h3>自動加入</h3>
+    <ol>
+      <li><b>使用單位代碼</b>：欄位空白時，帶入資料擁有者的代碼。</li>
+      <li><b>使用單位名稱</b>：欄位空白時，帶入資料擁有者的名稱。</li>
+      <li><b>帶入銀行帳號</b>：帶入資料擁有者在該銀行的帳號。</li>
+      <li><b>帶入前次資料</b>：帶入上一筆輸入的內容。</li>
+      <li>
+        <b>預設值</b>：欄位空白時，帶入指定的內容。<br>
+        參數：「預設值」。
+      </li>
+      <li><b>取用已登錄流水號</b>：帶入「文件領用登錄」中最早登錄、尚未使用的文件編號。</li>
+      <li>
+        <b>產生西元日期流水號</b>：以當天的西元日期加上流水號，產生不重複的編號。<br>
+        參數：「序號長度」，未填時為 4 碼。<br>
+        範例說明：序號長度填 3，當天第 1 筆為「20261130001」。
+      </li>
+      <li><b>產生自訂流水號</b>：第一筆輸入編號後，每次列印自動加 1，可包含英文字母，例如「A0099」的下一號為「A0100」。</li>
+      <li>
+        <b>空白時帶入指定欄位資料</b>：欄位空白時，帶入指定欄位的內容。<br>
+        參數：「欄位編號」。
+      </li>
+      <li>
+        <b>離開時複製到指定欄位</b>：離開欄位時，將內容複製到指定欄位。<br>
+        參數：「欄位編號」，可用逗號分隔多個欄位。
+      </li>
+      <li>
+        <b>符合指定值時複製到目的欄位</b>：本欄輸入的內容包含在「關鍵字」中時，將來源欄位的內容複製到目的欄位。<br>
+        參數：「來源欄位」（未填時為本欄）、「目的欄位」、「關鍵字」（可用「、」分隔多個）。
+      </li>
+      <li>
+        <b>指定兩欄相同時填入值</b>：兩個欄位內容相同時，於本欄填入指定符號；不同時清空。<br>
+        參數：「來源欄位1」、「來源欄位2」、「符號」（未填時為「✓」）。<br>
+        範例說明：存款憑條的收款人代號與存款人代號相同時，在「存戶本人」打勾。
+      </li>
+      <li>
+        <b>選擇人員帶入代號</b>：輸入姓名後，從人員資料帶入代號；同名時列出清單供選擇。<br>
+        參數：「代號欄位」、「單位欄位」、「分機欄位」、「Email 欄位」，填要帶入的欄位編號，空白不帶入。
+      </li>
+    </ol>
+
+    <h3>計算功能</h3>
+    <ol>
+      <li>
+        <b>前段欄位金額合計</b>：加總本欄前面指定數量欄位的金額。<br>
+        參數：「欄位數量」。<br>
+        範例說明：本欄前有 5 個金額欄位，欄位數量填 5，自動算出合計。
+      </li>
+      <li>
+        <b>計算公式</b>：依計算式算出結果。<br>
+        參數：「計算式」以「@」加 2 位數欄位編號指定欄位，例如「@01*@02」；「小數位數」。<br>
+        範例說明：數量為欄位 01、單價為欄位 02，計算式填「@01*@02」，自動算出金額。
+      </li>
+      <li>
+        <b>次數計算</b>：計算指定欄位中有輸入資料的數量。<br>
+        參數：「指定欄位計算」。
+      </li>
+      <li>
+        <b>計算稅額(未稅)</b>：以前一個欄位的未稅金額計算稅額。<br>
+        參數：「稅率」（未填時為 0.05）、「小數位數」（未填時為 0）。<br>
+        範例說明：未稅金額 1000，稅額為 50。
+      </li>
+      <li>
+        <b>計算稅額(含稅)</b>：以前一個欄位的含稅金額反推稅額。<br>
+        參數：同上。<br>
+        範例說明：含稅金額 1050，稅額為 50。
+      </li>
+      <li>
+        <b>四捨五入</b>：數值四捨五入到指定的小數位數。<br>
+        參數：「小數位數」。
+      </li>
+      <li>
+        <b>小數位數</b>：數值固定顯示指定的小數位數。<br>
+        參數：「小數位數」。
+      </li>
+    </ol>
+
+    <h3>日期</h3>
+    <ol>
+      <li>
+        <b>免輸入分隔符號轉西元日期</b>：輸入數字即可轉成西元日期。<br>
+        範例說明：輸入「20260714」或「1150714」，轉成「2026/7/14」。
+      </li>
+      <li>
+        <b>免輸入分隔符號轉臺灣日期</b>：輸入數字即可轉成民國日期。<br>
+        範例說明：輸入「20260714」或「1150714」，轉成「115/7/14」。
+      </li>
+      <li><b>組合日期</b>：文件上的年、月、日分開輸入時，組合成一個日期存檔。</li>
+      <li>
+        <b>自動填入日期</b>：欄位空白時，帶入今天的日期，可加減月數或天數。<br>
+        參數：「月調整值」、「日調整值」，可填負數。<br>
+        範例說明：月調整值填 1，帶入下個月的今天。
+      </li>
+      <li><b>自動填入時間</b>：欄位空白時，帶入現在的日期及時間。</li>
+    </ol>
+
+    <h3>進階處理</h3>
+    <ol>
+      <li>
+        <b>關鍵字查詢</b>：輸入關鍵字查詢資料表，只找到一筆時帶入資料。<br>
+        參數：於「關鍵字查詢-資源來源」選擇「資料表」、「查詢欄位」、「取值欄位」及「移至欄位」。
+      </li>
+      <li><b>依客戶名稱關鍵字查詢</b>：輸入部分客戶名稱，即可帶入客戶資料。</li>
+      <li><b>查詢客戶代碼</b>：輸入客戶代碼，帶入客戶資料。</li>
+      <li><b>設定列印張數</b>：本欄輸入的數字作為列印張數，空白時為 1 張。</li>
+      <li><b>離開時顯示列印結果</b>：離開欄位時，畫面顯示資料處理後的內容（例如千分位），存檔仍為原始輸入。</li>
+    </ol>
+
+    <h3>勾選與單選</h3>
+    <ol>
+      <li>
+        <b>輸入_檢查按鈕</b>：欄位有輸入任何內容時，改為指定符號。<br>
+        參數：「指定符號」（未填時為「✓」）。
+      </li>
+      <li>
+        <b>輸入_單選按鍵</b>：同一組選項只能選一個，選取本欄時清空同組其他欄位。<br>
+        參數：「指定符號」、「成員編號」（同組欄位的編號）。
+      </li>
+      <li>
+        <b>文件模式單選（依順序）</b>：同一組選項以點選方式單選，存檔為選項順序。<br>
+        參數：「指定符號」、「圓形外觀」。
+      </li>
+      <li>
+        <b>滑鼠單擊_檢查按鈕</b>：滑鼠點一下即打勾，再點一下取消，可多選。<br>
+        參數：「指定符號」（未填時為「✓」）。
+      </li>
+      <li>
+        <b>滑鼠單擊_單選按鈕</b>：滑鼠點一下即選取，同組只能選一個。<br>
+        參數：「指定符號」、「成員編號」。
+      </li>
+    </ol>
+
+    <h3>輸入限制</h3>
+    <ol>
+      <li><b>限定輸入數字</b>：只能輸入數字。</li>
+      <li>
+        <b>限制輸入長度</b>：限制最多可輸入的字數。<br>
+        參數：「長度」。
+      </li>
+      <li>
+        <b>切換欄位群組編輯模式</b>：依本欄輸入的 1～4，只開放對應組別的欄位，其他組的欄位鎖住並清空。<br>
+        參數：「第1組」～「第4組」，填各組的欄位編號。
+      </li>
+      <li><b>二選一輸入</b>：依輸入的 1 或 2，只顯示對應的輸入欄位。</li>
+      <li>
+        <b>未輸入就跳過指定欄位數量</b>：欄位空白時，跳過後面指定數量的欄位。<br>
+        參數：「幾個欄位」。<br>
+        範例說明：明細第 2 筆未輸入時，直接跳到合計欄位。
+      </li>
+      <li>
+        <b>未輸入就跳至指定欄位編號</b>：欄位空白時，跳到指定的欄位。<br>
+        參數：「欄位編號」。
+      </li>
+      <li>
+        <b>未輸入就跳至指定欄位（依欄位名稱）</b>：同上，以欄位名稱記住目標，前面的欄位刪除或調整順序後，仍跳到同一個欄位。<br>
+        參數：「欄位編號」。
+      </li>
+    </ol>
+
+    <h3>欄位屬性</h3>
+    <ol>
+      <li>
+        <b>密碼遮蔽</b>：以指定符號遮住輸入的內容。<br>
+        參數：「指定符號」，例如「*」。
+      </li>
+      <li><b>唯讀</b>：欄位只能查看，不能修改。</li>
+    </ol>
+
+    <h3>文字格式</h3>
+    <ol>
+      <li><b>英文以小寫呈現</b>：英文字母一律轉成小寫。</li>
+      <li><b>英文以大寫呈現</b>：英文字母一律轉成大寫。</li>
+      <li><b>轉為半型文字</b>：全形的英文、數字及標點轉成半形。</li>
+      <li><b>轉為全型文字</b>：半形的英文、數字及標點轉成全形。</li>
+      <li>
+        <b>補齊文字(進入時)</b>：進入欄位時，內容長度不足就補字到指定長度。<br>
+        參數：「長度」、「左0右1」（0 補在左邊，1 補在右邊）。
+      </li>
+      <li>
+        <b>補齊文字(離開時)</b>：離開欄位時，內容長度不足就補字到指定長度。<br>
+        參數：同上。<br>
+        範例說明：長度填 5、補在左邊，輸入「12」轉成「00012」。
+      </li>
+      <li>
+        <b>轉為固定文字</b>：欄位有輸入任何內容時，改為指定的文字。<br>
+        參數：「符號」。
+      </li>
+      <li>
+        <b>超過字數自動換行</b>：內容超過指定字數時，對半拆開，後半段移到下一個欄位。<br>
+        參數：「分割」，填字數上限。
+      </li>
+    </ol>
+
+    <h3>元件組</h3>
+    <ol>
+      <li>
+        <b>下拉式選單</b>：欄位改為下拉式選單，從選項中選擇。<br>
+        參數：
+        <ol>
+          <li>「取序號0取值1」：填 0 存選項序號，填 1 存選項文字。</li>
+          <li>選項：每行輸入一個選項後按「存檔」；也可按「取得檔案」從文字檔帶入，或按「取得群組」帶入同組項目的名稱。</li>
+        </ol>
+      </li>
+      <li><b>圖片顯示</b>：欄位改為顯示圖片。</li>
+      <li><b>多行文字</b>：欄位可輸入多行文字。</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormUIDesign_InputProc.png" alt="輸入介面設計－輸入處理工作頁">
+      <figcaption class="TACenter">輸入介面設計－輸入處理工作頁</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>
