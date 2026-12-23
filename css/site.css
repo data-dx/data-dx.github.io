@@ -142,6 +142,7 @@ body{
 .ir-main{
   flex: 1;                /* 撐滿 navbar 下方到 footer 上方 */
   display: flex;
+  min-height: 0;          /* 避免 flex 子層撐破 100vh 視窗高度 */
   padding-top: .25rem;
   padding-bottom: 0;
 }
@@ -524,13 +525,14 @@ body.ir-focus #footerBlock{
    Footer：貼底、一行
    ========================= */
 #footerBlock{
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  padding-top: .25rem !important;
+  padding-bottom: .35rem !important;
   margin-top: auto !important;
   margin-bottom: 0 !important;
-  line-height: 1 !important;
+  line-height: 1.3 !important;
   font-size: 0.9rem !important;
-  height: 1.4rem;
+  height: auto;
+  min-height: 1.8rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -706,12 +708,15 @@ body.theme-light{
 }
 
 #contentArea.ir-frame-wrap{
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   margin-bottom: .25rem;
 }
 
 #contentFrame.ir-iframe{
+  flex: 1 1 0;
   height: 100%;
   min-height: 0;
   overflow: auto;
@@ -728,7 +733,7 @@ body.theme-light{
 /* 全尺寸：讓版面變成「上面內容 + 中間 iframe + 底部 footer」 */
 html, body { height: 100%; }
 
-body.ir-page, body{
+body{
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -736,13 +741,16 @@ body.ir-page, body{
 
 /* 你的 iframe 區塊：吃滿剩餘空間 */
 #contentArea{
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
   min-height: 0;        /* 很重要：避免把 footer 擠出畫面 */
   overflow: hidden;
 }
 
 /* iframe 本體：撐滿 contentArea */
 #contentFrame{
+  flex: 1 1 0;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -756,7 +764,15 @@ footer, .ir-footer{
 }
 
 @supports (height: 100dvh){
-  body.ir-page, body{ min-height: 100dvh; }
+  body{ min-height: 100dvh; }
+}
+
+/* 內容頁（iframe 內）：高度隨內容自然撐開，避免 content-box + padding + 100vh 產生多餘垂直捲軸 */
+body.ir-page,
+body.ir-content-body{
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
 }
 
 /* =========================
