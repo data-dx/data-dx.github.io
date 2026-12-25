@@ -57,7 +57,8 @@ body{
 }
 
 .ir-hero .ir-muted{
-  font-size: .95rem;
+  font-size: 1.05rem;
+  color: rgba(0,0,0,.82);
   margin: .05rem 0 0;
 }
 
@@ -991,6 +992,9 @@ body.ir-subpage #heroBlock{
   #heroBlock.ir-hero{
     background: #0f1115 !important;
     border-color: rgba(255,255,255,.10);
+  }
+  #heroBlock.ir-hero .ir-muted{
+    color: rgba(230,232,238,.92) !important;
   }
   /* 內容頁（iframe 裡的說明頁）深色時改純色，與上方介紹接成一塊，不出現漸層接縫 */
   body.ir-page,
