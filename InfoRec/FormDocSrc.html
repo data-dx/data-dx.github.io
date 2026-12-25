@@ -1,24 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>文件來源管理｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
-  <h1>文件來源管理</h1>
-  <hr>
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件來源管理</h1>
+    <hr />
+    <!-- 同 FormDocInfo.html 格式（ir-doc）；欄位與行為照 FrmDocSrc.pas 與 Translations_zh-TW.ini [FormDocSrc] -->
+    <p>
+      本功能用於管理各領域底下的文件發行單位或來源（如銀行、機關或企業；例如臺灣金融業領域中的 <code>700</code> 代表中華郵政）。
+    </p>
 
-  <p>設定文件的來源如某個領域的金融業。例如：<code>700</code> 為中華郵政。</p>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; <a href="FormDocInfo.html">文件管理</a>」，點選「來源代號」欄位旁的「..」按鈕。</li>
+      <li>新增與修改：按「新增」按鈕（或直接點選現有列），填寫「領域代號」「來源代號」「來源名稱」等欄位後，按「存檔」完成。</li>
+      <li>查詢：於「關鍵字」輸入來源代號或名稱的部分文字，按「查詢」即可篩選（清空後按查詢可顯示全部）。</li>
+      <li>刪除：點選欲移除的來源列，按「刪除」並確認。</li>
+    </ol>
 
-  <figure id="FormDocSrc">
-    <img class="winimg" src="images/FormDocSrc.png" alt="文件來源管理視窗">
-    <figcaption>文件來源管理視窗</figcaption>
-  </figure>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>領域代號</b>：此來源所屬的<a href="FormArea.html">領域</a>代號（例如：<code>TW-FIN</code>）。</li>
+      <li><b>來源代號</b>：來源的識別代碼（例如：銀行代號 <code>004</code>、<code>700</code>）。</li>
+      <li><b>來源名稱</b>：來源的完整名稱（例如：臺灣銀行、中華郵政）。</li>
+      <li><b>來源類型</b>：標記來源的分類性質（例如：<code>BANK</code> 代表銀行）。</li>
+      <li><b>排序</b>：自訂顯示順序（選填）。</li>
+      <li><b>銀行帳號長度</b>：設定該金融機構的帳號標準位數，供帳號輸入檢核或支票作業參考（選填）。</li>
+      <li><b>備註</b>：其他補充說明（選填）。</li>
+    </ol>
+
+    <figure id="FormDocSrc">
+      <img class="winimg" src="images/FormDocSrc.png" alt="文件來源管理視窗">
+      <figcaption class="TACenter">文件來源管理視窗</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
