@@ -1,63 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>文件內容設計｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件內容設計</h1>
+    <hr />
+    <!-- 同 FormDocInfo.html 格式（ir-doc）；名稱與行為照 FrmDocDesign 與 Translations_zh-TW.ini [FormDocDesign] -->
+    <p>
+      本功能以視覺化方式設計文件上的套印項目（元件），可依需求自由加入字串或圖案元件，並直接以滑鼠拖曳位置或調整大小。
+    </p>
 
-  <h1>文件內容設計</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：於主視窗選取文件後，點選「文件 &gt; 內容設計」。</li>
+      <li>於「元件管理」加入所需的字串或圖案元件，在下方文件底圖上拖曳定位並調整大小。</li>
+      <li>於「公用區」設定元件名稱、顯示名稱與範例內容，並於「元件屬性設計」調整字型、對齊、外框或圖檔來源。</li>
+      <li>完成版面配置後，可透過上方「資料分配」與「資料處理」設定輸入資料與套印項目的對應及轉換規則。</li>
+    </ol>
 
-  <p>文件的紀錄內容可以用視覺化的方式進行客制化的設計。可以用滑鼠直接移動或調整大小；文件紀錄類型及項目多寡，可以由使用者自由發揮。</p>
-  <p>元件項目是指文件上面的存放紀綠的內容(如字串或圖案)。</p>
-      <figure>
-    <img class="winimg" src="images/FormDocDesign.png" alt="文件內容設計視窗">
-    <figcaption class="TACenter">文件內容設計視窗</figcaption>
-  </figure>
+    <h2>功能說明</h2>
 
-    <h2>支援功能：</h2>
-  <ol class="ol-l1">
-    <li>
-      <a href="FormDataAlloc.html" target="content">資料配置</a>：
-      對使用者輸入（或匯入）的資料進行處理、配置，例如將日期分配給 3 個套印項目（年、月、日）。
-    </li>
-    <li>
-      <a href="FormDataProc.html" target="content">資料處理</a>：
-      對使用者輸入（或匯入）的資料進行處理，例如將日期切割為年、月、日，或將「1000」轉為「新臺幣壹仟元整」。
-    </li>
-  </ol>
-  <br>
-  <h2>主要功能：</h2>
-  <ol class="ol-l1">
-    <li>
-      <a href="FormDocDesign_Base.html" target="content">公用區</a>：
-      <ul class="ul-l1">
-        <li>調整紀錄元件的大小及名稱，字串類型項目的的範例內容。</li>
-        <li>備註：設計支票類型文件時，將「平行線」的顯示名稱設定為「CrossedCheck」，或「禁止背書轉讓」顯示名稱設定為「Nonnegotiable」，在軟體主視窗進行輸入資料時，就能能提供「平行線」及「禁止背書轉讓」的功能選項，讓使用者不需改變「文件內容設計」，就能決定是否套印「平行線」及「禁止背書轉讓」2個項目。</li>
-      </ul>
-    </li>
+    <h3>上方按鈕</h3>
+    <ol>
+      <li><b><a href="FormDataAlloc.html">資料分配</a></b>：設定使用者輸入（或匯入）資料與各套印項目的對應關係（例如將同一個日期分配給年、月、日 3 個項目）。</li>
+      <li><b><a href="FormDataProc.html">資料處理</a></b>：設定資料轉換與列印前處理規則（例如將日期拆分為年、月、日，或將數字 <code>1000</code> 轉為「新臺幣壹仟元整」）。</li>
+    </ol>
 
-    <li>
-      <a href="FormDocDesign_Item.html" target="content">元件管理</a>：
-        管理文件中的紀錄項目，可管理字串類型或圖案類型的紀錄項目。
-      <ul class="ul-l1">
-        <li>字串類型項目：可以輸入文字、數字、符號等資料。</li>
-        <li>圖案類型項目：可以加入圖案。</li>
-      </ul>
-    </li>
+    <h3>設計區域</h3>
+    <ol>
+      <li><b><a href="FormDocDesign_Base.html">公用區</a></b>：調整底圖縮放、元件位置尺寸、名稱與字串範例內容。
+        <ol>
+          <li>設計支票類文件時，若將「平行線」的顯示名稱設為 <code>CrossedCheck</code>，或將「禁止背書轉讓」設為 <code>Nonnegotiable</code>，主視窗輸入區會自動提供對應勾選項目，使用者無須修改設計即可自由決定是否套印。</li>
+        </ol>
+      </li>
+      <li><b><a href="FormDocDesign_Item.html">元件管理</a></b>：新增、刪除或清空文件上的紀錄元件，支援字串類型（文字、數字、符號）與圖案類型，並可設定是否列印。</li>
+      <li><b><a href="FormDocDesign_attrs.html">元件屬性設計</a></b>：設定字串元件的字體、大小、顏色、外框、對齊與換行樣式，或指定圖案元件的圖檔來源，並提供格式引用與群組對齊排列工具。</li>
+    </ol>
 
-    <li>
-      <a href="FormDocDesign_attrs.html" target="content">元件屬性設計</a>：
-      對字串類的紀錄項目進行字體大小、顏色、外框等設定，或對圖案類的紀錄項目指定圖案來源。
-    </li>
-  </ol>
+    <figure id="FormDocDesign">
+      <img class="winimg" src="images/FormDocDesign.png" alt="文件內容設計視窗">
+      <figcaption class="TACenter">文件內容設計視窗</figcaption>
+    </figure>
+  </main>
 
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
