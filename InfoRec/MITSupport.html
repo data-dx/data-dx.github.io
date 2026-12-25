@@ -1,33 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>支援｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>支援</h1>
+    <hr />
+    <!-- 同 ir-doc 格式；項目名稱照 FrmInfoRec.dfm「支援」選單與 Translations_zh-TW.ini -->
+    <p>
+      「支援」選單提供軟體註冊、說明與協助及專案網站入口。
+    </p>
 
-  <h1>支援</h1>
-  <hr>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b><a href="../license-activation-tw.html">註冊</a></b>：查看試用或註冊狀態，以及申請、代辦與完成軟體註冊（詳見<a href="../license-activation-tw.html">軟體註冊</a>）。</li>
+      <li><b><a href="FormContactInfo.html">說明與協助</a></b>：提供軟體指引、社群交流管道與聯絡資訊。</li>
+      <li><b><a href="home.html">網站</a></b>：開啟 InfoRec 專案網站，查閱最新消息與各項功能說明。</li>
+    </ol>
+  </main>
 
-  <p class="ir-lead">提供軟體授權與啟用、軟體說明與協助及網站常見問題解答，以利自主排除操作問題。</p>
-
-  <ol class="ol-l1">
-    <li>
-      <a href="../license-activation-tw.html" target="content"><strong>註冊</strong></a>查看試用或註冊狀態；試用期間實際列印滿 10 張即可免費註冊一年，之後每年列印滿 30 張即可免費續約。
-    </li>
-    <li>
-      <a href="FormContactInfo.html" target="content"><strong>說明與協助</strong></a>提供軟體相關的指引管道、社群入口及網站平台的相關資訊。
-    </li>
-    <li>
-      <a href="../updates.html" target="content"><strong>網站</strong></a>本軟體之專案網站，軟體有關說明與操作資訊均公告於網站中。
-    </li>
-  </ol>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
