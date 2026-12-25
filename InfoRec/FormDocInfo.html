@@ -1,186 +1,133 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>文件管理｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>文件管理｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-    <!-- 修改日期：2026/7/21 -->
-  </head>
-
-  <body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
     <h1>文件管理</h1>
-
+    <hr />
+    <!-- 同 FormDataProc.html 格式（ir-doc）；欄位與行為照 FrmDocInfo.pas 與 Translations_zh-TW.ini [FormDocInfo] -->
     <p>
-      文件管理可用於新增、刪除與修改文件基本資料，但不包含文件紀錄的內容（請至「文件管理
-      ＞ 內容設計」進行設定）。
+      本功能用於新增、修改及刪除文件相關資訊（文件上的資料內容、套印與規則，請至「文件 &gt; <a href="FormDocDesign.html">內容設計</a>」設定）。
     </p>
 
-    <figure id="FormDocInfo">
-      <img class="winimg" src="images/FormDocInfo.png" alt="文件管理視窗" />
-      <figcaption>文件管理視窗</figcaption>
-    </figure>
-
-    <h2>文件設定</h2>
-
-    <figure id="FormDocInfo_tabDocSets">
-      <img
-        class="winimg"
-        src="images/FormDocInfo_tabDocSets.png"
-        alt="文件設定工作頁"
-      />
-      <figcaption>文件設定工作頁</figcaption>
-    </figure>
-
-    <ol class="ol-l1">
-      <li>
-        領域代號：
-        <ul class="ul-l1">
-          <li>用於領域的分類管理（例如：金融業、運輸類、ISMS 資訊安全）。</li>
-          <li>例：<code>TW-FIN</code> 表示臺灣金融業。</li>
-        </ul>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; 文件管理」。</li>
+      <li>新增文件：
+        <ol>
+          <li>按「新增」按鈕。</li>
+          <li>於「文件設定」依序選擇或輸入「領域代號」「來源代號」「文件編號」「版本」「文件名稱」，填寫紙張「寬度」「長度」（單位：公釐）並指定「圖檔」。</li>
+          <li>如需設定文件樣式、輸入介面模式或功能選項，切換至「進階設定」工作頁調整。</li>
+          <li>按工具列「存檔」完成設定。</li>
+        </ol>
       </li>
-
-      <li>
-        來源代號：
-        <ul class="ul-l1">
-          <li>文件的文源。</li>
-          <li>例：<code>700</code> 表示中華郵政。</li>
-        </ul>
-      </li>
-
-      <li>
-        文件編號：
-        <ul class="ul-l1">
-          <li>依文源所提供之文件進行命名或編碼（如支票、存取款條）。</li>
-          <li>例：<code>01</code> 代表支票。</li>
-        </ul>
-      </li>
-
-      <li>
-        開啟文件管理附屬資料：
-        <ul class="ul-l1">
-          <li>
-            <img src="images/FormDocInfoShowOtherBtn.png" alt="開啟視窗" />
-            可開啟：
-            <ul class="ul-l2">
-              <li><a href="FormArea.html" target="content">領域管理</a></li>
-              <li>
-                <a href="FormDocSrc.html" target="content">文件來源管理</a>
-              </li>
-              <li>
-                <a href="FormDocKind.html" target="content">文件類型管理</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-
-      <li>
-        圖檔：
-        <ul class="ul-l1">
-          <li>
-            指定文件底圖，可用於<a href="FormDocDesign.html" target="content"
-              >文件內容設計</a
-            >、<a href="FormLayout.html" target="content">輸入版面設計</a>、<a
-              href="architecture_inputprint.html"
-              target="content"
-              >文件輸入模式</a
-            >時的底圖，或用於與輸入的資料進行合併套印。
-          </li>
-        </ul>
+      <li>修改與刪除：於左下方「文件一覽表」點選文件即可修改後存檔，或按「刪除」移除該文件。</li>
+      <li>備註：
+        <ol>
+          <li>標示 * 的欄位（領域代號、來源代號、文件編號、文件名稱、寬度、長度）為必填。</li>
+          <li>點選欄位旁的「..」按鈕可管理附屬資料：<a href="FormArea.html">領域管理</a>、<a href="FormDocSrc.html">文件來源管理</a>、<a href="FormDocKind.html">文件類型管理</a>。</li>
+        </ol>
       </li>
     </ol>
 
-    <h2>進階設定</h2>
+    <h2>功能說明</h2>
+
+    <h3>文件設定</h3>
+    <ol>
+      <li><b>領域代號／領域</b>：用於文件分類管理（例如：<code>TW-FIN</code> 表示臺灣金融業、<code>ISMS</code> 表示資訊安全管理制度）。</li>
+      <li><b>來源代號／來源</b>：文件的發行單位或來源（例如：<code>700</code> 表示中華郵政）。</li>
+      <li><b>文件編號／版本／文件名稱</b>：識別與命名文件（例如：<code>01</code> 代表支票）。可從下拉清單選取既有的文件類型，或直接輸入新編號。</li>
+      <li><b>文件地區</b>：設定文件適用的地區，供<a href="FormDataProc.html">資料處理</a>功能依地區篩選對應格式。</li>
+      <li><b>多頁群組代號／頁碼</b>：用於多頁文件（單頁文件留空即可）。若一份文件共有 3 頁，各頁分別建立文件設定時，將「多頁群組代號」都填為相同代號（例如 <code>DOC-01</code>），「頁碼」依序填 <code>1</code>、<code>2</code>、<code>3</code>，系統即會將這三頁視為同一份多頁文件，一併進行填寫、切換與列印。</li>
+      <li><b>寬度／長度</b>：文件紙張的實際尺寸（單位：公釐）。</li>
+      <li><b>圖檔</b>：
+        <ol>
+          <li>將表格、文件掃描成圖檔，作為<a href="FormDocDesign.html">內容設計</a>時的底圖。</li>
+          <li>進階設定：
+            <ol>
+              <li>選取「文件模式」時，可於<a href="FormLayout.html">輸入版面設計</a>與<a href="architecture_inputprint.html">主視窗輸入區域</a>呈現底圖。</li>
+              <li>勾選「列印底圖」時，底圖會連同內容一併套印。</li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+      <li><b>文件一覽表</b>：列出目前所選領域與來源底下的所有文件（文件編號、版本、文件名稱），點選可檢視或修改。</li>
+    </ol>
+
+    <h3>進階設定</h3>
+    <ol>
+      <li><b>文件樣式</b>：
+        <ol>
+          <li><b>一般套印</b>：每份文件為單一紀錄（預設模式），可設定「一式幾份」。</li>
+          <li><b>多欄套印</b>：單張紙水平方向有多筆內容時使用（常用於標籤列印），可分多欄／多列印出相同或連續資料，並設定「每列幾張」「每頁幾列」與整張紙「圖檔」。</li>
+        </ol>
+      </li>
+      <li><b>輸入介面模式</b>：
+        <ol>
+          <li><b>文件模式</b>：輸入區域直接顯示文件底圖，提供類紙式的填寫方式。</li>
+          <li><b>預設模式</b>：無文件底圖的表單輸入介面。輸入項目較少時可由系統自動排版；項目較多時建議搭配<a href="FormLayout.html">輸入版面設計</a>自訂版面。</li>
+        </ol>
+      </li>
+      <li><b>功能設定</b>：
+        <ol>
+          <li><b>僅存檔</b>：僅儲存輸入資料而不執行列印。</li>
+          <li><b>存檔紀錄備份</b>：存檔或列印時，將列印記錄的原始輸入資料同步備份並永久保留，即使日後刪除列印記錄仍可從備份取回（新增文件時預設勾選）。</li>
+          <li><b>文件領用登錄</b>：適用於印有固定流水編號的文件（如支票、發票），須搭配<a href="FormInfoRecSaveSet.html">文件紀錄儲存設計</a>與<a href="FormDocIssLog.html">文件領用登錄</a>設定使用；這些正規化的資料可於<a href="FormDocRecords.html">文件記錄管理</a>視窗進行進階資料分析及處理。</li>
+          <li><b>列印底圖</b>：列印時將文件底圖與輸入資料一併印出（例如整張 A4 列印的申請單）。</li>
+          <li><b>指定主文件</b>：此文件作為共用附件時勾選，並於下方「主文件」輸入可連結的主文件編號（多個編號以半形逗號分隔，例如：<code>40903,40904</code>）。</li>
+        </ol>
+      </li>
+    </ol>
+
+    <figure id="FormDocInfo">
+      <img class="winimg" src="images/FormDocInfo.png" alt="文件資訊管理視窗（文件設定）">
+      <figcaption class="TACenter">文件資訊管理視窗（文件設定）</figcaption>
+    </figure>
 
     <figure id="FormDocInfo_tabAdvSets">
-      <img
-        class="winimg"
-        src="images/FormDocInfo_tabAdvSets.png"
-        alt="進階設定工作頁"
-      />
-      <figcaption>進階設定工作頁</figcaption>
+      <img class="winimg" src="images/FormDocInfo_tabAdvSets.png" alt="進階設定工作頁">
+      <figcaption class="TACenter">進階設定工作頁</figcaption>
     </figure>
 
-    <ol class="ol-l1">
-      <li>
-        文件樣式：
-        <ul class="ul-l1">
-          <li>一般套印：文件中只有一份紀錄，為一般文件的預設模式。</li>
-          <li>多欄套印：相同內容一次列印多份（例如：標籤紙）。</li>
-          <li>一式 1 份：配合上述的文件樣式進行設定。</li>
-        </ul>
-      </li>
+    <figure id="FormDocInfo_InpMode_Doc">
+      <img class="winimg" src="images/FormDocInfo_InpMode_Doc.png" alt="文件模式">
+      <figcaption class="TACenter">輸入介面：文件模式</figcaption>
+    </figure>
 
-      <li>
-        輸入介面模式：
-        <ul class="ul-l1">
-          <li>
-            文件模式：輸入介面直接呈現文件畫面，提供類紙式的填寫方式。
-            <figure id="FormDocInfo_InpMode_Doc">
-              <img
-                class="winimg"
-                src="images/FormDocInfo_InpMode_Doc.png"
-                alt="文件模式"
-              />
-              <figcaption>文件模式</figcaption>
-            </figure>
-          </li>
-          <li>
-            預設模式：無文件底圖的輸入介面。當文件輸入的資料項目少於 20
-            個時，由系統自動生成輸入版面為最佳做法；若超過 20
-            個輸入資料項目時，可進行「<a href="FormLayout.html" target="content"
-              >輸入版面設計</a
-            >」自訂輸入介面。
-            <figure id="FormDocInfo_InpMode_Default">
-              <img
-                class="winimg"
-                src="images/FormDocInfo_InpMode_Default.png"
-                alt="軟體自動生成輸入版面"
-              />
-              <figcaption>軟體自動生成輸入版面</figcaption>
-            </figure>
-            <figure id="FormDocInfo_InpMode_Custom">
-              <img
-                class="winimg"
-                src="images/FormDocInfo_InpMode_Custom.png"
-                alt="人工設定輸入版面"
-              />
-              <figcaption>人工設定輸入版面</figcaption>
-            </figure>
-          </li>
-        </ul>
-      </li>
+    <figure id="FormDocInfo_InpMode_Default">
+      <img class="winimg" src="images/FormDocInfo_InpMode_Default.png" alt="軟體自動生成輸入版面">
+      <figcaption class="TACenter">輸入介面：預設模式（自動排版）</figcaption>
+    </figure>
 
-      <li>
-        功能設定：
-        <ul class="ul-l1">
-          <li>存檔：將輸入的資料自動存成暫存檔，免除重複輸入。</li>
-          <li>
-            文件領用登錄：需搭配下列 2 項功能設定。
-            <ul class="ul-l2">
-              <li>
-                <a href="FormInfoRecSaveSet.html" target="content"
-                  >文件紀錄儲存設計</a
-                >：指定文件哪些資料需要存檔，並存入資料庫中 InfoRec
-                資料表的指定欄位。
-              </li>
-              <li>
-                <a href="FormDocIssLog.html" target="content">文件領用登錄</a
-                >：建立及檢查文件號碼與領用數量，做為文件紀錄存檔的依據及索引。
-              </li>
-            </ul>
-          </li>
-          <li>列印底圖：將文件與輸入的資料一併印出。</li>
-        </ul>
-      </li>
-    </ol>
-  </body>
+    <figure id="FormDocInfo_InpMode_Custom">
+      <img class="winimg" src="images/FormDocInfo_InpMode_Custom.png" alt="人工設定輸入版面">
+      <figcaption class="TACenter">輸入介面：預設模式（自訂版面）</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>
