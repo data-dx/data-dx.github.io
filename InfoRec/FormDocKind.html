@@ -1,26 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>文件類型管理｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件類型管理</h1>
+    <hr />
+    <!-- 同 FormDocInfo.html 格式（ir-doc）；欄位與行為照 FrmDocKind.pas／.dfm 與 Translations_zh-TW.ini [FormDocKind] -->
+    <p>
+      本功能用於定義各領域與來源底下的標準文件類型（例如支票、存款憑條、取款憑條），供<a href="FormDocInfo.html">文件管理</a>新增文件時快速選取與統一編號。
+    </p>
 
-  <h1>文件類型管理</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; <a href="FormDocInfo.html">文件管理</a>」，點選「文件編號」欄位旁的「..」按鈕。</li>
+      <li>新增與修改：按「新增」按鈕（或直接點選現有列），輸入領域代號、來源、文件編號、文件名稱等欄位後，按「存檔」完成（關閉視窗時亦會自動存檔）。</li>
+      <li>刪除：點選欲移除的文件類型列，按「刪除」並確認。</li>
+    </ol>
 
-  <p>用來區分指定領域、來源的不同的文件，例如支票、存取款條，以便管理文件分類。</p>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>領域代號</b>：此文件類型所屬的<a href="FormArea.html">領域</a>代號（例如：<code>TW-FIN</code>）。</li>
+      <li><b>來源代號／來源名稱</b>：此文件類型適用的<a href="FormDocSrc.html">來源</a>代碼與名稱（例如：<code>TW</code>／金融機構）。</li>
+      <li><b>文件編號</b>：文件的分類編號（例如：<code>01</code> 代表支票、<code>21</code> 代表存款憑條）。</li>
+      <li><b>文件名稱</b>：該類型的文件名稱。</li>
+      <li><b>版本</b>：文件版本編號（預設為 <code>1</code>）。</li>
+      <li><b>文件類型</b>：歸類群組代碼（例如：<code>BANK</code>），用於將同性質的文件分組管理。</li>
+      <li><b>排序</b>：自訂顯示順序（選填）。</li>
+    </ol>
 
-  <figure id="FormDocKind">
-    <img class="winimg" src="images/FormDocKind.png" alt="文件類型管理視窗">
-    <figcaption>文件類型管理視窗</figcaption>
-  </figure>
+    <figure id="FormDocKind">
+      <img class="winimg" src="images/FormDocKind.png" alt="文件類型管理視窗">
+      <figcaption class="TACenter">文件類型管理視窗</figcaption>
+    </figure>
+  </main>
 
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
