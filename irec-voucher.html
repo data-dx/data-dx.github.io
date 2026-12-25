@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>IREC 憑證說明｜InfoRec</title>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>IREC 憑證說明</h1>
+    <hr />
+    <!-- 同 license-activation-tw.html 格式（ir-doc）；嚴格不涉及金錢價值、買賣或交易 -->
+    <p>
+      IREC 為 InfoRec 專案用於記錄軟體使用與社群貢獻的數位憑證。此憑證不具任何金錢價值，亦不涉及金錢交易，僅作為推廣、延長保固及社群同好互助之用。
+    </p>
+
+    <h2>取得方式</h2>
+    <ol>
+      <li><b>推廣期間線上註冊</b>：於推廣期間完成 InfoRec 線上註冊後，可使用註冊時的錢包透過 IRVault App 領取 IREC 憑證（詳見<a href="license-activation-tw.html">軟體註冊</a>）。</li>
+      <li><b>提供自行設計的文件設定檔</b>：將自行設計的文件設定檔分享給社群使用，可依使用與下載情形獲得 IREC 憑證。</li>
+    </ol>
+
+    <h2>憑證用途</h2>
+    <ol>
+      <li><b>申請延長保固</b>：可用於申請延長 InfoRec 軟體保固期限。</li>
+      <li><b>社群互助致謝</b>：請託社群同好協助設計文件設定檔或提供技術協助時，可作為交流與回饋致謝的憑證。</li>
+    </ol>
+
+    <h2>注意事項</h2>
+    <ol>
+      <li>IREC 憑證僅為 InfoRec 社群互動與紀錄用途，不具任何實體或金錢價值，亦不提供兌換或買賣。</li>
+      <li>領取與管理憑證須使用支援 Solana 的錢包並透過 IRVault App 操作；使用離線註冊者不須準備錢包，亦不影響軟體註冊與保固權益。</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>
