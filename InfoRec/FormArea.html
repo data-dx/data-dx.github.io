@@ -1,26 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>文件領域管理｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件領域管理</h1>
+    <hr />
+    <!-- 同 FormDocInfo.html 格式（ir-doc）；欄位與行為照 FrmArea.pas 與 Translations_zh-TW.ini [FormArea] -->
+    <p>
+      本功能用於管理文件的最高層分類（領域）。透過領域分類，任何行業或業務性質的文件都能分門別類地進行資料收集與套印管理。
+    </p>
 
-  <h1>文件領域管理</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「文件 &gt; <a href="FormDocInfo.html">文件管理</a>」，點選「領域代號」欄位旁的「..」按鈕。</li>
+      <li>新增與修改：按「新增」按鈕（或直接點選現有列），輸入「領域代號」與「領域名稱」後，按「存檔」完成。</li>
+      <li>刪除：點選欲移除的領域列，按「刪除」並確認。</li>
+      <li>設定專用表：選取已存檔的領域列，勾選或取消「使用專用表」並確認即可。</li>
+    </ol>
 
-  <p>領域有助於文件的分類管理，本(資訊記錄)軟體不限使用範圍，任何領域之文件均可以進行資料搜集及套印作業。</p>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>領域代號</b>：領域的簡短識別代碼（例如：<code>TW-FIN</code>、<code>ISMS</code>）。</li>
+      <li><b>領域名稱</b>：領域的完整顯示名稱（例如：臺灣金融業、資訊安全管理制度）。</li>
+      <li><b>使用專用表／專用表</b>：進階儲存選項。勾選後表格「專用表」欄會顯示「✔」，該領域的文件紀錄改存至專屬資料表，不再寫入共用資料表。新建立的領域須先存檔才可設定；取消勾選時，已建立的專用表與資料會保留，但後續不再寫入。</li>
+    </ol>
 
-  <figure id="FormArea">
-    <img class="winimg" src="images/FormArea.png" alt="文件領域管理視窗">
-    <figcaption>文件領域管理視窗</figcaption>
-  </figure>
+    <figure id="FormArea">
+      <img class="winimg" src="images/FormArea.png" alt="文件領域管理視窗">
+      <figcaption class="TACenter">文件領域管理視窗</figcaption>
+    </figure>
+  </main>
 
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
