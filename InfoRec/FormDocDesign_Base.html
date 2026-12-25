@@ -1,41 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>文件內容設計－公用區｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件內容設計－公用區</h1>
+    <hr />
+    <!-- 同 FormDocInfo.html 格式（ir-doc）；欄位與行為照 FrmDocDesign.pas 與 Translations_zh-TW.ini [FormDocDesign] -->
+    <p>
+      公用區用於調整畫面縮放、檢視或修改元件名稱與範例內容，並可透過數值精細調整元件的位置與尺寸。
+    </p>
 
-  <h1>文件內容設計－公用區</h1>
-  <hr>
+    <h2>功能說明</h2>
 
-  <p>調整紀錄元件的大小及名稱，字串類型項目的的範例內容。</p>
+    <h3>基本設定</h3>
+    <ol>
+      <li><b>自動縮放</b>：勾選時，字串元件會依文字內容自動調整為單行大小，圖案元件則依原始比例呈現；取消勾選時，字串元件可多行換行，圖案元件會隨外框縮放。</li>
+      <li><b>縮放</b>：調整設計畫布的顯示比例（如 100%、125%、150%），方便視覺排版，不影響實際列印尺寸。</li>
+      <li><b>元件名稱</b>：系統自動編配的識別名稱，無法修改；可點開下拉清單快速選取並定位文件上的指定元件。</li>
+      <li><b>顯示名稱</b>：可自訂易辨識的名稱（如「受款人」「金額」），供資料分配、輸入介面等處辨識使用；亦可由下拉清單快速選取元件。</li>
+      <li><b>內容範例／長度</b>：輸入模擬文字以預覽排版與字體大小效果，右側會自動計算並顯示字數。</li>
+    </ol>
 
-  <ol class="ol-l1">
-    <li>紀錄元件縮放：
-      <ul class="ul-l1">
-        <li>調整大小：元件項目可以使用滑鼠直接拖拉大小。</li>
-        <li>自動縮放：開啟自動縮放，字串元件會變成一行，圖型元件會呈現其原始大小。</li>    
-      </ul>
-    </li>
+    <h3>元件調整</h3>
+    <ol>
+      <li><b>上面／左邊／寬度／高度</b>：以像素為單位精細調整元件位置與大小（選取元件後亦可直接拖曳外框控制點縮放）。</li>
+      <li><b>取得</b>：讀取目前選取元件的座標與尺寸數值至輸入框。</li>
+      <li><b>設定</b>：將該列輸入的數值套用至目前選取（或複選）的元件，便於將多個元件統一對齊或設為相同寬高。</li>
+    </ol>
 
-    <li>縮放：可放大文件及紀錄元件的視覺大小，以便利設計進行。</li>
-    <li>元件名稱：系統自動命名，無法修改。</li>
-    <li>顯示名稱：可由使用者命名，便於文件設定過程中的元件辦識。</li>
-    <li>內容範例：輸入模擬資料，便於檢視、設計。</li>
-    <li>長度 3：自動計算內容範例字串長度。</li>
-  </ol>
+    <figure id="FormDocDesign_Base">
+      <img class="winimg" src="images/FormDocDesign_Base.png" alt="文件內容設計－公用區">
+      <figcaption class="TACenter">公用區</figcaption>
+    </figure>
+  </main>
 
-  <figure>
-    <img class="winimg" src="images/FormDocDesign_Base.png" alt="公用區設定">
-    <figcaption class="TACenter">公用區</figcaption>
-  </figure>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
