@@ -280,24 +280,68 @@ body{
   font-size: 1.25rem;
   margin-right: .2em;
 }
-/* 大綱：h2 大節（1.3rem＋淡底線）→ h3 大分類（1.15rem 粗體）→ h4 小節（1.05rem 粗體，與內文同大）；不使用 h5 以下 */
+/* 大綱：h2 大節（1.3rem＋淡底線）→ h3 大分類（1.15rem 粗體，縮排 2 字）→ h4 小節（1.05rem 粗體，再縮排）；不使用 h5 以下 */
 .ir-page.ir-doc h3{
   font-size: 1.15rem;
   font-weight: 700;
-  margin: 1.4rem 0 .35rem;
+  margin: 1.4rem 0 .35rem 2rem;
   line-height: 1.35;
 }
 .ir-page.ir-doc h2 + h3{
   margin-top: .5rem;
 }
+.ir-page.ir-doc h3 + p,
+.ir-page.ir-doc h3 + ol,
+.ir-page.ir-doc h3 + ul,
+.ir-page.ir-doc h3 + p + p,
+.ir-page.ir-doc h3 + p + ol,
+.ir-page.ir-doc h3 + p + ul,
+.ir-page.ir-doc h3 + ol + p,
+.ir-page.ir-doc h3 + ul + p{
+  margin-left: 2rem;
+}
 .ir-page.ir-doc h4{
   font-size: 1.05rem;
   font-weight: 700;
-  margin: .9rem 0 .25rem;
+  margin: .9rem 0 .25rem 3.5rem;
   line-height: 1.35;
 }
 .ir-page.ir-doc h3 + h4{
   margin-top: .3rem;
+}
+.ir-page.ir-doc h4 + p,
+.ir-page.ir-doc h4 + ol,
+.ir-page.ir-doc h4 + ul,
+.ir-page.ir-doc h4 + p + p,
+.ir-page.ir-doc h4 + p + ol,
+.ir-page.ir-doc h4 + p + ul,
+.ir-page.ir-doc h4 + ol + p,
+.ir-page.ir-doc h4 + ul + p{
+  margin-left: 3.5rem;
+}
+@media (max-width: 575.98px){
+  .ir-page.ir-doc h3,
+  .ir-page.ir-doc h3 + p,
+  .ir-page.ir-doc h3 + ol,
+  .ir-page.ir-doc h3 + ul,
+  .ir-page.ir-doc h3 + p + p,
+  .ir-page.ir-doc h3 + p + ol,
+  .ir-page.ir-doc h3 + p + ul,
+  .ir-page.ir-doc h3 + ol + p,
+  .ir-page.ir-doc h3 + ul + p{
+    margin-left: 1rem;
+  }
+  .ir-page.ir-doc h4,
+  .ir-page.ir-doc h4 + p,
+  .ir-page.ir-doc h4 + ol,
+  .ir-page.ir-doc h4 + ul,
+  .ir-page.ir-doc h4 + p + p,
+  .ir-page.ir-doc h4 + p + ol,
+  .ir-page.ir-doc h4 + p + ul,
+  .ir-page.ir-doc h4 + ol + p,
+  .ir-page.ir-doc h4 + ul + p{
+    margin-left: 1.8rem;
+  }
 }
 /* 清單編號階層（最多三層）：ol 用 1. 2. 3. → ol ol 用 (1) (2) (3) → ol ol ol 用 a. b. c. */
 .ir-page.ir-doc ol ol{
