@@ -382,6 +382,15 @@ body{
   text-indent: 0;
 }
 
+/* 行內小圖示（對照介面按鈕用） */
+.ir-page.ir-doc .ir-inline-icon{
+  height: 1.5em;
+  width: auto;
+  vertical-align: -0.3em;
+  border-radius: 3px;
+  margin: 0 .25em;
+}
+
 /* 表格（一般版） */
 .ir-table{
   width: 100%;
