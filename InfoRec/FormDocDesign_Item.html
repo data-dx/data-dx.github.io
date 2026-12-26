@@ -1,84 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>文件內容設計－套印項目管理｜InfoRec</title>
+  <title>文件內容設計－元件管理｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件內容設計－元件管理</h1>
+    <hr />
+    <!-- 同 FormDocDesign_Base.html 格式（ir-doc）；欄位與行為照 FrmDocDesign.pas 與 Translations_zh-TW.ini [FormDocDesign] -->
+    <p>
+      新增或刪除文件上的套印元件，並設定元件是否列印。
+    </p>
 
-  <h1>套印項目管理</h1>
-  <hr>
+    <h2>功能說明</h2>
 
-  <p>套印項目指將字串或圖檔放入文件內容中，並可依需求進行新增或刪除。套印項目分為可改變內容及不可改變內容兩種類型。</p>
+    <h3>加入元件</h3>
+    <ol>
+      <li><b>元件類型</b>：點選下方圖示後，於文件上點擊即可加入。
+        <ol>
+          <li><b>資料字串（A DB）</b>：依輸入資料動態帶入內容（如日期、金額）。</li>
+          <li><b>一般字串（A）</b>：固定文字（如「禁止背書轉讓」）。</li>
+          <li><b>資料圖檔（圖示 DB）</b>：依輸入資料動態替換圖片（如照片）。</li>
+          <li><b>一般圖檔（圖示）</b>：固定圖片（如商標、線條）。</li>
+        </ol>
+      </li>
+      <li><b>連續加入</b>：勾選後，可在文件上連續點擊加入多個同類型元件。</li>
+      <li><b>群組（數量／間距）</b>：一次加入多個元件（如帳號、金額），並將元件設為同一群組，以便管理。</li>
+    </ol>
 
-  <figure>
-    <img class="winimg" src="images/FormDocDesign_Item.png" alt="套印項目管理工作頁">
-    <figcaption class="TACenter">套印項目管理工作頁</figcaption>
-  </figure>
+    <h3>其他操作</h3>
+    <ol>
+      <li><b>刪除</b>：刪除目前選取的元件。</li>
+      <li><b>清空</b>：清除文件上全部元件並重新編號。</li>
+      <li><b>列印</b>：設定目前選取的元件是否印出。</li>
+    </ol>
 
-  <ol class="ol-l1">
-    <li>
-      選擇套印項目：
-      <ul class="ul-l1">
-        <li>
-          先選擇種類，再於文件適當區域點擊，即可加入套印項目。
-          <br>
-          <img src="images/FormDocDesign_Item_Item.png" alt="套印項目選取">
-        </li>
-      </ul>
-    </li>
+    <figure id="FormDocDesign_Item">
+      <img class="winimg" src="images/FormDocDesign_Item.png" alt="文件內容設計－元件管理">
+      <figcaption class="TACenter">元件管理</figcaption>
+    </figure>
+  </main>
 
-    <li>
-      連續加入：
-      <ul class="ul-l1">
-        <li>啟用後可在文件上連續加入多個獨立項目。</li>
-      </ul>
-    </li>
-
-    <li>
-      數量：
-      <ul class="ul-l1">
-        <li>可一次加入具群組關係的多個項目（如日期的年、月、日）。</li>
-      </ul>
-    </li>
-
-    <li>
-      間距：
-      <ul class="ul-l1">
-        <li>搭配「數量」設定，避免項目重疊。</li>
-        <li>單位為 mm，1 cm = 10 mm。</li>
-      </ul>
-    </li>
-
-    <li>刪除：先點選某項目後執行刪除。</li>
-    <li>清空：清除全部項目並重新編號。</li>
-
-    <li>
-      套印類型：
-      <ul class="ul-l1">
-        <li>
-          <img src="images/FormDocDesign_Item_StrDB.png" alt="資料字串">資料字串：輸入資料時動態改變內容（如日期）。
-        </li>
-        <li>
-          <img src="images/FormDocDesign_Item_Str.png" alt="一般字串">一般字串：固定內容（如「禁止背書轉讓」）。
-        </li>
-        <li>
-          <img src="images/FormDocDesign_Item_ImgDB.png" alt="資料圖檔">資料圖檔：依輸入內容自動替換（如員工相片）。
-        </li>
-        <li>
-          <img src="images/FormDocDesign_Item_Img.png" alt="一般圖檔">一般圖檔：固定內容（如平行線或商標）。
-        </li>
-      </ul>
-    </li>
-
-    <li>列印：設定項目是否要列印。</li>
-  </ol>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
