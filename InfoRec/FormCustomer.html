@@ -1,48 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>客戶管理｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>客戶管理</h1>
+    <hr />
+    <!-- 同 FormDocInfo.html 格式（ir-doc）；欄位與行為照 Src/1_rec/FrmCustomer.dfm/.pas -->
+    <p>
+      用來管理往來對象（如公司、機關或個人）的基本、銀行、地址與聯絡人資料，例如支票受款人、跨行匯款收款人等，供套印文件與查詢時自動帶入。
+    </p>
 
-  <h1>客戶管理</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「常用 &gt; 客戶管理」。</li>
+      <li>按「新增」填寫資料後按「存檔」；修改既有資料可直接於下方「客戶資料一覽表」點選，或輸入「名稱關鍵字」按「查詢關鍵字」篩選（按「全部」恢復顯示全部資料）。</li>
+      <li>編輯中若不儲存，按「放棄」；要移除資料則選取後按「刪除」。</li>
+    </ol>
 
-  <p>客戶管理是用來管理使用者以外的人如企業(公司、機關)，例如支票的收票人、跨行匯款收款人等相關資料。</p>
+    <h2>功能說明</h2>
 
-  <ol class="level-1">
-    <li>基本資料：客戶代號：有客戶代號系統才能在列印或預覽時，自動編輯資料(加入或更新)。客戶代號，最好有意義，才能便於記憶及輸入，例如用電話號碼、統一編號的後5碼。</li>
-    <li>地址資料：地址資料於填寫聯絡資料時會用，如用於信封套印。</li>
-    <li>銀行資料：金融業相關文件的填寫、列印都會用到，不同帳號的資料是各自獨立的。</li>
-    <li>聯絡人資料：客戶端的主要聯絡人，如列印跨行匯款單時會用到。</li>
-  </ol>
+    <h3>基本資料</h3>
+    <ol>
+      <li><b>客戶代號</b>：設定客戶代號後，系統才能在預覽或列印時自動新增或更新資料；建議使用便於記憶與輸入的代號（例如電話號碼或統一編號後 5 碼）。</li>
+      <li><b>名稱與基本欄位</b>：填寫客戶名稱、簡稱、別名、收信人、統一編號（支援 8 碼統一編號與 10 碼身分證號檢查）、電話、傳真、網址與備註。</li>
+      <li><b>銀行資料</b>：填寫銀行代號、銀行名稱、分行名稱、完整銀行名稱與銀行帳號，供匯款單等金融文件使用；不同帳號的資料各自獨立，點選「完整銀行名稱」欄位會自動組合銀行與分行名稱。</li>
+    </ol>
 
-  <figure>
-    <img class="winimg" src="images/FormCUS_base.png" alt="基本資料工作頁">
-    <figcaption class="TACenter">基本資料工作頁</figcaption>
-  </figure>
+    <h3>地址</h3>
+    <ol>
+      <li><b>地址欄位</b>：填寫郵遞區號、縣市、鄉鎮市區、村里、路街、段巷弄號樓室等資訊，點選「完整行政區域」「街道地址」「完整地址」欄位會自動組合，供信封等文件套印使用。</li>
+      <li><b>聯絡人資料</b>：填寫聯絡人姓名、行動電話、分機號碼、電子郵件、身分證號、出生日期與個人地址。</li>
+    </ol>
 
-  <figure>
-    <img class="winimg" src="images/FormCUS_address.png" alt="地址資料工作頁">
-    <figcaption class="TACenter">地址資料工作頁</figcaption>
-  </figure>
+    <!-- 待更新截圖：新版已合併為 2 個工作頁，待改用測試資料重截（並調整地址頁「領域名稱／縣市」重疊）後替換，並刪除舊圖 FormCUS_Bank.png、FormCUS_Contact.png -->
+    <figure id="FormCUS_base">
+      <img class="winimg" src="images/FormCUS_base.png" alt="客戶資訊管理－基本資料工作頁">
+      <figcaption class="TACenter">基本資料工作頁</figcaption>
+    </figure>
 
-  <figure>
-    <img class="winimg" src="images/FormCUS_Bank.png" alt="銀行資料工作頁">
-    <figcaption class="TACenter">銀行資料工作頁</figcaption>
-  </figure>
+    <figure id="FormCUS_address">
+      <img class="winimg" src="images/FormCUS_address.png" alt="客戶資訊管理－地址工作頁">
+      <figcaption class="TACenter">地址工作頁</figcaption>
+    </figure>
+  </main>
 
-  <figure>
-    <img class="winimg" src="images/FormCUS_Contact.png" alt="聯絡人資料工作頁">
-    <figcaption class="TACenter">聯絡人資料工作頁</figcaption>
-  </figure>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
