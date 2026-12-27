@@ -25,3 +25,8 @@ AGENTS.md
 app/
 node_modules/
 .bubblewrap/
+
+# 暫不上傳的草稿說明頁（本機保留）
+use/doc-config.html
+use/docimage.html
+use/formInput-design.html
