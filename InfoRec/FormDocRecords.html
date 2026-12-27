@@ -1,147 +1,84 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>文件紀錄管理｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>文件記錄管理｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-  </head>
-
-  <body class="ir-page">
-    <h1>文件紀錄管理</h1>
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>文件記錄管理</h1>
     <hr />
-
+    <!-- 同 FormCustomer.html 格式（ir-doc）；名稱與行為照 Src/2_prt/FrmDocRecord.dfm/.pas 與 Translations_zh-TW.ini [FormDocRecord] -->
     <p>
-      有價值的文件紀錄，可經過設計指定保存方式，讓紀錄可以產生價值或做為決策的依據。
+      將有價值的文件內容，經過設計指定保存方式，讓紀錄可以產生價值或作為決策的依據。
     </p>
 
-    <h2>前置作業</h2>
-
-    <ol class="ol-l1">
-      <li>
-        啟用紀錄功能
-        <ul class="ul-l1">
-          <li>說明：啟動文件紀錄進行計劃性的儲存。</li>
-          <li>
-            位置：文件 ＞
-            <a href="FormDocInfo.html" target="_self">文件資訊管理</a> ＞
-            進階設定 ＞ 功能設定，選取「文件領用登錄」。
-          </li>
-        </ul>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「紀錄 &gt; 文件記錄管理」。</li>
+      <li><b>前置作業</b>：
+        <ol>
+          <li><b>啟用領用登錄</b>：於「文件 &gt; <a href="FormDocInfo.html">文件資訊管理</a> &gt; 進階設定」勾選「文件領用登錄」。</li>
+          <li><b>登錄文件編號</b>：於「紀錄 &gt; <a href="FormDocIssLog.html">文件領用登錄</a>」登錄文件起訖編號。</li>
+          <li><b>設定儲存欄位</b>：於「文件 &gt; 輸入介面設計 &gt; <a href="FormInfoRecSaveSet.html">紀錄儲存設計</a>」指定要保存的紀錄欄位。</li>
+          <li><b>設定紀錄顯示</b>：於「文件 &gt; 輸入介面設計 &gt; <a href="FormDocRecShowSet.html">紀錄顯示</a>」設定列表要顯示的欄位、順序與欄寬。</li>
+        </ol>
       </li>
-      <li>
-        登錄文件編號
-        <ul class="ul-l1">
-          <li>說明：登錄文件編號，讓紀錄依編號進行存檔。</li>
-          <li>
-            位置：紀錄 ＞
-            <a href="FormDocIssLog.html" target="_self">文件領用登錄</a>。
-          </li>
-        </ul>
-      </li>
-      <li>
-        指定儲存的紀錄欄位
-        <ul class="ul-l1">
-          <li>說明：將紀錄存入指定的位置。</li>
-          <li>
-            位置：文件 ＞ 輸入管理設計 ＞
-            <a href="FormInfoRecSaveSet.html" target="_self">紀錄儲存設計</a>。
-          </li>
-        </ul>
-      </li>
+      <li>於「查詢依據」設定條件後按「查詢」檢視下方紀錄一覽表，並可匯出報表、批次修改狀態或列印簽收回條。</li>
     </ol>
 
-    <h2>操作說明</h2>
+    <h2>功能說明</h2>
 
-    <ol class="ol-l1">
-      <li>
-        類型支援/紀錄主體：只要有文件編號（如支票、發票）或自訂文件編號均可。
-        <ul class="ul-l1">
-          <li>金融類文件：如支票類，配合「銀行帳號」做為紀錄主體。</li>
-          <li>
-            非金融類文件：如發票或自訂文件編號，配合「使用者代號」做為紀錄主體。
-          </li>
-        </ul>
-      </li>
-
-      <li>
-        查詢／報表：
-        <ul class="ul-l1">
-          <li>
-            查詢依據：
-            <ul class="ul-l2">
-              <li>
-                到期日：指文件（支票、發票）上面的日期；若為本票因有 2
-                個日期，則指承兌日。
-              </li>
-              <li>列印日：為輸入紀錄（列印）時的日期。</li>
-              <li>文件編號：依文件編號範圍進行查詢。</li>
-            </ul>
-          </li>
-          <li>
-            報表輸出：提供 HTML（網頁）及 xlsx 等 2
-            種格式，依照排序條件的不同，提供 2
-            種內容（日計表、一般報表）的報表。
-          </li>
-          <li>
-            排序條件：
-            <ul class="ul-l2">
-              <li>日計表：排序條件設為「到期日」時，報表提供日計功能。</li>
-              <li>
-                一般報表：排序條件設為列印日、文件編號客戶代號時，沒有日計功能。
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-
-      <li>
-        屬性修改：共 5 種屬性
-        <ul class="ul-l1">
-          <li>
-            未使用
-            (DocUnused)：依登錄順序，編號由小到大呈現於使用文件編號的位置。
-          </li>
-          <li>
-            已簽發
-            (DocIssued)：票號已被使用且存有紀錄，為列印「領款簽收單」的依據。
-          </li>
-          <li>
-            作廢
-            (DocVoided)：該票號不再使用（例如支票開錯作廢，或發票換月將未使用的票號作廢）。
-          </li>
-          <li>
-            已承兌 (DocAccepted)：如支票已承兌，屬性由「已簽發
-            (DocIssued)」變更為「已承兌」，此時支票不會再出現於「領款簽收單」中。
-          </li>
-          <li>遺失 (DocLost)：將文件註記為遺失。</li>
-        </ul>
-      </li>
-
-      <li>
-        領款簽收單：
-        <ul class="ul-l1">
-          <li>請先下載領款簽收單的文件設定檔，檔名為 TW-ADM_ACC_0000_1。</li>
-          <li>
-            設定好文件編號的範圍，即可依編號查詢（列印）屬性為「已簽發
-            (DocIssued)」的紀錄。
-          </li>
-        </ul>
-        <figure id="FormDocRecords">
-          <img
-            class="winimg"
-            src="images/FormDocRecords.png"
-            alt="文件紀錄管理視窗"
-          />
-          <figcaption>文件紀錄管理視窗</figcaption>
-        </figure>
-      </li>
+    <h3>查詢依據與匯出</h3>
+    <ol>
+      <li><b>查詢依據</b>：可依「到期日」（文件上的日期，本票指承兌日）、「列印日」（套印當日）或「文件編號」範圍查詢，並可搭配「客戶代號」「備註」「文件狀態」篩選。</li>
+      <li><b>排序條件與匯出</b>：可按「匯出 Excel」（不需安裝 Excel，產出的 <code>.xlsx</code> 亦可用 LibreOffice 等試算表開啟）或「匯出 HTML」輸出明細報表；排序設為「到期日」時產出含每日小計的日計表，設為其餘條件則產出一般明細表。</li>
     </ol>
-  </body>
+
+    <h3>狀態修改</h3>
+    <p>
+      指定查詢範圍（到期日、列印日或文件編號），選擇「舊狀態」與「新狀態」後按「執行」，可批次變更為以下 5 種狀態：
+    </p>
+    <ol>
+      <li><b>未使用</b>：尚未套印的編號，依序自動帶入套印畫面。</li>
+      <li><b>已簽發</b>：已套印並存有紀錄，為列印簽收回條的依據。</li>
+      <li><b>作廢</b>：不再使用的編號（如支票開錯、發票換月未用完）。</li>
+      <li><b>已承兌</b>：票據已兌現，變更後不再出現於簽收回條中。</li>
+      <li><b>遺失</b>：註記文件遺失。</li>
+    </ol>
+
+    <h3>簽收回條</h3>
+    <ol>
+      <li>請先透過<a href="FormDocEx.html">文件交換</a>下載領款簽收單設定檔（<code>TW-ADM_ACC_0000_1</code>）。</li>
+      <li>設定「文件編號」範圍後按「列印」，即可將狀態為「已簽發」的紀錄印出為簽收回條。</li>
+    </ol>
+
+    <figure id="FormDocRecords">
+      <img class="winimg" src="images/FormDocRecords.png" alt="文件記錄管理視窗">
+      <figcaption class="TACenter">文件記錄管理視窗</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>
