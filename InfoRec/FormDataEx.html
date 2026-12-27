@@ -1,24 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>資料交換管理｜InfoRec</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>資料交換｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>資料交換</h1>
+    <hr />
+    <!-- 同 FormItems.html 格式（ir-doc）；欄位與行為照 Src/3_info/FrmDataEx.dfm/.pas 與 Translations_zh-TW.ini [FormDataEx] -->
+    <p>
+      透過 Excel 或 CSV 檔案批次匯入、匯出「客戶資料」與「引用項目」（如產品、外幣、會計科目等常用清單），方便整理既有資料、備份或在不同電腦間轉移。
+    </p>
 
-  <h1>資料交換管理</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「資料 &gt; 資料交換」。</li>
+      <li>於「資料表」選擇「客戶資料」或「引用項目」。</li>
+      <li><b>匯入</b>：按「匯入」選取檔案（支援 <code>.xlsx</code>、<code>.xls</code>、<code>.csv</code>），讀取完成後按「存檔」寫入系統。</li>
+      <li><b>匯出</b>：按「匯出」，將全部資料匯出為 UTF-8 CSV 檔，方便編輯、備份，亦可作為再匯入的範本。</li>
+    </ol>
+    <p class="ir-note"><b>備註：</b></p>
+    <ol>
+      <li>預設資料夾為程式目錄下的 <code>ImportFile</code>，內附格式範例，匯出的檔案也會存放於此。</li>
+      <li>匯入 CSV 檔不需安裝 Excel 即可直接讀取；匯入 <code>.xlsx</code>／<code>.xls</code> 則需使用電腦上的 Microsoft Excel。</li>
+      <li>匯入「客戶資料」時，代號相同者會以新資料取代，並自動識別常見西元／民國年日期格式，避免格式不一致導致失敗。</li>
+      <li>匯入「引用項目」會完整保留領域、來源與文件對應設定，可選擇保留既有資料（覆蓋同代號項目）或全部清除後重新匯入。</li>
+    </ol>
 
-  <ol>
-    <li>提供客戶資料及物品資料的匯入功能，使用者可以已有的資料依本軟體格式要求進行調整後，以檔案匯入的方式將資料匯入至本軟體。</li>
-    <li>預設資料夾位置：Inforec &gt; ImportFile資料夾資料夾，該資料夾有範例可以參考。</li>
-  </ol>
+    <figure id="FormDataEx">
+      <img class="winimg" src="images/FormDataEx.png" alt="資料交換視窗">
+      <figcaption class="TACenter">資料交換視窗</figcaption>
+    </figure>
+  </main>
 
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
