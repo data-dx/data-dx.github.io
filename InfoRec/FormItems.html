@@ -1,26 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>項目管理｜InfoRec</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>引用項目管理｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>引用項目管理</h1>
+    <hr />
+    <!-- 同 FormCustomer.html 格式（ir-doc）；欄位與行為照 Src/3_info/FrmItems.dfm/.pas 與 Translations_zh-TW.ini [FormItems] -->
+    <p>
+      預先建立常用項目，如零件物品、產品、品項、外幣、會計科目等，填寫表單時點選或輸入代號即可帶入，省時又不易出錯。
+    </p>
 
-  <h1>項目管理</h1>
-  <hr>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「資料 &gt; 項目管理」。</li>
+      <li>按「新增」或於表格末欄按 Enter 新增一列，輸入完成後按「存檔」。</li>
+      <li>選取資料後按「刪除」可移除項目。</li>
+    </ol>
 
-  <p>項目管理可以將產品或會計科目事先匯入，之後可以用輸入代號的方式取出相關資料，以節省輸入時間。例如套印手開統一發票時，輸入品項代號，或是在輸入現金傳票時輸入會計科目代號。</p>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>領域／來源代號／文件編號</b>：設定適用範圍，如文件專屬、同來源共用、同領域共用，或留白為全系統通用；開啟文件時會自動對應最貼合的清單，專屬優先、互不干擾（如圖中的外幣即為全系統通用）。</li>
+      <li><b>項目代號／項目名稱</b>：填表時用來快速查詢與帶入的代號及名稱。</li>
+      <li><b>單價／單位</b>：選填，供單據套印時一併帶入。</li>
+    </ol>
 
-  <figure>
-    <img class="winimg" src="images/FormItems.png" alt="項目管理視窗">
-    <figcaption class="TACenter">項目管理視窗</figcaption>
-  </figure>
+    <figure id="FormItems">
+      <img class="winimg" src="images/FormItems.png" alt="引用項目管理視窗">
+      <figcaption class="TACenter">引用項目管理視窗</figcaption>
+    </figure>
+  </main>
 
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
