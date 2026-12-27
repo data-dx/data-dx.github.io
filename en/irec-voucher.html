@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>IREC Credit Guide | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>IREC Credit Guide</h1>
+    <hr />
+    <p>
+      IREC is a digital credit used by the InfoRec project to recognize contributions from software contributors, users, and community members. It has no monetary value and involves no monetary transactions; it is used solely for promotion, extending software warranty, and community appreciation to improve software quality.
+    </p>
+
+    <h2>How to Claim (Free During the Promotional Period)</h2>
+    <ol>
+      <li><b>Using <a href="/irvault/" target="_top">IRVault</a> (App or Web)</b>: Open IRVault, connect your Solana wallet (wallet signature required; entering a receiving address alone is not supported), and open <b>Claim IREC</b> (<a href="https://app.inforec.dev/claim.html" target="_blank" rel="noopener">app.inforec.dev/claim.html</a>) to claim <b>100 IREC</b> without registering InfoRec (once per wallet).</li>
+      <li><b><a href="/en/InfoRec/" target="_top">InfoRec Information Record Management</a></b>:
+        <ol>
+          <li><b>Online Self-Registration</b>: After completing online self-registration with the same wallet during the promotional period, return to <b>Claim IREC</b> to claim the additional bonus: <b>200 IREC</b> total for standard wallets, or <b>1,000 IREC</b> total for Solana Mobile devices (Seeker / Saga). See <a href="license-activation.html">Registration</a> for details.</li>
+          <li><b>Standard Registration</b>: Registrations not completed via IRVault (App or Web) are not eligible for the registration credit bonus (this does not affect software registration or warranty).</li>
+        </ol>
+      </li>
+      <li><b>Community Contributions &amp; Assistance</b>: Users who share custom-designed document configurations with the community (uploaded to the official website by the developer), help promote InfoRec, or assist other users may receive IREC credits based on usage and contribution.</li>
+    </ol>
+
+    <h2>Uses of IREC Credits</h2>
+    <ol>
+      <li><b>Warranty Extension</b>: Can be used to request an extension of the InfoRec software warranty period.</li>
+      <li><b>Community Appreciation</b>: Can be used as a token of appreciation when asking fellow community members to help design document configurations or provide technical assistance.</li>
+    </ol>
+
+    <h2>Important Notes</h2>
+    <ol>
+      <li><b>No Monetary Value</b>: IREC credits are frozen by default and cannot be transferred or traded. They carry no physical or monetary value and cannot be exchanged or redeemed for currency.</li>
+      <li><b>On-Chain Network Fee</b>: Claiming is free, though your wallet must hold a small amount of SOL to cover the Solana account rent deposit and network fee (approximately 0.002 SOL).</li>
+      <li><b>Security &amp; Token Info</b>: Only claim through IRVault's "Claim IREC" page. The developer will never DM you or ask for your seed phrase or private keys. Solana Mainnet Token-2022 mint address: <code>7BVQwP9yxQRN2zeAPpHqK9gAZaLc27S6Jd9X3bubEhqZ</code>.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

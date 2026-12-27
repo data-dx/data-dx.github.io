@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>2027 Roadmap | InfoRec Labs</title>
+
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page">
+    <h1>2027 Roadmap</h1>
+
+    <hr />
+
+    <ol class="mb-0">
+      <li>
+        <strong>Tool Development:</strong>
+        <ul>
+          <li><strong>InfoRec:</strong> Continue expanding and refining structured record collection across document and form workflows so collected records become reusable information resources.</li>
+          <li><strong>IRVault:</strong> Published on the Solana dApp Store, with ongoing improvements for digital asset management. Due to browser security restrictions, exchange API keys (such as Binance) are not available in the web version; please use the mobile app when needed.</li>
+        </ul>
+      </li>
+
+      <li>
+        <strong>Documentation:</strong>
+        Keep guides and tutorials up to date so users can get started quickly.
+      </li>
+
+      <li>
+        <strong>Multilingual Support:</strong>
+        Currently built with 24 languages, with ongoing additions and proofreading based on user needs.
+      </li>
+
+      <li>
+        <strong>Community &amp; Mutual Support:</strong>
+        Users are welcome to share tips and use cases in the community groups so everyone can get more out of the tools.
+      </li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      if (window.top !== window.self) return;
+
+      var h1 = document.querySelector('.ir-page h1');
+      if (!h1) return;
+
+      var note = document.createElement('div');
+      note.className = 'ir-outside-note';
+      note.innerHTML =
+        'This page is part of the InfoRec documentation. ' +
+        '<a href="/en/InfoRec/">Back to InfoRec Home</a>';
+
+      h1.insertAdjacentElement('afterend', note);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

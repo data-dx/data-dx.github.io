@@ -10,6 +10,8 @@
         var path = location.pathname;
         if (/^\/inforec(\/|$)/i.test(path) && path.indexOf("/InfoRec") !== 0) {
           location.replace("/InfoRec" + path.substring(8) + location.search + location.hash);
+        } else if (/^\/en\/inforec(\/|$)/i.test(path) && path.indexOf("/en/InfoRec") !== 0) {
+          location.replace("/en/InfoRec" + path.substring(11) + location.search + location.hash);
         }
       })();
     </script>

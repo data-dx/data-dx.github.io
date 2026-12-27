@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>News &amp; Overview | InfoRec</title>
+
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>News &amp; Overview</h1>
+
+    <hr />
+
+    <h2>About InfoRec</h2>
+    <p>
+      InfoRec turns scattered raw entries into structured records, covering data collection, form printing, and record management regardless of document layout, content, or language.
+    </p>
+    <p>
+      It works for both internal and external forms—such as accounting vouchers, banking forms, organizational paperwork, ISMS operational records, and routine reporting or printing—and can also serve as a local data-collection tool (similar to online form builders). Document layouts, input controls, and data processing rules are all customizable, turning collected records into an organized resource for analysis and decision-making.
+    </p>
+
+    <h2>2027 Roadmap</h2>
+    <ol>
+      <li><strong>Tool Development:</strong> Continue strengthening structured record collection across documents and forms so collected data stays reusable.</li>
+      <li><strong>Documentation:</strong> Continuously update guides and tutorials so users can get up to speed quickly.</li>
+      <li><strong>Multilingual Support:</strong> Built with 24 languages, expanding and refining translations based on user needs.</li>
+      <li><strong>Community:</strong> Share tips and practical workflows in the community groups.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

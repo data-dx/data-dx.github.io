@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>InfoRec｜轉址中...</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <script src="../js/redirect.js"></script>
+  <title>InfoRec｜Redirecting...</title>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/redirect.js"></script>
+  <script src="js/lang.js"></script>
   <script>
-    // 預設直接叫出繁體中文語系說明檔
-    window.location.replace('license-activation-tw.html');
+    window.location.replace(irLang() === 'en' ? '/en/license-activation.html' : 'license-activation-tw.html');
   </script>
 </head>
 <body class="ir-page">
   <div class="text-center mt-5">
-    <p class="ir-lead">正在導向 InfoRec 說明文件，請稍候...</p>
+    <p class="ir-lead">Redirecting to InfoRec registration guide...</p>
   </div>
 </body>
 </html>

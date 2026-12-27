@@ -41,9 +41,15 @@
       relPath = relPath.substring(1);
     }
 
-    // 組 InfoRec/?page=...（2026-10-30 InfoRec 外框由根目錄 index.html 移至 /InfoRec/，根目錄改為 InfoRec Labs 首頁）
-    var target = new URL("InfoRec/", rootUrl);
-    target.searchParams.set("page", relPath);
+    // 組 InfoRec/?page=...（英文站 /en/... 導向 /en/InfoRec/?page=...）
+    var target;
+    if (/^en\//i.test(relPath)) {
+      target = new URL("en/InfoRec/", rootUrl);
+      target.searchParams.set("page", relPath.substring(3));
+    } else {
+      target = new URL("InfoRec/", rootUrl);
+      target.searchParams.set("page", relPath);
+    }
 
     window.location.replace(target.toString());
   } catch (e) {

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Registration | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Registration</h1>
+    <hr />
+    <p>
+      InfoRec currently offers free registration during the promotional period. Once you have printed 10 actual pages, you may apply for registration to receive a one-year warranty. During the promotional period, users who print at least 30 pages within the year may apply for a free one-year warranty extension within 30 days before expiration (subject to current notices on the official website).
+    </p>
+
+    <h2>Editions &amp; Feature Comparison</h2>
+    <ol>
+      <li><b>Unregistered</b>: Includes a full-featured 3-month trial after installation. When the trial ends, it transitions to Community Edition with no time limit, keeping basic form printing while disabling software updates, downloading document configurations from the official website, and advanced features such as Import &amp; Print, Document Issue Log, Document Records, Check Issuing Management, User Management, Document Mode, Record Storage Settings, Input Layout Design, and Create Copy (visible in the UI but disabled).</li>
+      <li><b>Registered (Warranty Expired)</b>: No time limit. All local features remain available except software updates, downloading document configurations from the official website, and certain advanced features.</li>
+      <li><b>Registered (Under Warranty)</b>:
+        <ol>
+          <li><b>Full Feature Access</b>: Includes all advanced features, software updates, and downloading document configurations from the official website.</li>
+          <li><b>Digital Credits (IREC)</b>: Users who complete online self-registration during the promotional period, own a Solana Mobile device, or contribute custom document configurations and community support can claim IREC credits via IRVault (App or Web). IREC credits have no monetary value; they can be used to request a warranty extension or as a token of appreciation when asking community members for template design help (see <a href="irec-voucher.html">IREC Credit Guide</a>).</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Registration Methods</h2>
+
+    <h3>Standard Registration (Direct Application, No Blockchain Required)</h3>
+    <ol>
+      <li>In the main window, select <b>Support &gt; Registration</b> and switch to the <b>Apply for Registration</b> tab (or click <b>Apply</b>).</li>
+      <li>Under <b>Registration Method</b>, select <b>Standard Registration</b>, fill in your details, confirm <b>Bind To</b>, and click <b>Submit</b>.</li>
+      <li>The application is submitted automatically. If the computer has no internet access, email the generated <code>Reg_*.txt</code> file in the InfoRec folder to <a href="mailto:inforec.dev@gmail.com">inforec.dev@gmail.com</a> so the developer can process it.</li>
+      <li>After receiving confirmation (about 1–3 days), return to <b>Support &gt; Registration</b>, open the <b>Registration Status</b> tab, click <b>Complete</b>, and restart InfoRec. For offline computers, check <b>Import from File</b> first, then click <b>Complete</b> and select the <code>OK_Reg_*.txt</code> file returned by the developer.</li>
+    </ol>
+
+    <h3>Online Self-Registration (Solana Blockchain; Eligible for IREC Credits During Promotion)</h3>
+    <ol>
+      <li>In the main window, select <b>Support &gt; Registration</b> and switch to the <b>Apply for Registration</b> tab (or click <b>Apply</b>).</li>
+      <li>Under <b>Registration Method</b>, select <b>Online Self-Registration (Solana)</b>, fill in your details, confirm <b>Bind To</b>, and click <b>Submit</b>.</li>
+      <li>When the registration guide page opens, scan the QR code with the IRVault App or open the link in a browser such as Chrome to sign the verification message.</li>
+      <li>Return to the <b>Registration Status</b> tab, click <b>Complete</b>, and restart InfoRec.</li>
+    </ol>
+
+    <h3>Assisted Registration (For Offline Computers or Users Without a Wallet)</h3>
+    <ol>
+      <li>On the target computer, choose <b>Standard Registration</b> and submit to generate <code>Reg_*.txt</code> in the InfoRec folder, then copy it to an internet-connected computer.</li>
+      <li>On the internet-connected computer, open <b>Support &gt; Registration</b>, switch to the <b>Assisted Registration</b> tab, click <b>Load Application File</b> to select <code>Reg_*.txt</code>, and complete signing by scanning the QR code or using a browser.</li>
+      <li>On the same tab, click <b>Generate Registration File</b>, select the same <code>Reg_*.txt</code>, and copy the resulting <code>OK_Reg_*.txt</code> back to the target computer.</li>
+      <li>On the target computer, open <b>Support &gt; Registration</b> &gt; <b>Registration Status</b>, check <b>Import from File</b>, click <b>Complete</b>, select <code>OK_Reg_*.txt</code>, and restart InfoRec.</li>
+    </ol>
+
+    <h2>Fields &amp; Status</h2>
+    <ol>
+      <li><b>Status / Expiry Date</b>: Shows whether the copy is currently Trial, Registered, or Community Edition, along with the expiration date.</li>
+      <li><b>Registered Name</b>: Displayed in the main window title bar and stored in the registration record. Changing it later requires re-registration.</li>
+      <li><b>Contact Person / Email / Phone</b>: Used for software support contact only and never published. After registration, the part of the email address before <code>@</code> serves as your author handle for custom document configurations.</li>
+      <li><b>Bind To / Device ID</b>: Bind registration either to the local <b>Computer Name</b> or an external <b>USB Drive</b>; the corresponding Device ID is detected automatically.</li>
+      <li><b>Usage Progress</b>: A promotional-period feature showing the expiry date, remaining days, and printed page count. Only pages sent to a physical printer (pages &times; copies) are counted; previews and virtual printers (PDF, XPS, etc.) are excluded.</li>
+    </ol>
+
+    <h2>Notes</h2>
+    <ol>
+      <li><b>Changing Computers</b>: Rename the new computer to the original computer name to continue using the existing registration, or apply for a new registration on the new computer. Until re-registered, it runs in Community Edition.</li>
+      <li><b>Advanced Options</b>: For the Network Edition (shared server database across multiple computers), Check Issuing Management, or other advanced options, please contact the developer by email.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="InfoRec/images/FormSignUp.png" alt="Registration window - Registration Status">
+      <figcaption class="TACenter">Registration window — Registration Status</figcaption>
+    </figure>
+
+    <figure>
+      <img class="winimg" src="InfoRec/images/FormAppReg.png" alt="Registration window - Apply for Registration">
+      <figcaption class="TACenter">Registration window — Apply for Registration</figcaption>
+    </figure>
+
+    <figure>
+      <img class="winimg" src="InfoRec/images/FormAppReg_proxy.png" alt="Registration window - Assisted Registration">
+      <figcaption class="TACenter">Registration window — Assisted Registration</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

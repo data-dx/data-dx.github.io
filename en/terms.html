@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use | IRVault</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Terms of Use</h1>
+    <hr />
+
+    <h2>Scope</h2>
+    <p>
+      These Terms apply to the IRVault mobile application (including the InfoRec online registration service, collectively the "Software"). By using the Software, you agree to these Terms. If you do not agree, do not use the Software.
+    </p>
+
+    <h2>Non-Custodial Tool</h2>
+    <p>
+      The Software is a non-custodial tool. It never holds, requests, or stores your seed phrase or private keys. All transactions are signed in your own wallet at your sole responsibility. The developer cannot recover assets lost due to a lost or compromised seed phrase or private key.
+    </p>
+
+    <h2>Irreversible On-Chain Transactions</h2>
+    <p>
+      Blockchain transactions cannot be reversed or modified once submitted. Always verify the recipient address, amount, token, and network fee before signing.
+    </p>
+
+    <h2>Not Investment Advice</h2>
+    <p>
+      Prices, quotes, yields, or other information displayed in the Software are for reference only and do not constitute investment, financial, legal, or tax advice. Digital asset prices are highly volatile; evaluate all risks independently.
+    </p>
+
+    <h2>Third-Party Services</h2>
+    <p>
+      The Software may integrate with third-party protocols and services (such as swaps, market data, and wallet connections). Those services are operated by their respective providers under their own terms. The developer does not control and is not responsible for their availability, accuracy, or security. Third-party names and trademarks belong to their respective owners.
+    </p>
+
+    <h2>InfoRec Registration</h2>
+    <p>
+      InfoRec registration methods and terms are subject to the current notices on the official website. Online registration only requires signing a verification message with your wallet and involves no asset transfer. See <a href="license-activation.html">Registration</a> for details.
+    </p>
+
+    <h2>Intellectual Property</h2>
+    <p>
+      Copyright for the Software, interface, and documentation belongs to the developer. See <a href="copyright.html">Copyright &amp; License</a>. You may not copy, reverse engineer, resell, or use the Software for unlawful purposes without written permission.
+    </p>
+
+    <h2>Disclaimer &amp; Limitation of Liability</h2>
+    <p>
+      The Software is provided "as is" without warranty of uninterrupted or error-free operation. To the extent permitted by law, the developer is not liable for any direct or indirect loss arising from use or inability to use the Software, network congestion, third-party failures, smart-contract risks, or market volatility.
+    </p>
+
+    <h2>Privacy</h2>
+    <p>
+      See our <a href="privacy.html">Privacy Policy</a> for how data is handled.
+    </p>
+
+    <h2>Updates &amp; Contact</h2>
+    <p>
+      The developer may update these Terms at any time; continued use after updates constitutes acceptance. For inquiries, contact <a href="mailto:inforec.dev@gmail.com">inforec.dev@gmail.com</a>.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

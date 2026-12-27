@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InfoRec Labs | Developer</title>
+    <link rel="canonical" href="https://www.inforec.dev/about.html" />
+    <meta name="description" content="InfoRec Labs, developer of the InfoRec desktop tool and IRVault" />
+
+    <script src="/irvault/js/core/theme-init.js"></script>
+    <link rel="stylesheet" href="/irvault/css/theme.css" />
+    <link rel="stylesheet" href="/irvault/css/legal.css" />
+    <style>
+      .legal-brand-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .legal-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--c-fill);
+        border: 1px solid var(--c-border);
+        color: var(--c-text);
+        flex-shrink: 0;
+      }
+      .legal-back:hover {
+        background: var(--c-fill-strong);
+      }
+      .legal-back svg {
+        width: 17px;
+        height: 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="legal-page">
+      <header class="legal-head">
+        <div class="legal-brand-wrap">
+          <a href="/en/" id="legalBack" class="legal-back" title="Back" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+          <div class="legal-brand">Info<span>Rec</span> Labs</div>
+        </div>
+      </header>
+
+      <section id="en" class="legal-doc" lang="en">
+        <h1>InfoRec Labs</h1>
+        <p>InfoRec Labs is the personal software project of an independent developer, building practical tools for managing information and digital assets, keeping information and assets always under the user's own control.</p>
+
+        <h2>Apps</h2>
+        <ul>
+          <li><strong>InfoRec</strong>: a Windows desktop tool for organizing document records and printing forms, truly digitizing your records so they become a resource you can put to use. <a href="/en/InfoRec/" target="_top">Learn more</a></li>
+          <li><strong>IRVault</strong>: a non-custodial asset management tool, available as a Solana Mobile app and on the web. View your digital assets in one place by wallet address or exchange API key (app only), send on Solana, BNB Chain and Ethereum, and swap tokens. IRVault never accesses or stores your private keys or seed phrase; every transaction is signed in your own wallet app. <a href="/irvault/" target="_top">Learn more</a></li>
+        </ul>
+
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="https://inforec-auth.web.app/terms.html#en" target="_top">Terms of Use</a></li>
+          <li><a href="https://inforec-auth.web.app/privacy.html#en" target="_top">Privacy Policy</a></li>
+        </ul>
+
+        <h2>Contact</h2>
+        <ul>
+          <li>Email: <a href="mailto:inforec.dev@gmail.com">inforec.dev@gmail.com</a></li>
+          <li>Telegram: <a href="https://t.me/InfoRec_dev" target="_blank" rel="noopener">InfoRec group</a> · <a href="https://t.me/IRVault_APP" target="_blank" rel="noopener">IRVault group</a></li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var back = document.getElementById("legalBack");
+        if (window.top !== window.self) {
+          back.style.display = "none";
+          return;
+        }
+        var ref = document.referrer;
+        var fromSite = false;
+        try {
+          fromSite = !!ref && new URL(ref).origin === location.origin;
+        } catch (e) {}
+        if (fromSite && history.length > 1) {
+          back.addEventListener("click", function (e) {
+            e.preventDefault();
+            history.back();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

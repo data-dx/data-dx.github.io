@@ -244,6 +244,9 @@ body{
   color: rgba(0,0,0,.82);
   font-size: 1.05rem;
 }
+html[lang="en"] .ir-page p{
+  text-indent: 0;
+}
 .ir-page li{
   line-height: 1.75;
   color: rgba(0,0,0,.82);

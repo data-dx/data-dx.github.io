@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Privacy Policy</h1>
+    <hr />
+
+    <h2>Data Storage</h2>
+    <p>
+      All data and records created in InfoRec are stored exclusively on the user's own computer.
+    </p>
+
+    <h2>Registration Data</h2>
+    <p>
+      Applying for registration requires a registered name, contact person, email address, and phone number, along with the device ID and printed page count to verify eligibility. This information is used solely to process registration and send software-related notices, and is never shared with third parties.
+    </p>
+    <p>
+      Online registration via IRVault is subject to the <a href="https://inforec-auth.web.app/privacy.html#en" target="_blank" rel="noopener">IRVault Privacy Policy</a>.
+    </p>
+
+    <h2>Document Configuration Download Statistics</h2>
+    <p>
+      When a document configuration file is downloaded from the website, the download count is recorded to understand usage and recognize template contributors.
+    </p>
+
+    <h2>Website Analytics</h2>
+    <p>
+      This website uses Google Analytics to measure site traffic.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>
