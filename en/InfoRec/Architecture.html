@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>System Architecture | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>System Architecture</h1>
+    <hr />
+    <p>
+      InfoRec is a Windows desktop tool for information recording and form-printing management. For the full main window layout and operation, see <a href="FormInfoRec.html">Main Window</a>.
+    </p>
+
+    <h2>Main Window Areas</h2>
+    <ol>
+      <li><b><a href="architecture_menu.html">Menu Bar</a></b>: Located at the top of the window and organized into six main menus (Common, Data, Document, Records, Tools, and Support).</li>
+      <li><b><a href="Architecture_sheet.html">Workspace</a></b>: Located on the left side of the window, containing four tabs—Documents, Customer, Items, and Print Log—for switching documents, looking up reference data, and viewing records.</li>
+      <li><b><a href="architecture_inputprint.html">Input Area</a></b>: Located on the right side of the window, displaying the input form for the selected document so you can enter data, save records, and print.</li>
+    </ol>
+
+    <h2>Menu Structure</h2>
+    <ol>
+      <li><b><a href="MITCommon.html">Common</a></b>: Core daily printing operations, including <a href="FormDocEx.html">Document Exchange</a>, <a href="FormDataOwner.html">Data Owner</a>, <a href="FormPrinter.html">Printer</a>, and <a href="FormImportPrint.html">Import &amp; Print</a>.</li>
+      <li><b><a href="MITdata.html">Data</a></b>: Reference data used during form printing, including <a href="FormDataOwner.html">Data Owner</a>, <a href="FormCustomer.html">Customer</a>, <a href="FormItems.html">Items</a>, and <a href="FormDataEx.html">Data Exchange</a>.</li>
+      <li><b><a href="MITDoc.html">Document</a></b>: Creating and designing document configurations, including <a href="FormDocInfo.html">Documents</a> (<a href="FormArea.html">Area</a> / <a href="FormDocSrc.html">Source</a> / <a href="FormDocKind.html">Document Type</a>), <a href="FormDocDesign.html">Content Design</a> (<a href="FormDataAlloc.html">Data Mapping</a> / <a href="FormDataProc.html">Processing</a>), <a href="FormUIDesign.html">Input UI Design</a> (<a href="FormQueryDesign.html">Get Data</a> / <a href="FormInfoRecSaveSet.html">Record Saving</a> / <a href="FormDocRecShowSet.html">Record Display</a> / <a href="FormLayout.html">Input Layout</a>), <a href="FormDocEx.html">Document Exchange</a>, and <a href="MICopyCreation.html">Create Copy</a>.</li>
+      <li><b><a href="MITRecords.html">Records</a></b>: Managing historical records of sequentially numbered documents, including <a href="FormDocIssLog.html">Document Issue Log</a> and <a href="FormDocRecords.html">Document Records</a>.</li>
+      <li><b><a href="MITTool.html">Tools</a></b>: Application preferences and specialized tools, including <a href="FormPrefs.html">Preferences</a> and <a href="FormChkIssue.html">Check Issuing Management</a>.</li>
+      <li><b><a href="MITSupport.html">Support</a></b>: Includes <a href="../license-activation.html">Registration</a>, <a href="FormContactInfo.html">Help</a>, and <a href="home.html">Website</a>.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

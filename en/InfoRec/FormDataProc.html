@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data Processing Settings | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data Processing Settings</h1>
+    <hr />
+    <p>
+      Data Processing Settings transform data before printing so it matches the format required by your form—for example, splitting a date into year, month, and day, or converting a numeric amount into words.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Content Design &gt; Processing".</li>
+      <li>Add a function: Select an item in "Data Items", then double-click the desired function in the "Type" list under the "Functions" or "Advanced Functions" tab, or drag it directly into the "Assigned Functions" box.</li>
+      <li>Manage functions: Operate inside the "Assigned Functions" box.
+        <ol>
+          <li>Set parameters: If a function supports parameters, click it and enter the values in "Parameters".</li>
+          <li>Remove a function: Double-click the function to remove it.</li>
+          <li>Reorder: Drag a function to change the execution order.</li>
+        </ol>
+      </li>
+      <li>Notes:
+        <ol>
+          <li>"Data Items" only lists items configured to get data in "Content Design &gt; <a href="FormDataAlloc.html">Data Mapping</a>".</li>
+          <li>You can multi-select items in "Data Items" to add or remove functions across multiple items at once. Editing parameters while multiple items are selected also applies the changes to all selected items.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Feature Details</h2>
+
+    <h3>Reset</h3>
+    <p>Clears all Functions and Advanced Functions configured for this document.</p>
+
+    <h3>Data Items</h3>
+    <p>Lists the data fields to be printed on the document.</p>
+
+    <h3>Assigned Functions</h3>
+    <p>Lists the functions added to the selected data item, executed sequentially from top to bottom.</p>
+    <ol>
+      <li><b>Parameters</b>: If the selected function accepts parameters, enter them in the "Parameters" panel below.</li>
+      <li><b>Fill by Name</b>: Treats items sharing the same base name apart from trailing numbers as a group (e.g., "Amount1", "Amount2"), copying the first item's processing functions to overwrite the settings of the other items in that group.</li>
+      <li><b>Remove a function</b>: Double-click the function in the list.</li>
+    </ol>
+
+    <h3>Add Processing Functions</h3>
+    <ol>
+      <li><b>Functions</b>: Converts strings, numbers, and dates (by default, only functions matching the document's region are shown). See <a href="FormDataProc_Data.html">Functions</a> for details.
+        <ol>
+          <li><b>All Areas</b>: Displays functions for all regions.</li>
+          <li><b>Add All</b>: Adds the function selected in "Type" under "Functions" to every item in "Data Items".</li>
+        </ol>
+      </li>
+      <li><b>Advanced Functions</b>: Adjusts print formatting based on the document layout before printing, such as automatically shrinking font size or printing "Nothing Follows". See <a href="FormDataProc_Prt.html">Advanced Functions</a> for details.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDataProc.png" alt="Data Processing Settings window">
+      <figcaption class="TACenter">Data Processing Settings window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

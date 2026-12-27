@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Import &amp; Print | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Import &amp; Print</h1>
+    <hr />
+    <p>
+      Designed for batch form printing, this window lets you import multiple prepared records from <code>.xlsx</code>, <code>.tsv</code>, or <code>.txt</code> files, or load a previously saved "Save Only" record group to print all at once—saving manual entry time and reducing errors.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Common &gt; Import &amp; Print" (select a document in the main window first).</li>
+      <li>Complete at least one single-record print, then choose a "Sample Period" and click "Example" to generate a template file. Fill in your batch records following that format.</li>
+      <li>Under "Get Data", click "Import Data" to load the file, or enter a "Record Group" and click "Search" to retrieve saved records.</li>
+      <li>Review the record list and print options below, then click "Print" to start printing.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>Print a single record first to verify content and alignment—this also serves as the reference record for the template file. Run a small test batch of 3–5 records before printing in bulk.</li>
+      <li>Importing does not require Microsoft Excel and supports <code>.xlsx</code>, <code>.tsv</code>, and <code>.txt</code> files (save legacy <code>.xls</code> files as <code>.xlsx</code> or <code>.tsv</code> first).</li>
+      <li>Template files are saved in the <code>importFile\</code> subfolder under the program directory (a <code>.tsv</code> file is always generated; if Excel is installed, an <code>.xlsx</code> file is also created and opened automatically).</li>
+    </ol>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b>Sample Period / Example</b>: Pulls existing records and columns from the selected period to generate or update the import template for this document.</li>
+      <li><b>Get Data</b>:
+        <ol>
+          <li><b>Import Data</b>: Loads an <code>.xlsx</code>, <code>.tsv</code>, or <code>.txt</code> file.</li>
+          <li><b>Record Group / Search</b>: Enter a "Record Group" and click "Search" to load records saved via "Main Window &gt; Print Log &gt; Record Options &gt; Save Only".</li>
+        </ol>
+      </li>
+      <li><b>Status Info</b>: Displays the loaded record count ("Records"), "Document ID", and whether "Issue Log" auto-numbering is enabled.</li>
+      <li><b>Label Start Cell</b>: For A4 label sheets, specifies which cell to start printing from so partially used sheets are not wasted.</li>
+      <li><b>Print</b>: Select "Single" if your printer does not support automatic paper feeding.</li>
+    </ol>
+
+    <figure id="FormImportPrint_UI">
+      <img class="winimg" src="images/FormImportPrint_UI.png" alt="Import &amp; Print window">
+      <figcaption class="TACenter">Import &amp; Print window</figcaption>
+    </figure>
+
+    <figure id="FormImportPrint_File">
+      <img class="winimg" src="images/FormImportPrint_File.png" alt="Import file format example">
+      <figcaption class="TACenter">Import file format (example)</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Record Display Settings | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Record Display Settings</h1>
+    <hr />
+    <p>
+      Configure which columns appear in the main window&rsquo;s <strong>Print Log</strong> and in <strong>Document Record Management</strong>, along with their display order and column widths, so each record is easy to identify at a glance.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Document &gt; Input UI Design &gt; Record Display</strong>.</li>
+      <li>Configure displayed items:
+        <ol>
+          <li>Add: Double-click an item in <strong>Item List</strong> on the left to add it, or click <strong>&gt;&gt;</strong> to add all items to <strong>Displayed Items</strong> on the right.</li>
+          <li>Remove: Double-click an item in <strong>Displayed Items</strong> (or press the Delete key) to remove it, or click <strong>&lt;&lt;</strong> to clear the list.</li>
+          <li>Reorder: Drag items within <strong>Displayed Items</strong> to change their display order.</li>
+        </ol>
+      </li>
+      <li>Set column widths: Select a column in <strong>Displayed Items</strong> and enter a width value in <strong>Field Width</strong> at the top right (leaving it blank or entering 0 uses the default width of 88). You can also click <strong>Adjust Display Columns</strong> on the main window&rsquo;s <strong>Print Log</strong> tab to resize columns visually.</li>
+      <li>Save or reset: Click <strong>Save</strong> at the top to apply changes, or click <strong>Reset</strong> to restore the default columns.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDocRecShowSet.png" alt="Document Record Display Settings window">
+      <figcaption class="TACenter">Document Record Display Settings window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

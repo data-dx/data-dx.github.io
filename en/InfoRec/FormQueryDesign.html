@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Get Data Management | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Get Data Management</h1>
+    <hr />
+    <p>
+      Get Data Management lets you configure lookup rules for database tables (for example, by client code). When a code is entered in the main window, InfoRec automatically retrieves the matching record and fills the corresponding input fields, reducing entry errors and speeding up data entry.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Input UI Design &gt; Get Data" button.</li>
+      <li>Create a query: Click the "Add" button at the top.
+        <ol>
+          <li>Select a table: Under "Data Source", choose a "Table" and specify the "Search Fields".</li>
+          <li>Name the query: Under "Query Function &gt; Description", enter a descriptive name (for example, "Lookup by Payee Code").</li>
+          <li>Choose the function type: Select "Function Type" ("Query" or "Merge").</li>
+          <li>Select input fields:
+            <ol>
+              <li>Add: Double-click a field in "Input Item List" (or click the "^" button) to add it to "Selected Input Items".</li>
+              <li>Remove: Double-click a field inside "Selected Input Items" to remove it.</li>
+              <li>Reorder: Drag fields inside "Selected Input Items" to adjust their mapping order.</li>
+            </ol>
+          </li>
+          <li>Select source table fields:
+            <ol>
+              <li>Add: Double-click a field in "Table Fields" (or click the "^" button) to add it to "Selected Table Fields".</li>
+              <li>Remove: Double-click a field inside "Selected Table Fields" to remove it.</li>
+              <li>Reorder: Drag fields inside "Selected Table Fields" to adjust their mapping order.</li>
+            </ol>
+          </li>
+          <li>Save: Verify that the left and right field mappings match, then click "Save" at the top.</li>
+        </ol>
+      </li>
+      <li>Manage query functions:
+        <ol>
+          <li>View and edit: Select an item in "Query Function List" on the left to load and edit it, then click "Save".</li>
+          <li>Delete: Select an item in "Query Function List" on the left and click "Delete" at the top.</li>
+        </ol>
+      </li>
+      <li>Notes:
+        <ol>
+          <li>For the "Query" type, the number of selected fields on both sides must match, and they are mapped one-to-one in order.</li>
+          <li>After saving, you must assign the query function to the target input field on the "<a href="FormUIDesign_Query.html">Input UI Design - Get Data</a>" tab for it to take effect.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormQueryDesign.png" alt="Get Data Management window">
+      <figcaption class="TACenter">Get Data Management window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

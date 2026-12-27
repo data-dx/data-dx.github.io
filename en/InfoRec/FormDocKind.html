@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Type Management | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Type Management</h1>
+    <hr />
+    <p>
+      Define standard document types under each area and source (such as checks, deposit slips, and withdrawal slips) for quick selection and consistent numbering when adding documents in <a href="FormDocInfo.html">Document Management</a>.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Document &gt; <a href="FormDocInfo.html">Documents</a></strong>, then click the <strong>..</strong> button next to <strong>Document ID</strong>.</li>
+      <li>Add or edit: Click <strong>Add</strong> (or select an existing row), fill in Area ID, Source, Document ID, Document Name, and other fields, then click <strong>Save</strong> (changes are also saved automatically when closing the window).</li>
+      <li>Delete: Select the document type row to remove, click <strong>Delete</strong>, and confirm.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+    <ol>
+      <li><b>Area ID</b>: The <a href="FormArea.html">area</a> code this document type belongs to (for example, <code>TW-FIN</code>).</li>
+      <li><b>Source ID / Source Name</b>: The <a href="FormDocSrc.html">source</a> code and name this document type applies to (for example, <code>TW</code> / Financial Institutions).</li>
+      <li><b>Document ID</b>: Classification code for the document (for example, <code>01</code> for checks, <code>21</code> for deposit slips).</li>
+      <li><b>Document Name</b>: The name of this document type.</li>
+      <li><b>Version</b>: Version number of the document (defaults to <code>1</code>).</li>
+      <li><b>Document Type</b>: Grouping code (for example, <code>BANK</code>) used to organize documents of the same category.</li>
+      <li><b>Sort Order</b>: Custom display order (optional).</li>
+    </ol>
+
+    <figure id="FormDocKind">
+      <img class="winimg" src="images/FormDocKind.png" alt="Document Type Management window">
+      <figcaption class="TACenter">Document Type Management window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

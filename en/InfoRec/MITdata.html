@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data</h1>
+    <hr />
+    <p>
+      The "Data" menu manages the reference data commonly used during form printing. Setting up these records in advance significantly speeds up daily data entry.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="FormDataOwner.html">Data Owner</a></b>: Manage basic details, contact persons, and bank accounts for the user or organization using the software, so they can be quickly referenced during printing.</li>
+      <li><b><a href="FormCustomer.html">Customer</a></b>: Maintain external contact records, such as check payees, transfer beneficiaries, or mail recipients.</li>
+      <li><b><a href="FormItems.html">Items</a></b>: Predefine frequently used item names, specifications, unit prices, or account codes so they can be quickly looked up by code during entry.</li>
+      <li><b><a href="FormDataEx.html">Data Exchange</a></b>: Batch-import existing external contact or item data, or export your data for backup.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

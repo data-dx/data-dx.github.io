@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Support | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Support</h1>
+    <hr />
+    <p>
+      The "Support" menu provides access to software registration, help resources, and the project website.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="../license-activation.html">Registration</a></b>: View trial or registration status, and submit, assist with, or complete software registration (see <a href="../license-activation.html">Registration</a> for details).</li>
+      <li><b><a href="FormContactInfo.html">Help</a></b>: Provides usage guidance, community discussion channels, and contact information for reaching the developer.</li>
+      <li><b><a href="home.html">Website</a></b>: Opens the InfoRec project website for the latest updates and feature documentation.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

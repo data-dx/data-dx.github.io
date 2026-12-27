@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digitizing Forms into Configurations | InfoRec</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-page">
+
+  <h1>Digitizing Forms into Configurations</h1>
+  <hr>
+
+  <p class="ir-lead">
+    A document configuration defines the background image, input fields, and data processing rules. Once set up, you can enter data, print directly onto forms, and save records.
+  </p>
+
+  <h2>Step 1: Prepare Document Details</h2>
+  <p>
+    Start by defining identifiable metadata for a single document (Area / Source / Document ID / Version / Name). For example:
+  </p>
+  <ul>
+    <li>Area ID: TWBANK (Taiwan Financial Sector)</li>
+    <li>Source ID: 700 (Chunghwa Post)</li>
+    <li>Document ID: 21, Version: 1, Name: Passbook Savings Deposit Slip</li>
+  </ul>
+
+  <h2>Step 2: Create a Document Image</h2>
+  <p>
+    Document editing and Document Mode rely on a background image. Convert the paper or electronic form into a PNG image first to serve as the visual base for positioning fields.
+  </p>
+
+  <h2>Step 3: Add a Document Configuration</h2>
+  <p>
+    Create the document's basic record under "Documents":
+  </p>
+  <ul>
+    <li>Area: The organization, region, or country the document belongs to (for classification and management).</li>
+    <li>Source: Sub-category under the Area (such as Finance, Accounting, or HR).</li>
+    <li>Document ID: Can include dimensions, version, and name for easy identification and tracking.</li>
+  </ul>
+
+  <h2>Step 4: Design Print Content</h2>
+  <ul>
+    <li>Visual layout: Arrange input positions, text labels, stamps, and other elements on the form.</li>
+    <li>Data mapping: Map a single entered value to multiple positions or assign it by group.</li>
+    <li>Data processing: Configure formatting conversions (such as splitting dates or converting numeric amounts into words).</li>
+  </ul>
+
+  <h2>Step 5: Design Input UI</h2>
+  <ul>
+    <li>Quick setup: Quickly generate a basic input layout when a form has only a few fields.</li>
+    <li>Manual layout: Customize field sizes and positions, and organize fields into logical sections.</li>
+    <li>Document Mode: Display the document background image during entry to improve visual alignment and consistency.</li>
+  </ul>
+
+  <h2>Step 6: Common Features</h2>
+  <ul>
+    <li>Get Data: Build lookup rules visually (for example, entering a code to auto-fill a name or title).</li>
+    <li>Field settings: Configure field names, mapped fields, display options, and more.</li>
+    <li>Input controls: Format restrictions, dropdown lists, calculations, field jumping, and more.</li>
+  </ul>
+
+  <p class="ir-lead">
+    If you run into difficulties while designing a document configuration, feel free to ask in the community or contact the developer by email for assistance.
+  </p>
+
+</body>
+</html>

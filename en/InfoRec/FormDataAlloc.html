@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data Mapping | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data Mapping</h1>
+    <hr />
+    <p>
+      This feature defines how document data is fetched, referenced, and shared during printing, allowing data entered once to be printed in multiple places on the document.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Content Design &gt; Processing &gt; Data Mapping" button (or "Document &gt; Content Design &gt; Data Mapping").</li>
+      <li>Mapping setup:
+        <ol>
+          <li>Add:
+            <ol>
+              <li>Area A (Items That Get Data) / Area B (Items That Use Data from A): Drag an item from "Unassigned Data Items" with the left mouse button into the target area (A or B).</li>
+              <li>Area C (Items That Share Data with A or B): First click the source item in Area A or B, then drag an item from "Unassigned Data Items" with the left mouse button into Area C.</li>
+            </ol>
+          </li>
+          <li>Reorder: Drag items directly within the same area to change their order.</li>
+          <li>Remove: Double-click an item in any assigned area to remove it.</li>
+        </ol>
+      </li>
+      <li>Toolbar actions:
+        <ol>
+          <li>Reset: Clears all mappings and moves all items back to "Unassigned Data Items".</li>
+          <li>Save: Saves the current mapping settings.</li>
+        </ol>
+      </li>
+      <li>Note: Areas A, B, and C follow a hierarchy. You must assign an item to Area A before setting up corresponding items in Area B or C.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+    <ol>
+      <li><b>Unassigned Data Items</b>: When "All Items" is checked, all data items in the document (including assigned ones) are listed. When unchecked, only unassigned items are shown.</li>
+      <li><b>A: Items That Get Data</b>: Directly receives data entered or imported by the user. This is the default behavior.</li>
+      <li><b>B: Items That Use Data from A</b>: References the value of an item in Area A. For example, if a date needs to appear in multiple places on the same document (such as a check and its stub), the user only needs to enter it once, and the item in Area B will reference that date.</li>
+      <li><b>C: Items That Share Data with A or B</b>: Shares the same data record with an item in Area A or B. For example, splitting a single date across separate year, month, and day fields, then using Data Processing functions to extract and print each part.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDPOrder.png" alt="Data Mapping window">
+      <figcaption class="TACenter">Data Mapping window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

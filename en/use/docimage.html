@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create a Document Image | InfoRec</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-page">
+
+  <h1>Create a Document Image</h1>
+  <hr>
+
+  <p style="margin-top:0;">
+    Before creating a document configuration for form printing or data collection, you usually need to convert your paper or electronic document into a background image (such as a PNG). This image lets you position input fields (text, stamps, etc.) accurately and serves as a visual reference during data entry in Document Mode. When needed, you can also print the entered data together with the background image.
+  </p>
+
+  <strong>Image Specifications (Recommended)</strong>
+  <ol>
+    <li>Format: PNG image.</li>
+    <li>For editing: 124 DPI is recommended (for smooth on-screen editing and positioning).</li>
+    <li>For printing: At least 300 DPI is recommended (to ensure crisp print output).</li>
+  </ol>
+
+  <p>
+    There are many ways to turn a document into an image, such as scanning, saving as an image, printing to a file, or taking a screenshot. Below are the most common approaches:
+  </p>
+
+  <strong>Method 1: Convert Directly to PNG</strong>
+  <ol>
+    <li>Paper documents: Scan the document at a high-clarity setting and save it as a PNG file.</li>
+    <li>Electronic documents: For DOC, XLS (or other spreadsheets), ODT, PDF, etc., use the original editor or a "Print to Image" tool to export as PNG.</li>
+  </ol>
+
+  <strong>Method 2: Convert to PDF First, Then to PNG (Recommended)</strong>
+  <p>
+    For a more reliable workflow and consistent output quality, convert the document to PDF first, then convert the PDF to PNG:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Convert to PDF first</strong>
+      <ul>
+        <li>Paper documents: Scan the document and save it as a PDF.</li>
+        <li>Electronic documents: For DOC, XLS, ODT, PDF, etc., export or print the file to PDF from its editor.</li>
+      </ul>
+    </li>
+
+    <li>
+      <strong>Install conversion tools (optional)</strong>
+      <ul>
+        <li>
+          ImageMagick: Converts PDFs and various image formats into the target image format. Website:
+          <a href="https://imagemagick.org/index.php" target="_blank" rel="noopener">https://imagemagick.org/index.php</a>
+        </li>
+        <li>
+          Ghostscript: Required by ImageMagick to render PDF files into images. Website:
+          <a href="https://www.ghostscript.com/releases/gsdnld.html" target="_blank" rel="noopener">https://www.ghostscript.com/releases/gsdnld.html</a>
+        </li>
+        <li>Note: If using these tools from the command line, make sure they are properly installed and available in your system PATH if needed.</li>
+      </ul>
+    </li>
+
+    <li>
+      <strong>FileToImg (utility)</strong>: Included in the InfoRec application folder to convert PDF files into PNG images.
+    </li>
+  </ol>
+
+</body>
+</html>

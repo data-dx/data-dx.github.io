@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Management | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Management</h1>
+    <hr />
+    <p>
+      Add, edit, and delete document definitions. To configure fields, print positions, and processing rules on a document, go to <strong>Document &gt; <a href="FormDocDesign.html">Content Design</a></strong>.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Document &gt; Documents</strong>.</li>
+      <li>Add a document:
+        <ol>
+          <li>Click <strong>Add</strong>.</li>
+          <li>On the <strong>Document Settings</strong> tab, select or enter <strong>Area ID</strong>, <strong>Source ID</strong>, <strong>Document ID</strong>, <strong>Version</strong>, and <strong>Document Name</strong>, enter the paper <strong>Width</strong> and <strong>Height</strong> (in millimeters), and choose an <strong>Image File</strong>.</li>
+          <li>If needed, switch to the <strong>Advanced Settings</strong> tab to configure print layout, input mode, or feature options.</li>
+          <li>Click <strong>Save</strong> on the toolbar to finish.</li>
+        </ol>
+      </li>
+      <li>Edit or delete: Select a document in <strong>Document List</strong> at the bottom left to modify and save it, or click <strong>Delete</strong> to remove it.</li>
+      <li>Notes:
+        <ol>
+          <li>Fields marked with * (Area ID, Source ID, Document ID, Document Name, Width, Height) are required.</li>
+          <li>Click the <strong>..</strong> button next to a field to manage its lookup list: <a href="FormArea.html">Area Management</a>, <a href="FormDocSrc.html">Document Source Management</a>, and <a href="FormDocKind.html">Document Type Management</a>.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Feature Details</h2>
+
+    <h3>Document Settings</h3>
+    <ol>
+      <li><b>Area ID / Area Name</b>: Top-level category for organizing documents (for example, <code>TW-FIN</code> for Taiwan Finance or <code>ISMS</code> for Information Security Management System).</li>
+      <li><b>Source ID / Source</b>: The issuing organization or source of the document (for example, <code>700</code> for Chunghwa Post).</li>
+      <li><b>Document ID / Version / Document Name</b>: Identifies and names the document (for example, <code>01</code> for checks). Select an existing document type from the drop-down list or enter a new ID directly.</li>
+      <li><b>Document Region</b>: Specifies the applicable region for the document so <a href="FormDataProc.html">Data Processing</a> can filter region-specific formats.</li>
+      <li><b>Multi-page Group ID / Page Number</b>: Used for multi-page documents (leave blank for single-page documents). For a 3-page document, create a separate document definition for each page with the same <strong>Multi-page Group ID</strong> (for example, <code>DOC-01</code>) and set <strong>Page Number</strong> to <code>1</code>, <code>2</code>, and <code>3</code>. InfoRec will treat them as one multi-page document for data entry, page switching, and printing.</li>
+      <li><b>Width / Height</b>: Physical dimensions of the document paper in millimeters.</li>
+      <li><b>Image File</b>:
+        <ol>
+          <li>Scan the form or document into an image file to use as the background guide in <a href="FormDocDesign.html">Content Design</a>.</li>
+          <li>Advanced options:
+            <ol>
+              <li>When <strong>Document Mode</strong> is selected, the background image is displayed in <a href="FormLayout.html">Input Layout Design</a> and the <a href="architecture_inputprint.html">main window input area</a>.</li>
+              <li>When <strong>Print Background Image</strong> is checked, the background image is printed together with the entered data.</li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+      <li><b>Document List</b>: Displays all documents under the currently selected area and source (Doc No., Version, Document Name). Click any row to view or edit it.</li>
+    </ol>
+
+    <h3>Advanced Settings</h3>
+    <ol>
+      <li><b>Print Layout</b>:
+        <ol>
+          <li><b>Standard</b>: One record per document (default). You can specify the number of copies to print.</li>
+          <li><b>Multiple Columns</b>: Used when a single sheet contains multiple items arranged across columns and rows (commonly for label printing). Prints identical or consecutive records by configuring <strong>Per Row</strong> (items), <strong>Per Page</strong> (rows), and the full-sheet <strong>Image File</strong>.</li>
+        </ol>
+      </li>
+      <li><b>Input Mode</b>:
+        <ol>
+          <li><b>Document Mode</b>: Displays the document image directly in the input area for paper-like form filling.</li>
+          <li><b>Default Mode</b>: A standard form interface without a background image. When there are few fields, InfoRec arranges them automatically; for documents with many fields, use <a href="FormLayout.html">Input Layout Design</a> to customize the layout.</li>
+        </ol>
+      </li>
+      <li><b>Options</b>:
+        <ol>
+          <li><b>Save Only</b>: Saves entered data without printing.</li>
+          <li><b>Backup Saved Records</b>: Permanently backs up the original input data whenever a record is saved or printed, so it can still be recovered even if the print log entry is later deleted (checked by default for new documents).</li>
+          <li><b>Document Issue Log</b>: For pre-numbered documents (such as checks or invoices). Used together with <a href="FormInfoRecSaveSet.html">Document Record Save Settings</a> and <a href="FormDocIssLog.html">Document Issue Log</a> so structured records can be analyzed and managed in <a href="FormDocRecords.html">Document Record Management</a>.</li>
+          <li><b>Print Background Image</b>: Prints the background image along with the entered data (for example, full-page A4 application forms).</li>
+          <li><b>Specify Main Documents</b>: Check this when the document serves as a shared attachment, then enter the linked main document IDs in <strong>Main Document</strong> below (separated by commas, for example: <code>40903,40904</code>).</li>
+        </ol>
+      </li>
+    </ol>
+
+    <figure id="FormDocInfo">
+      <img class="winimg" src="images/FormDocInfo.png" alt="Document Information Management window (Document Settings)">
+      <figcaption class="TACenter">Document Information Management window (Document Settings)</figcaption>
+    </figure>
+
+    <figure id="FormDocInfo_tabAdvSets">
+      <img class="winimg" src="images/FormDocInfo_tabAdvSets.png" alt="Advanced Settings tab">
+      <figcaption class="TACenter">Advanced Settings tab</figcaption>
+    </figure>
+
+    <figure id="FormDocInfo_InpMode_Doc">
+      <img class="winimg" src="images/FormDocInfo_InpMode_Doc.png" alt="Document Mode">
+      <figcaption class="TACenter">Input mode: Document Mode</figcaption>
+    </figure>
+
+    <figure id="FormDocInfo_InpMode_Default">
+      <img class="winimg" src="images/FormDocInfo_InpMode_Default.png" alt="Auto-generated input layout">
+      <figcaption class="TACenter">Input mode: Default Mode (auto layout)</figcaption>
+    </figure>
+
+    <figure id="FormDocInfo_InpMode_Custom">
+      <img class="winimg" src="images/FormDocInfo_InpMode_Custom.png" alt="Custom input layout">
+      <figcaption class="TACenter">Input mode: Default Mode (custom layout)</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

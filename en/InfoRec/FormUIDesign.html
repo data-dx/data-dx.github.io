@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Input UI Design | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Input UI Design</h1>
+    <hr />
+    <p>
+      Input UI Design helps streamline data entry and improve accuracy—for example, auto-filling dates, calculating tax, or looking up contact details by code—so data entry is faster and less prone to mistakes.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Input UI Design".</li>
+      <li>Assign a function: Select a field in "Input Field List", then double-click the desired function on the "Input Processing" or "Get Data" tab, or drag it into the "Assigned Functions" box.</li>
+      <li>Notes:
+        <ol>
+          <li>When opened for the first time, printable items from the document are automatically added.</li>
+          <li>The order in "Input Field List" determines the data entry order; drag items to reorder them.</li>
+          <li>You can select multiple fields in "Input Field List" to add or remove functions for several fields at once.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Features</h2>
+
+    <h3>Additional Settings</h3>
+    <ol>
+      <li><b>Get Data</b>: Retrieve needed data via table lookups. See <a href="FormQueryDesign.html">Get Data</a>.</li>
+      <li><b>Record Saving</b>: Categorize and save records based on conditions (on input or on print) for easier lookup and management later. See <a href="FormInfoRecSaveSet.html">Record Saving</a>.</li>
+      <li><b>Record Display</b>: Choose the key fields shown in the main window's "Print Log" so each record is easy to identify. See <a href="FormDocRecShowSet.html">Record Display</a>.</li>
+      <li><b>Input Layout</b>: Customize the position and size of each input field in the input window. See <a href="FormLayout.html">Input Layout</a>.</li>
+    </ol>
+
+    <h3>Input Field Management</h3>
+    <ol>
+      <li>
+        <b>Input Field List</b>: Fields presented in the main window for users to enter data.
+        <ol>
+          <li><b>Add</b>: Add a non-printable field, typically used for lookups or record storage.</li>
+          <li><b>Delete</b>: Remove the selected field and its assigned functions.</li>
+          <li><b>Sync</b>: Add variable-text fields newly created in "Document &gt; Content Design" that are not yet in the list.</li>
+          <li><b>Reset</b>: Clear all fields and reload every editable field from the document, with an option to keep existing processing functions.</li>
+          <li><b>Name</b>: Set the display name of the input field.</li>
+          <li><b>Reorder</b>: Drag input fields to change the data entry order.</li>
+        </ol>
+      </li>
+      <li>
+        <b>Assigned Functions</b>: Functions assigned to the selected field, executed in order from top to bottom.
+        <ol>
+          <li><b>Configure parameters</b>: If a function accepts parameters, select it to enter parameter values.</li>
+          <li><b>Remove function</b>: Double-click the function to remove it.</li>
+          <li><b>Reorder</b>: Drag the function to change its execution order.</li>
+          <li><b>Fill by Name</b>: Fields that share the same name after stripping trailing digits are treated as one group (for example, "Item1" and "Item2" on an invoice). Other fields in the group copy the functions and parameters of the first field, replacing any existing functions.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h3>Data Processing Functions</h3>
+    <ol>
+      <li><b>Input Processing</b>: Functions that assist data entry, such as auto-fill, calculations, date formatting, and input constraints. See <a href="FormUIDesign_Proc.html">Input Processing</a>.</li>
+      <li><b>Get Data</b>: Lookup functions created under the "Get Data" button above—for example, entering a code to auto-fill a name, bank account, and address. See <a href="FormUIDesign_Query.html">Get Data</a>.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormUIDesign.png" alt="Input UI Design window">
+      <figcaption class="TACenter">Input UI Design window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

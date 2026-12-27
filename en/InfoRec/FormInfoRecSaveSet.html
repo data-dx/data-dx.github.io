@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Record Save Settings | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Record Save Settings</h1>
+    <hr />
+    <p>
+      Configure how input fields are mapped and saved to target database table columns when a document is printed or saved, making records available for future lookup and management.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Document &gt; Input UI Design &gt; Record Saving</strong>.</li>
+      <li>Create a save mapping: Click <strong>Add</strong> at the top.
+        <ol>
+          <li>Set a name: Enter a name in <strong>Description</strong> (for example, &ldquo;Save Record&rdquo;).</li>
+          <li>Select input items to save:
+            <ol>
+              <li>Add: Double-click an item in <strong>Input Item</strong> on the left to add it, or click <strong>&gt;&gt;</strong> to add all items to <strong>Input Item List</strong>.</li>
+              <li>Remove: Double-click an item in <strong>Input Item List</strong> to remove it, or click <strong>&lt;&lt;</strong> to clear the list.</li>
+              <li>Reorder: Drag items within <strong>Input Item List</strong> to adjust the mapping order.</li>
+            </ol>
+          </li>
+          <li>Select target saved fields:
+            <ol>
+              <li>Add: Double-click a field in <strong>Saved Fields</strong> on the right to add it, or click <strong>&lt;&lt;</strong> to add all fields to <strong>Saved Field List</strong> (you can filter common fields first using the <strong>Template</strong> drop-down).</li>
+              <li>Remove: Double-click a field in <strong>Saved Field List</strong> to remove it, or click <strong>&gt;&gt;</strong> to clear the list.</li>
+              <li>Reorder: Drag fields within <strong>Saved Field List</strong> to align them with the input items.</li>
+            </ol>
+          </li>
+          <li>Save: Once both sides match properly, click <strong>Save</strong> at the top. The entry will appear in <strong>Record Save Settings</strong> below.</li>
+          <li>Reset: Click <strong>Reset</strong> at the top to discard unsaved changes.</li>
+        </ol>
+      </li>
+      <li>Template management:
+        <ol>
+          <li>Add or overwrite: Add the desired fields to <strong>Saved Field List</strong>, enter a template name in <strong>Template</strong>, and click <strong>Save as Template</strong>. If the name already exists, confirming will overwrite the existing template.</li>
+          <li>Use a template: Select a template from the <strong>Template</strong> drop-down to display its fields in <strong>Saved Fields</strong>, then click <strong>&lt;&lt;</strong> to add them all to <strong>Saved Field List</strong>.</li>
+          <li>Delete a template: Select the template from the <strong>Template</strong> drop-down and click <strong>Delete Template</strong>.</li>
+        </ol>
+      </li>
+      <li>Manage save settings:
+        <ol>
+          <li>View or edit: Click an entry in <strong>Record Save Settings</strong> below to load and edit it, then click <strong>Save</strong> at the top.</li>
+          <li>Delete: Select an entry in <strong>Record Save Settings</strong> below and click <strong>Delete</strong> at the top.</li>
+          <li>Repeating Items:
+            <ol>
+              <li>Purpose: After configuring save settings for the first line of repeating detail fields, automatically generate save mappings for the remaining numbered items sharing the same base name (for example, at least 2 numbered items such as &ldquo;Item1&rdquo;, &ldquo;Item2&rdquo;, &ldquo;Item3&rdquo;&hellip;).</li>
+              <li>Execute: Click <strong>Repeating Items</strong> to open the configuration dialog, then click OK to generate the remaining detail save mappings automatically.</li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormInfoRecSaveSet.png" alt="Document Record Save Settings window">
+      <figcaption class="TACenter">Document Record Save Settings window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

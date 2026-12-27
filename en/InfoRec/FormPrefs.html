@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Preferences | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Preferences</h1>
+    <hr />
+    <p>
+      Configure InfoRec&rsquo;s interface display, number formatting, password login, and multi-user database settings.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Open <strong>Tools &gt; Preferences</strong> from the main window menu.</li>
+      <li>Adjust the desired settings, click <strong>Save</strong>, and restart InfoRec for changes to take effect.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+    <h3>Interface</h3>
+    <ol>
+      <li><b>Language</b>: Includes 24 built-in languages, which can be customized or extended as needed.</li>
+      <li><b>Interface Style</b>: Previews immediately when selected; reverts if not saved.</li>
+      <li><b>Full Screen</b>: Launches InfoRec in full-screen mode.</li>
+      <li><b>Font, Font Size</b>: A font size of 12&ndash;14 is recommended.</li>
+      <li><b>Recommended Environment</b>: 1920&times;1080 screen resolution with 100%&ndash;125% Windows display scaling.</li>
+    </ol>
+
+    <h3>Numbers</h3>
+    <ol>
+      <li><b>Number Format</b>: Thousands separator and decimal point symbols; defaults to your Windows regional settings.</li>
+      <li><b>Amount in Words</b>: Converts numeric amounts on checks and vouchers into words; defaults to your Windows regional settings.</li>
+    </ol>
+
+    <h3>Password Login and Multi-user</h3>
+    <ol>
+      <li><b>Account Login</b>: Requires a username and password to sign in. Default username: <code>ADMIN</code>, password: <code>admin</code>.</li>
+      <li><b>AD Login</b>: Integrates with Active Directory domains and can be used alongside Account Login.</li>
+      <li><b>IP Address, Database Path (Multi-user)</b>: Set the remote server IP address and database path to run InfoRec in network multi-user mode.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormPrefs.png" alt="Preferences window">
+      <figcaption class="TACenter">Preferences window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

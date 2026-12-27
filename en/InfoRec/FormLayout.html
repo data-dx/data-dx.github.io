@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Input Layout | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Input Layout</h1>
+    <hr />
+    <p>
+      Input Layout provides a visual designer for customizing the data entry interface, offering an alternative to the system-generated input layouts (Default Mode and Document Mode). Users can freely reposition and resize field components, and in Document Mode, load a document background image to enhance the layout.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Input UI Design &gt; Input Layout" button.</li>
+      <li>Adjust existing components:
+        <ol>
+          <li>Move and resize: Check "Adjust Position and Size" in the top-left corner to drag components or resize their borders in the design area below (hold Ctrl to select multiple items).</li>
+          <li>Auto fit: Check "Auto Fit" so components automatically resize based on text length.</li>
+          <li>Edit and locate: Change the label of a selected component in "Display Name" on the left; use the "Find Item" dropdown to quickly locate a specific component, and use "Zoom" to adjust the viewing scale.</li>
+        </ol>
+      </li>
+      <li>Precise alignment and batch adjustments:
+        <ol>
+          <li>Select a reference component to view its Top, Left, Width, and Height values under "Position and Size" in the center.</li>
+          <li>Click "&gt;&gt;" to copy those values to "Set Position and Size" on the right, then select one or more target components (by dragging a selection box with the mouse) and click the corresponding "Set" button to resize or align them in a batch.</li>
+        </ol>
+      </li>
+      <li>Add and delete components:
+        <ol>
+          <li>Add: Click "L" (text label) or "S" (rectangular frame), then click a spot in the design area below to place it. Check "Add Repeatedly" to place multiple items in a row.</li>
+          <li>Delete: Select a component and click the "Delete Item" button.</li>
+        </ol>
+      </li>
+      <li>Save: Once the layout is complete, click the "Save" button to apply your changes.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormLayout.png" alt="Input Layout window">
+      <figcaption class="TACenter">Input Layout window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

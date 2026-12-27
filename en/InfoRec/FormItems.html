@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Items | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Items</h1>
+    <hr />
+    <p>
+      Pre-define frequently used items—such as parts, products, line items, currencies, or accounting codes—so you can select or enter an item code while filling out forms to insert them quickly and accurately.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Data &gt; Items".</li>
+      <li>Click "Add" or press Enter at the last column of the table to add a new row, then click "Save" when finished.</li>
+      <li>Select a row and click "Delete" to remove an item.</li>
+    </ol>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b>Area / Source ID / Document ID</b>: Defines the scope of each item—document-specific, shared within the same source, shared within the same area, or left blank for system-wide use. When opening a document, InfoRec automatically matches the most specific list first without conflicts (for example, the currencies shown in the screenshot are system-wide).</li>
+      <li><b>Item ID / Item Name</b>: The code and name used for quick lookup and insertion while filling out forms.</li>
+      <li><b>Unit Price / Unit</b>: Optional fields that are automatically filled in when printing documents.</li>
+    </ol>
+
+    <figure id="FormItems">
+      <img class="winimg" src="images/FormItems.png" alt="Items window">
+      <figcaption class="TACenter">Items window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Printer | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Printer</h1>
+    <hr />
+    <p>
+      Before printing a document, select the printer you want to use for it.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li><b>Location</b>: "Common &gt; Printer".</li>
+      <li><b>Setup</b>: Select a "Printer", configure the Paper Tray and Orientation, adjust Margins if needed, and click "Save".</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>If the printed text is misaligned, adjust "Margins". See <a href="../use/print-layout.html">Print Alignment Guide</a> for details.</li>
+      <li>If a paper mismatch warning appears, set "Paper Size" to "Document size".</li>
+    </ol>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b>Document</b>: Displays the current document name along with its paper Width and Length (mm).</li>
+      <li><b>Printer</b>: Assigns the printer for this document (saved per document and user account).</li>
+      <li><b>Paper Tray</b>: Specifies the paper tray (such as manual feed); leave unset to use the printer default.</li>
+      <li><b>Paper Size</b>: Matches the actual document size by default.</li>
+      <li><b>Sides</b>: Form printing typically uses "Single-sided" (default).</li>
+      <li><b>Single sheet (non-continuous)</b>: Uncheck this option when using continuous tractor-feed paper.</li>
+      <li><b>Orientation</b>: Choose "Portrait" or "Landscape" to match how the paper feeds into your printer. A live diagram on the right shows the feed and print orientation.</li>
+      <li><b>Margins</b>: Adjust "Top" and "Left" values (mm, up to 2 decimal places) to shift the entire print layout.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormPrinter.png" alt="Printer settings window">
+      <figcaption class="TACenter">Printer settings window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

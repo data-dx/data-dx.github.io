@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Exchange | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Exchange</h1>
+    <hr />
+    <p>
+      Document Exchange lets users share pre-configured document templates. Importing existing templates saves significant setup time.
+    </p>
+
+    <h2>How to Use</h2>
+    <h3>Import from File</h3>
+    <ol>
+      <li>Obtain a document template package (<code>.zip</code>) and place it inside the InfoRec folder.</li>
+      <li>Go to "Common &gt; Document Exchange", click "Import", and select the template file.</li>
+    </ol>
+
+    <h3>Import from Online</h3>
+    <ol>
+      <li>In "Common &gt; Document Exchange", set "Source" to "Network" and wait 3–5 seconds for the downloadable document list to load.</li>
+      <li>Select a document under "Online Docs" and click "Import", or double-click the item directly.</li>
+      <li><b>Notes</b>:
+        <ol>
+          <li>When the list is long, filter by Area, Source ID, Source, or Document Name before importing.</li>
+          <li>Online import requires an active support period (see <a href="../license-activation.html">Software Registration</a>).</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b>Export</b>: Exports a document from "Available Docs" into a template package for backup or sharing with other users.</li>
+      <li><b>Delete</b>: Removes unwanted document templates (available only when "Source" is set to "File").</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDocEx.png" alt="Document Exchange window">
+      <figcaption class="TACenter">Document Exchange window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

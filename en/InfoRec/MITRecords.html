@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Records | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Records</h1>
+    <hr />
+    <p>
+      The "Records" menu manages sequentially numbered documents (such as checks, invoices, or custom-numbered forms), saving printed data by serial number for future lookup, report export, and tracking.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="FormDocIssLog.html">Document Issue Log</a></b>: Register the starting and ending serial numbers of a document batch. During printing, the system automatically assigns each number in sequence and logs the record.</li>
+      <li><b><a href="FormDocRecords.html">Document Records</a></b>: Search historical records by date or serial number, export Excel or HTML reports, batch-update document statuses, and print payment acknowledgement receipts.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b> Complete the following setup before using the features in this menu:</p>
+    <ol>
+      <li><b><a href="FormDocInfo.html">Documents</a></b>: Under "Advanced Settings &gt; Options", check "Document Issue Log".</li>
+      <li><b><a href="FormInfoRecSaveSet.html">Record Saving</a></b>: Map the document fields to the corresponding columns in the records table.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

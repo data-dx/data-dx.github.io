@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data Exchange | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data Exchange</h1>
+    <hr />
+    <p>
+      Batch import and export "Customers" and "Reference Items" (such as products, currencies, or accounting codes) using Excel or CSV files—making it easy to organize existing records, create backups, or transfer data between computers.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Data &gt; Data Exchange".</li>
+      <li>Under "Data Type", select "Customers" or "Reference Items".</li>
+      <li><b>Import</b>: Click "Import", select a file (supports <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code>), and click "Save" once loaded to write the records into InfoRec.</li>
+      <li><b>Export</b>: Click "Export" to export all records as a UTF-8 CSV file for editing, backup, or reuse as an import template.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>The default folder is <code>ImportFile</code> under the program directory, which includes format samples and also stores exported files.</li>
+      <li>Importing CSV files does not require Microsoft Excel; importing <code>.xlsx</code> or <code>.xls</code> files requires Microsoft Excel installed on your computer.</li>
+      <li>When importing "Customers", entries with matching codes are overwritten with the new data, and common date formats (including Gregorian and local calendar formats) are recognized automatically to avoid import failures.</li>
+      <li>Importing "Reference Items" preserves all Area, Source, and Document scope mappings. You can choose to keep existing records (overwriting matching codes) or clear all existing items before importing.</li>
+    </ol>
+
+    <figure id="FormDataEx">
+      <img class="winimg" src="images/FormDataEx.png" alt="Data Exchange window">
+      <figcaption class="TACenter">Data Exchange window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

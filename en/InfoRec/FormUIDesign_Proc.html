@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Input UI Design - Input Processing | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Input UI Design - Input Processing</h1>
+    <hr />
+    <p>
+      Input Processing transforms, calculates, looks up, or validates field values when entering or leaving a field, reducing repetitive typing and data entry mistakes.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Input UI Design &gt; Input Processing".</li>
+      <li>Add a function: Select a field in "Input Field List", choose a category under "Input Type", then double-click the desired function in "Processing Function" or drag it into "Assigned Functions".</li>
+      <li>Manage functions: Operate inside the "Assigned Functions" box.
+        <ol>
+          <li>Configure parameters: If a function accepts parameters, select it to enter parameter values.</li>
+          <li>Remove function: Double-click the function to remove it.</li>
+          <li>Reorder: Drag the function to change its execution order.</li>
+        </ol>
+      </li>
+      <li>Note: You can select multiple fields in "Input Field List" to add or remove functions for several fields at once.</li>
+    </ol>
+
+    <h2>Features</h2>
+
+    <h3>Auto-fill</h3>
+    <ol>
+      <li><b>Auto-fill Owner Code</b>: Fills in the Data Owner's code when the field is empty.</li>
+      <li><b>Auto-fill Owner Name</b>: Fills in the Data Owner's name when the field is empty.</li>
+      <li><b>Auto-fill Bank Account</b>: Fills in the Data Owner's account number for the selected bank.</li>
+      <li><b>Auto-fill Last Value</b>: Fills in the value previously entered in this field.</li>
+      <li>
+        <b>Apply Default Value</b>: Fills in a specified value when the field is empty.<br>
+        Parameter: "Default Value" — enter the desired default text.
+      </li>
+      <li><b>Apply Registered Serial</b>: Fills in the earliest unused document serial number from "Document Issue Log".</li>
+      <li>
+        <b>Generate Date Serial (AD)</b>: Generates a unique serial number combining today's Gregorian date with a sequential number.<br>
+        Parameter: "Serial Length" (defaults to 4 digits if left blank).<br>
+        Example: With Serial Length set to 3, the first entry on 2026-12-13 becomes "20261213001".
+      </li>
+      <li><b>Generate Custom Serial</b>: After you enter the first serial number, it automatically increments by 1 on each print. Letters are supported—for example, "A001" increments to "A002".</li>
+      <li>
+        <b>Copy From Field if Empty</b>: Automatically copies the value from a specified field when this field is empty.<br>
+        Parameter: "Field ID" — enter the source field number.
+      </li>
+      <li>
+        <b>Copy Value to Field on Exit</b>: Copies this field's value to one or more target fields upon leaving this field.<br>
+        Parameter: "Field ID" — separate multiple field numbers with commas.
+      </li>
+      <li>
+        <b>Copy Value to Field If Matched</b>: Upon leaving this field, if the entered text matches any specified "Keywords", copies the value of the source field to the target field.<br>
+        Parameters:
+        <ol>
+          <li>"Source Field": Field number to copy from (leave blank to use the current field).</li>
+          <li>"Target Field": Field number to paste into.</li>
+          <li>"Keywords": Trigger text to match; multiple keywords can be listed (for example, separated by commas).</li>
+        </ol>
+        Example:
+        <ol>
+          <li>Setup: Assign this function to "Mailing Address" (field 05), set "Source Field" to "03" (Permanent Address), "Target Field" to "05", and "Keywords" to "same, same as above".</li>
+          <li>Input: Enter "same" in "Mailing Address" and leave the field; the permanent address is automatically copied into "Mailing Address".</li>
+        </ol>
+      </li>
+      <li>
+        <b>Set Value If Two Fields Match</b>: Fills this field with a symbol when two specified fields have identical values; clears it otherwise.<br>
+        Parameters:
+        <ol>
+          <li>"Source Field 1": First field number to compare.</li>
+          <li>"Source Field 2": Second field number to compare.</li>
+          <li>"Symbol": Symbol to insert when matched (defaults to "✓" if left blank).</li>
+        </ol>
+        Example: On a deposit slip, if the payee name matches the depositor name, automatically check the "Self" option.
+      </li>
+      <li>
+        <b>Pick Staff and Fill ID</b>: Used when a document needs internal staff details. Assign this function to the name field; entering a name fills in the staff ID and related fields, or opens a selection list if multiple staff share the same name.<br>
+        Parameters:
+        <ol>
+          <li>"ID Field": Field number for the staff ID (required).</li>
+          <li>"Unit Field": Field number for the department/unit (optional).</li>
+          <li>"Extension Field": Field number for the phone extension (optional).</li>
+          <li>"Email Field": Field number for the email address (optional).</li>
+        </ol>
+        Example:
+        <ol>
+          <li>Setup: Assign this function to "Applicant" (name field, 02), set "ID Field" to "01", "Unit Field" to "03", and "Extension Field" to "04".</li>
+          <li>Input: Enter "Alex Lin" and leave the field. If only one match exists, the ID, unit, and extension fill in automatically; if multiple matches exist, pick one from the list (to choose another person with the same name, clear the ID field and re-select).</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h3>Calculation</h3>
+    <ol>
+      <li>
+        <b>Sum Previous Fields</b>: Sums the amounts in a specified number of fields immediately preceding this field.<br>
+        Parameter: "Field Count".<br>
+        Example: If 5 amount fields precede this field, enter 5 to calculate their total automatically.
+      </li>
+      <li>
+        <b>Calculation Formula</b>: Automatically calculates a result from a formula.<br>
+        Parameters:
+        <ol>
+          <li>"Formula": Reference fields using "@" followed by a 2-digit field number, such as "@01*@02".</li>
+          <li>"Decimal Places": Number of decimal places to keep in the result.</li>
+        </ol>
+        Example: If quantity is field 01 and unit price is field 02, entering "@01*@02" automatically calculates the subtotal.
+      </li>
+      <li>
+        <b>Frequency Count</b>: Counts how many specified fields contain data (non-empty counts as 1, empty counts as 0, then evaluated by the formula).<br>
+        Parameter: "Target Field" — build an expression using "@" plus 2-digit field numbers, such as "@01+@02+@03".<br>
+        Example: With "@01+@02+@03", if two of those three fields have data, the result is 2.
+      </li>
+      <li>
+        <b>Calc Tax (Exclude VAT)</b>: Calculates tax from the pre-tax amount in the preceding field.<br>
+        Parameters:
+        <ol>
+          <li>"Tax Rate": Defaults to 0.05 if left blank.</li>
+          <li>"Decimal Places": Defaults to 0 if left blank.</li>
+        </ol>
+        Example: Pre-tax amount 1000 with tax rate 0.05 yields tax of 50.
+      </li>
+      <li>
+        <b>Calc Tax (Include VAT)</b>: Back-calculates tax from the tax-inclusive amount in the preceding field.<br>
+        Parameters:
+        <ol>
+          <li>"Tax Rate": Defaults to 0.05 if left blank.</li>
+          <li>"Decimal Places": Defaults to 0 if left blank.</li>
+        </ol>
+        Example: Tax-inclusive amount 1050 with tax rate 0.05 yields tax of 50.
+      </li>
+      <li>
+        <b>Rounding</b>: Rounds using standard half-up rounding to the specified number of decimal places.<br>
+        Parameter: "Decimal Places" (defaults to 0 for whole numbers if left blank).<br>
+        Example: For "3.45", setting 0 gives "3"; setting 1 gives "3.5".
+      </li>
+      <li>
+        <b>Set Decimal Places</b>: Formats numeric values to a fixed number of decimal places.<br>
+        Parameter: "Places".
+      </li>
+    </ol>
+
+    <h3>Date</h3>
+    <ol>
+      <li>
+        <b>Quick Input to Date (AD)</b>: Converts plain digits directly into a Gregorian date.<br>
+        Example: Entering "20261213" or "1151213" converts to "2026/12/13".
+      </li>
+      <li>
+        <b>Quick Input to Date (TW)</b>: Converts plain digits directly into a Taiwan ROC calendar date.<br>
+        Example: Entering "20261213" or "1151213" converts to "115/12/13".
+      </li>
+      <li>
+        <b>Combine Date</b>: For Document Mode when year, month, and day are entered in three separate fields. Assign this function to the "Year" field; upon leaving the "Day" field, InfoRec combines them into a full Gregorian date, validates the format, and saves it (both Gregorian and ROC years are converted to Gregorian).<br>
+        Example: Entering year "115" (or "2026"), month "12", and day "13" saves as "2026/12/13" when leaving the Day field.
+      </li>
+      <li>
+        <b>Auto-fill Date</b>: Fills in today's date when the field is empty, with optional month or day offsets.<br>
+        Parameters:
+        <ol>
+          <li>"Month Offset": Months to add or subtract (negative values allowed).</li>
+          <li>"Day Offset": Days to add or subtract (negative values allowed).</li>
+        </ol>
+        Example: Setting Month Offset to 1 fills in today's date next month. When paired with "Auto-fill Last Value", each new record automatically advances 1 month from the previous record's date.
+      </li>
+      <li><b>Auto-fill Time</b>: Fills in the current date and time when the field is empty.</li>
+    </ol>
+
+    <h3>Advanced</h3>
+    <ol>
+      <li>
+        <b>Keyword Search</b>: Filters a specified table as you type keywords; once only one matching record remains, automatically fills in its value field (such as a code).<br>
+        Parameters: Under "Keyword Search Source", select "Table", "Search Field", "Value Field", and "Move To Field".<br>
+        Example: Combine with a "Get Data" query to first look up a code by keyword, then automatically populate all related details.
+      </li>
+      <li><b>Find Customer by Name</b>: Dedicated to the Customer table; type a name keyword, and once only one match remains, automatically fills in the code.</li>
+      <li><b>Find Customer by Code</b>: When entering a code, automatically switches the main window to the "Customer" tab and jumps to the closest matching code so you can cross-check records while typing.</li>
+      <li>
+        <b>Set Print Copies</b>: Upon leaving this field, automatically sets the main window's print copy count to the entered number (resets to 1 if left blank), eliminating manual adjustments.<br>
+        Example: Assign to a "Packages" field on a shipping label; entering "5" and leaving the field automatically sets the copy count to 5.
+      </li>
+      <li>
+        <b>Show Print Result on Exit</b>: For Document Mode; displays the formatted print output when leaving the field.<br>
+        Example: Previews all formatting rules configured in "Processing" (such as thousand separators, converting numeric amounts into words, date formats, prefixes, and suffixes). Re-entering the field switches back to raw input, and the raw input is preserved when saving.
+      </li>
+    </ol>
+
+    <h3>Check &amp; Select</h3>
+    <ol>
+      <li>
+        <b>Checkbox (Input)</b>: Replaces any typed input in the field with a specified symbol.<br>
+        Parameter: "Symbol" (defaults to "✓" if left blank).
+      </li>
+      <li>
+        <b>Radio Button (Input)</b>: Only one option in a group can be selected. Typing anything in this field replaces it with the specified symbol and clears all other fields in the same group.<br>
+        Parameters:
+        <ol>
+          <li>"Symbol": Symbol to insert (defaults to "✓" if left blank).</li>
+          <li>"Member ID": 2-digit field numbers of all group members concatenated without commas—for example, "030405" for fields 03, 04, and 05.</li>
+        </ol>
+      </li>
+      <li>
+        <b>Document Radio Button (By Order)</b>: For Document Mode; click directly to select one option in a group and save its sequential index (such as 1, 2, 3).<br>
+        Parameters:
+        <ol>
+          <li>"Symbol": Symbol to insert when selected (defaults to "✓" if left blank).</li>
+          <li>"Circular appearance": Renders the selection indicator as a circle.</li>
+        </ol>
+      </li>
+      <li>
+        <b>Checkbox (Click)</b>: Click once to check, click again to uncheck; multiple options can be selected.<br>
+        Parameter: "Symbol" (defaults to "✓" if left blank).
+      </li>
+      <li>
+        <b>Radio Button (Click)</b>: Click to select; only one option in the group can be selected.<br>
+        Parameters:
+        <ol>
+          <li>"Symbol": Symbol to insert when selected (defaults to "✓" if left blank).</li>
+          <li>"Member ID": 2-digit field numbers of all group members concatenated without commas—for example, "030405" for fields 03, 04, and 05.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h3>Constraints</h3>
+    <ol>
+      <li><b>Numeric Only</b>: Allows only numeric digits in the field.</li>
+      <li>
+        <b>Limit Input Length</b>: Restricts the maximum number of characters (each letter, digit, or CJK character counts as 1).<br>
+        Parameter: "Max Length" (blank or 0 means unlimited).
+      </li>
+      <li>
+        <b>Select Input Field Group</b>: Based on entering 1–4 in this field, enables only the corresponding group of fields while locking and clearing the other groups.<br>
+        Parameters: "Group 1" through "Group 4" — enter the field numbers belonging to each group.<br>
+        Example: On a form with "Individual (1)" and "Organization (2)" sections, entering 1 enables only Group 1 and locks and clears Group 2.
+      </li>
+      <li>
+        <b>Jump to Field When Empty</b>: Skips directly to a specified field when this field is left blank.<br>
+        Parameter: "Field ID".<br>
+        Example: On an invoice, leaving line item 2 blank jumps straight to the total field.
+      </li>
+    </ol>
+
+    <h3>Field Property</h3>
+    <ol>
+      <li>
+        <b>Password Masking</b>: Masks typed characters with a specified symbol.<br>
+        Parameter: "Symbol" (defaults to "*" if left blank).
+      </li>
+      <li><b>Read-only</b>: Makes the field view-only so it cannot be edited.</li>
+    </ol>
+
+    <h3>Text Format</h3>
+    <ol>
+      <li><b>Force Lowercase (EN)</b>: Converts all English letters to lowercase.</li>
+      <li><b>Force Uppercase (EN)</b>: Converts all English letters to uppercase.</li>
+      <li><b>Convert to Half-width</b>: Converts full-width letters, digits, and punctuation to half-width.</li>
+      <li><b>Convert to Full-width</b>: Converts half-width letters, digits, and punctuation to full-width.</li>
+      <li>
+        <b>Pad String (On Enter)</b>: When entering the field, pads shorter values with "0" to reach the target length.<br>
+        Parameters:
+        <ol>
+          <li>"Length": Target character length after padding.</li>
+          <li>"Direction (L0/R1)": Enter 0 to pad on the left, or 1 to pad on the right (defaults to 0 if left blank).</li>
+        </ol>
+      </li>
+      <li>
+        <b>Pad String (On Exit)</b>: When leaving the field, pads shorter values with "0" to reach the target length.<br>
+        Parameters:
+        <ol>
+          <li>"Length": Target character length after padding.</li>
+          <li>"Direction (L0/R1)": Enter 0 to pad on the left, or 1 to pad on the right (defaults to 0 if left blank).</li>
+        </ol>
+        Example: With Length set to 5 and Direction set to 0 (pad left), entering "12" becomes "00012".
+      </li>
+      <li>
+        <b>Replace with Fixed Text</b>: Immediately replaces any entered content with a specified text or symbol.<br>
+        Parameter: "Symbol".<br>
+        Example: Set the parameter to "Non-Negotiable"; typing any character (such as "1") immediately replaces it with "Non-Negotiable", saving repetitive typing.
+      </li>
+      <li>
+        <b>Auto Wrap by Length</b>: When text exceeds the specified length, splits it in half and places the two halves into the next two fields (the current field keeps the full text; if within the limit, the full text goes to the next field and the second field is cleared).<br>
+        Parameter: "Split Char" — enter the character limit.<br>
+        Example: On a non-printable "Organization Name" field (field 01) with limit 10, entering a 14-character name places the first 7 characters into field 02 (line 1) and the remaining 7 characters into field 03 (line 2).
+      </li>
+    </ol>
+
+    <h3>Component</h3>
+    <ol>
+      <li>
+        <b>Dropdown List</b>: Turns the field into a dropdown selector.<br>
+        Parameters:
+        <ol>
+          <li>"ID(0)/Value(1)": Enter 0 to store the option index, or 1 to store the option text.</li>
+          <li>Options: Enter one option per line and click "Save", or click "Get File" to import from a text file, or "Get Group" to load item names from the same group.</li>
+        </ol>
+      </li>
+      <li><b>Image Display</b>: Displays an image in the field.</li>
+      <li><b>Multi-line Text</b>: Allows multi-line text input in the field.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormUIDesign_InputProc.png" alt="Input UI Design - Input Processing tab">
+      <figcaption class="TACenter">Input UI Design - Input Processing tab</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

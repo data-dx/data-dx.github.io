@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Input Area | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Input Area</h1>
+    <hr />
+    <p>
+      The Input Area is located on the right side of the main window and displays the input form for the selected document. It supports three layout modes—Document mode, Default mode (auto-generated), and Custom mode—allowing you to preview or print as soon as the fields are filled in.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Select a document in the Workspace (and choose a Data Owner if needed). The input form for that document will appear in the Input Area.</li>
+      <li>Fill in each field in order. For fields with a lookup code, enter a code or keyword to populate contact or item details automatically.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>Press Enter to move to the next field. Turning off "Preview" lets you enter and print multiple documents continuously without using the mouse, improving efficiency.</li>
+      <li>Use "Copies" to set the number of copies to print. For label documents, you can specify the "Label Start Cell" or check "Fill Sheet".</li>
+      <li>On lower-resolution screens, drag the divider between the Workspace and Input Area or adjust "Zoom" so the entire document is visible for easier entry.</li>
+      <li>Printed data is saved to the "<a href="Architecture_sheet.html">Print Log</a>" tab in the Workspace.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/Architecture_IO.png" alt="Input Area">
+      <figcaption class="TACenter">Input Area</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

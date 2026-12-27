@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Content Design - Common Area | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Content Design - Common Area</h1>
+    <hr />
+    <p>
+      Adjusts canvas zoom, component names, and sample content, and lets you fine-tune component position and size using numeric values.
+    </p>
+
+    <h2>Feature Details</h2>
+
+    <h3>Basic Settings</h3>
+    <ol>
+      <li><b>Auto Fit</b>: When checked, text components automatically resize their width to fit the text, and image components display at their original dimensions. When unchecked, you can manually adjust width and height.</li>
+      <li><b>Zoom</b>: Magnifies the canvas for easier viewing without affecting print output. Type a percentage (100–200) and press Enter or leave the field to apply, or select a value from the dropdown.</li>
+      <li><b>Font size, Top / Left / Width / Height</b>: Regardless of the zoom level, all displayed and entered values represent the actual printed dimensions (100% scale). For example, at 150% zoom, font size still displays 12 while appearing enlarged on screen.</li>
+      <li><b>Font for newly added components</b>: Defaults to the most commonly used font among existing components in the document. If the document has no components yet, it uses a print-friendly font suitable for the current interface language, which can be changed via the font dropdown.</li>
+      <li><b>Component Name</b>: Automatically numbered by the system (read-only). Use the dropdown to quickly locate a component.</li>
+      <li><b>Display Name</b>: Custom label (must be unique) used in Data Mapping and the input interface. You can also select components from this dropdown.</li>
+      <li><b>Sample Content</b>: Enter preview text to display on the canvas.</li>
+      <li><b>Length</b>: Shows the character count of the sample content.</li>
+    </ol>
+
+    <h3>Position and Size</h3>
+    <ol>
+      <li><b>Top / Left / Width / Height</b>: Adjusts position and dimensions numerically.</li>
+      <li><b>Get</b>: Reads the coordinates and dimensions of the currently selected component.</li>
+      <li><b>Set</b>: Applies the entered values to the currently selected component (or all multi-selected components), making it easy to align items or unify sizes.</li>
+    </ol>
+
+    <figure id="FormDocDesign_Base">
+      <img class="winimg" src="images/FormDocDesign_Base.png" alt="Document Content Design - Common Area">
+      <figcaption class="TACenter">Common Area</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

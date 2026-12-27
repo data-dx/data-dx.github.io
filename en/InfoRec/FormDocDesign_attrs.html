@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Content Design - Component Properties | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Content Design - Component Properties</h1>
+    <hr />
+    <p>
+      Configures display styles, batch formatting, and alignment based on the selected component type (text or image).
+    </p>
+
+    <h2>Text Type</h2>
+
+    <h3>Text Settings</h3>
+    <p>
+      Adjusts font, size, bold, italic, underline, and horizontal/vertical alignment. When multiple components are selected, changes apply to all of them simultaneously.
+    </p>
+
+    <h3>Copy Content</h3>
+    <ol>
+      <li><b>To Group / To Selected</b>: Both perform the exact same action, differing only in scope.
+        <ol>
+          <li><b>To Group</b>: Applies to all members of the group that the currently selected component belongs to (such as grouped boxes for an account number or amount).</li>
+          <li><b>To Selected</b>: Applies to all currently selected components.</li>
+        </ol>
+      </li>
+      <li><b>Source settings</b>: Always uses the current settings shown in the "Text Settings" panel.</li>
+      <li><b>Properties applied</b>: Font, font size, bold/italic/underline, font color, horizontal alignment, vertical alignment, borders, and the "Auto Fit" checkbox state.</li>
+      <li><b>Unchanged properties</b>: When "Auto Fit" in the Common Area is unchecked, component width and height are not changed (use "Position and Size" to unify dimensions). Position and group membership are also unchanged.</li>
+      <li><b>Sample text box</b>: Leave blank to keep each component's existing sample content. If text is entered, all target components will have their sample content updated to that text (e.g., entering "2" to easily identify a group of boxes).</li>
+      <li><b>Applicable components</b>: When both "Variable Text" and "Fixed Text" components are selected together, changes apply only to Variable Text; images and lines are unaffected.
+        <p class="ir-note"><b>Note:</b> After selecting multiple components, making changes directly in the "Text Settings" panel also applies immediately to all selected components.</p>
+      </li>
+    </ol>
+
+    <h3>Align &amp; Arrange</h3>
+    <p>
+      The following actions work on both grouped components and drag-selected (multi-selected) components.
+    </p>
+    <ol>
+      <li><b>Set as Left End of Group (→) / Set as Right End of Group (←)</b>: Used to designate the leftmost and rightmost components when distributing a group horizontally; not required when using drag-selection.</li>
+      <li><b>Distribute Horizontally (↹)</b>: Spaces components evenly along the horizontal axis.
+        <ol>
+          <li><b>Drag-selected</b>: Uses the leftmost and rightmost selected components as the boundaries and distributes the rest evenly by horizontal position.</li>
+          <li><b>Group</b>: Designate the left and right ends first, then click "Distribute Horizontally" to space all components in the group evenly by sequence number.</li>
+        </ol>
+      </li>
+      <li><b>Align Top (╤)</b>: Aligns the top edge of all components in the group or selection to the last clicked component.</li>
+      <li><b>Align Right (⇥)</b>: Aligns the right edge of all components in the group or selection to the last clicked component. Suitable for vertical columns; using it on a horizontal group will stack items on the same vertical line—use "Align Top" instead.</li>
+    </ol>
+
+    <figure id="FormDocDesign_attrs_Str">
+      <img class="winimg" src="images/FormDocDesign_Item_attrs_Str.png" alt="Document Content Design - Component Properties (Text Type)">
+      <figcaption class="TACenter">Component Properties - Text Type</figcaption>
+    </figure>
+
+    <h2>Image Type</h2>
+    <p>
+      When an image component is selected, click "Image Settings" to add or replace the image file.
+    </p>
+
+    <figure id="FormDocDesign_attrs_Img">
+      <img class="winimg" src="images/FormDocDesign_Item_attrs_Img.png" alt="Document Content Design - Component Properties (Image Type)">
+      <figcaption class="TACenter">Component Properties - Image Type</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

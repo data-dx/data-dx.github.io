@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document</h1>
+    <hr />
+    <p>
+      The "Document" menu is used to create, design, and manage document configurations, covering paper dimensions and background images, print layouts, data processing, and input interface design.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="FormDocInfo.html">Documents</a></b>: Create and manage basic document details, paper dimensions, background images, and advanced options.
+        <ol>
+          <li><b><a href="FormArea.html">Area Management</a></b>: Categorize documents by domain or use case (e.g., <code>TW-FIN</code>, <code>ISMS</code>).</li>
+          <li><b><a href="FormDocSrc.html">Source Management</a></b>: Maintain issuing institutions or sources under each area (e.g., <code>700</code> Chunghwa Post).</li>
+          <li><b><a href="FormDocKind.html">Document Type Management</a></b>: Maintain document codes and types under each source (e.g., <code>01</code> Check).</li>
+        </ol>
+      </li>
+      <li><b><a href="FormDocDesign.html">Content Design</a></b>: Configure the position, font, color, and image of each print element on the document.
+        <ol>
+          <li><b><a href="FormDataAlloc.html">Data Mapping</a></b>: Define how input data is mapped, referenced, or shared across print elements.</li>
+          <li><b><a href="FormDataProc.html">Processing</a></b>: Configure date, number, and string splitting/conversion rules as well as automatic pre-print formatting.</li>
+        </ol>
+      </li>
+      <li><b><a href="FormUIDesign.html">Input UI Design</a></b>: Plan the order, constraints, automatic calculations, and lookup helpers for input fields.
+        <ol>
+          <li><b><a href="FormQueryDesign.html">Get Data</a></b>: Configure lookups from tables such as Customer or Items to auto-fill input fields.</li>
+          <li><b><a href="FormInfoRecSaveSet.html">Record Saving</a></b>: Specify which record fields to store and how they map to document fields.</li>
+          <li><b><a href="FormDocRecShowSet.html">Record Display</a></b>: Choose which columns appear in the Main Window "Print Log" and in Document Records.</li>
+          <li><b><a href="FormLayout.html">Input Layout</a></b>: Customize the arrangement and width of input fields to streamline entry for multi-field documents.</li>
+        </ol>
+      </li>
+      <li><b><a href="FormDocEx.html">Document Exchange</a></b>: Download document configurations from the official website, or import and export configuration files to quickly obtain or share templates.</li>
+      <li><b><a href="MICopyCreation.html">Create Copy</a></b>: Generate a customized copy from an existing document (for example, printing distinct logos and account names for different accounts at the same bank) while sharing the rest of the design.</li>
+    </ol>
+    <p class="ir-note"><b>Note:</b></p>
+    <ol>
+      <li>"Content Design", "Input UI Design", and "Create Copy" are enabled only after selecting a document in the Main Window.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

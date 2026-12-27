@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Content Design | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Content Design</h1>
+    <hr />
+    <p>
+      Visually customize the printed content of a document by adding text or image components. Click a single component or drag-select multiple components to move or resize them directly on the canvas.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Content Design".</li>
+      <li>Add the needed text or image components under the "Components" tab, then drag them to position and resize them on the document background image below.</li>
+      <li>Set the component name, display name, and sample content in the "Common Area", and adjust font, alignment, borders, or image source under "Component Properties".</li>
+      <li>Once the layout is complete, use "Data Mapping" and "Processing" at the top to configure how input data maps to and transforms for each printed field.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+
+    <h3>Top Buttons</h3>
+    <ol>
+      <li><b><a href="FormDataAlloc.html">Data Mapping</a></b>: Configures which components display each entered or imported data item (for example, mapping a single date to separate year, month, and day fields).</li>
+      <li><b><a href="FormDataProc.html">Processing</a></b>: Defines data transformation and formatting rules (for example, splitting a date into year, month, and day, or converting <code>1000</code> into words).</li>
+    </ol>
+
+    <h3>Design Areas</h3>
+    <ol>
+      <li><b><a href="FormDocDesign_Base.html">Common Area</a></b>: Adjusts canvas zoom, component position, size, names, and sample content.</li>
+      <li><b><a href="FormDocDesign_Item.html">Components</a></b>: Adds, deletes, or clears printable components on the document, supporting both text and image types in dynamic or fixed forms, as well as toggling whether each component prints.</li>
+      <li><b><a href="FormDocDesign_attrs.html">Component Properties</a></b>: Configures font, size, style, color, borders, and alignment for text components, or selects the image source for image components, and provides copy-format and alignment tools.</li>
+    </ol>
+    <p class="ir-note">
+      <b>Note:</b> When designing check documents, setting the display name of the parallel crossing lines to <code>CrossedCheck</code> or the "Non-negotiable" mark to <code>Nonnegotiable</code> automatically adds corresponding checkboxes in the main window's input area, letting users toggle whether to print them without modifying the design.
+    </p>
+
+    <figure id="FormDocDesign">
+      <img class="winimg" src="images/FormDocDesign.png" alt="Document Content Design window">
+      <figcaption class="TACenter">Document Content Design window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

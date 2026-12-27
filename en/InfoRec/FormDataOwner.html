@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data Owner | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data Owner</h1>
+    <hr />
+    <p>
+      "Data Owner" refers to the individual, organization, or institution using InfoRec to manage or print documents. Use this window to maintain their profiles.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Common &gt; Data Owner".</li>
+      <li><b>Add / Delete</b>: Click "Add", fill in the details, and click "Save" (click "Cancel" to discard changes). To remove an entry, select it from the list below and click "Delete".</li>
+      <li><b>Add Bank Accounts</b>: When managing or printing financial documents (such as checks or deposit slips), add bank account details for the data owner.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>A data owner must be created before adding bank accounts.</li>
+      <li>Entering a valid Bank Code automatically fills in the corresponding bank name.</li>
+      <li>Deleting a data owner also deletes their associated document issue logs and print records.</li>
+    </ol>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b>Data Owner</b>: Code and Name are required; other fields such as Short Name, Alias, Tax ID, Telephone, Fax No., and Address are optional.</li>
+      <li><b>Contact Info</b>: Stores details of the contact person handling correspondence or administration (for example, an accountant).</li>
+      <li><b>Bank Info</b>: Manages the data owner's bank accounts for printing financial documents (checks, deposit slips, etc.) and querying history records.</li>
+    </ol>
+
+    <figure id="FormDataOwner_User">
+      <img class="winimg" src="images/FormDataOwner_User.png" alt="Data Owner window - Data Owner tab">
+      <figcaption class="TACenter">Data Owner</figcaption>
+    </figure>
+    <figure id="FormDataOwner_Contact">
+      <img class="winimg" src="images/FormDataOwner_Contact.png" alt="Data Owner window - Contact Info tab">
+      <figcaption class="TACenter">Contact Info</figcaption>
+    </figure>
+    <figure id="FormDataOwner_BankAccount">
+      <img class="winimg" src="images/FormDataOwner_BankAccount.png" alt="Data Owner window - Bank Info tab">
+      <figcaption class="TACenter">Bank Info</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

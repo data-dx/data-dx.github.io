@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data Processing Settings - Advanced Functions | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data Processing Settings - Advanced Functions</h1>
+    <hr />
+    <p>
+      Advanced Functions adjust print formatting based on the document layout before printing—such as automatically shrinking font size when text is too long, or printing "Nothing Follows" when a field is empty.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Content Design &gt; Processing &gt; Advanced Functions".</li>
+      <li>Add a function: Select an item in "Data Items", then double-click the desired function in the "Type" list under "Advanced Functions", or drag it directly into the "Assigned Functions" box.</li>
+      <li>Manage functions: Operate inside the "Assigned Functions" box.
+        <ol>
+          <li>Set parameters: If a function supports parameters, click it and enter the values.</li>
+          <li>Remove a function: Double-click the function to remove it.</li>
+          <li>Reorder: Drag a function to change the execution order.</li>
+        </ol>
+      </li>
+      <li>Note: You can multi-select items in "Data Items" to add or remove functions across multiple items at once. Editing parameters while multiple items are selected also applies the changes to all selected items.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+    <ol>
+      <li>
+        <b>Limit Text Rows</b>: Shrinks the font size only when the content exceeds the specified number of lines.<br>
+        Parameter: "Max Rows" (defaults to 2 lines if left blank).<br>
+        Example: When "Max Rows" is set to 2, text of 1 to 2 lines keeps its original font size, and shrinks automatically only if it exceeds 2 lines.
+      </li>
+      <li>
+        <b>Auto-fit Text</b>: Automatically shrinks the font size as needed within the available field space so the entire content fits.<br>
+        Parameters: "Prefix", "Suffix".<br>
+        Example: Adds the specified prefix and suffix first, then shrinks the font size if needed. For amount "100" with Prefix "NT$" and Suffix "-", it prints "NT$100-".
+      </li>
+      <li>
+        <b>Compact Align Left</b>: Prints immediately to the right of the preceding data field without leaving a gap.<br>
+        Example: On a horizontal envelope, printing city "Taipei City" followed by district "Wanhua Dist." outputs them seamlessly side by side.
+      </li>
+      <li>
+        <b>Compact Align Top</b>: Prints immediately below the preceding data field without leaving a gap.<br>
+        Parameters:
+        <ol>
+          <li>"Y | Start Origin": Enter "Y" for the first field in the sequence, and leave the rest blank.</li>
+          <li>"Suffix": Text appended below the field. For example, if only a street number is entered without "No." (or "號"), the suffix is automatically appended when printing.</li>
+        </ol>
+        Example: When printing a vertical envelope address with road, lane, alley, and number fields, if lane and alley are empty, the number prints directly beneath the road name with its suffix attached.
+      </li>
+      <li>
+        <b>Show Annex if Value Exists</b>: Prints specified companion items only when this data field has content.<br>
+        Parameters: "Annex 1", "Annex 2" — enter the names of the companion items.<br>
+        Example: On a delivery slip, item number "2" on the left is printed only when line item "Product 2" has content; if left empty, it is not printed.
+      </li>
+      <li>
+        <b>Nothing Follows</b>: Across multiple line-item fields, prints "Nothing Follows" in the first empty field.<br>
+        Parameter: Custom text to print; if left blank, prints "Nothing Follows" (or the localized text from the language file).<br>
+        Example: On an invoice, multi-select "Item 2" through "Item 7" in "Data Items" and add this function. If only 3 items are entered, "Item 4" will print "Nothing Follows".
+      </li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDataProc_Prt.png" alt="Data Processing Settings - Advanced Functions tab">
+      <figcaption class="TACenter">Data Processing Settings - Advanced Functions tab</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Customer | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Customer</h1>
+    <hr />
+    <p>
+      "Customer" refers to any party you exchange documents with (such as organizations, institutions, or individuals). Use this window to manage their basic information.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Common &gt; Customer".</li>
+      <li><b>Add / Delete</b>: Click "Add", enter the details, and click "Save" (click "Cancel" to discard changes). To remove an entry, select it in the list below and click "Delete".</li>
+      <li><b>Edit / Search</b>: Select an entry in "Customer List" to edit it, or enter a "Name Keyword" and click "Search" to filter (click "All" to show every entry again).</li>
+    </ol>
+
+    <h2>Features</h2>
+
+    <h3>Basic Info</h3>
+    <ol>
+      <li><b>Customer ID</b>: A Customer ID is required for the system to automatically add or update records during preview or printing. Use a code that is easy to remember and type (such as a phone number or the last 5 digits of a Tax ID).</li>
+      <li><b>Name and Basic Fields</b>: "Customer Name" is required; other fields such as Short Name, Alias, Recipient, Tax ID (with built-in format validation), Telephone, Fax No., Website, and Note are optional.</li>
+      <li><b>Bank Info</b>: Bank details used for deposits or wire transfers for that party.</li>
+    </ol>
+
+    <h3>Contact Address</h3>
+    <ol>
+      <li><b>Address Fields</b>: Enter structured address details such as Postal Code, City, District, Street, Building/Floor, and Room.</li>
+      <li><b>Contact Info</b>: Enter details for the contact person representing that party.</li>
+    </ol>
+
+    <figure id="FormCUS_base">
+      <img class="winimg" src="images/FormCUS_base.png" alt="Customer window - Basic Info tab">
+      <figcaption class="TACenter">Basic Info tab</figcaption>
+    </figure>
+
+    <figure id="FormCUS_address">
+      <img class="winimg" src="images/FormCUS_address.png" alt="Customer window - Contact Address tab">
+      <figcaption class="TACenter">Contact Address tab</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

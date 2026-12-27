@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Tools | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Tools</h1>
+    <hr />
+    <p>
+      The "Tools" menu provides application interface preferences and specialized management utilities.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="FormPrefs.html">Preferences</a></b>: Personalize language, font, interface theme (such as dark mode), number format, and password sign-in settings.</li>
+      <li><b><a href="FormChkIssue.html">Check Issuing Management</a></b>: Designed for checking-account staff at financial institutions to manage blank checkbook issuance, account-specific check printing, and pickup tracking.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

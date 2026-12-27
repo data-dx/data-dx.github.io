@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Menu Bar | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Menu Bar</h1>
+    <hr />
+    <p>
+      The Menu Bar is located at the top of the main window and is organized into 6 menus by purpose.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="MITCommon.html">Common</a></b>: Document Exchange, Data Owner, Printer, and Import &amp; Print—the most frequently used features.</li>
+      <li><b><a href="MITdata.html">Data</a></b>: Data Owner, Customer, Items, and Data Exchange—stores reference data that can be reused during data entry.</li>
+      <li><b><a href="MITDoc.html">Document</a></b>: Documents, Content Design, Input UI Design, Document Exchange, and Create Copy—used to design or customize document configurations.</li>
+      <li><b><a href="MITRecords.html">Records</a></b>: Document Issue Log and Document Records—stores document records by serial number for future lookup.</li>
+      <li><b><a href="MITTool.html">Tools</a></b>: Preferences and Check Issuing Management.</li>
+      <li><b><a href="MITSupport.html">Support</a></b>: Registration, Help, and the project documentation website.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

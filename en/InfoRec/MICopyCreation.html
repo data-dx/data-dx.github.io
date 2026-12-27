@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Create Document Copy | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Create Document Copy</h1>
+    <hr />
+    <p>
+      When the same document ID requires multiple layout variations (for example, checks issued in different years, or different branches printing their own organization name and logo), you can create a dedicated copy for each data owner and customize its layout and settings independently without affecting the shared template.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Create Copy".</li>
+      <li>First select the document and corresponding data owner in the main window (for bank documents, set up the bank account first).</li>
+      <li>Click "Create Copy" to open a confirmation dialog showing the target data owner or account (for example, account <code>00012345678901</code>).</li>
+      <li>Verify the target and click "OK" to create the dedicated copy, which you can then customize independently. Click "Cancel" to keep using the shared template.</li>
+    </ol>
+    <p class="ir-note">
+      <b>Note:</b> If a copy already exists for that target, a second confirmation prompt will appear: re-creating it deletes the existing copy and copies from the shared template again, removing any custom text or images on the previous copy.
+    </p>
+
+    <figure id="MICopyCreation">
+      <img class="winimg" src="images/MICopyCreation.png" alt="Create Document Copy confirmation dialog">
+      <figcaption class="TACenter">Create Document Copy confirmation dialog</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

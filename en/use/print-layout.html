@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Print Alignment Guide | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Print Alignment Guide</h1>
+    <hr />
+    <p>
+      Inaccurate print alignment is usually caused by a revised form layout or printer margin settings. Follow the troubleshooting steps below to align text accurately onto your forms.
+    </p>
+
+    <nav aria-label="Table of Contents">
+      <ol>
+        <li><a href="#revision">Part 1: Irregular Offset (Document Revision)</a></li>
+        <li><a href="#alignment">Part 2: Consistent Offset</a></li>
+        <li><a href="#printer">Part 3: Choosing a Printer</a></li>
+        <li><a href="#troubleshoot">Part 4: Common Issues</a></li>
+        <li><a href="#videos">Part 5: Video Tutorials</a></li>
+        <li><a href="#contact">Part 6: Still Having Trouble?</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="revision">Part 1: Irregular Offset (Document Revision)</h2>
+    <p>
+      If the printed output shows an irregular offset (some fields align while others are shifted), the form itself has usually been revised. For minor shifts, you can fine-tune positions under "Document &gt; <a href="../InfoRec/FormDocDesign.html">Content Design</a>". If the layout has changed significantly or you prefer not to adjust it yourself, prepare the following materials so the developer can help create an updated configuration:
+    </p>
+    <ol>
+      <li><b>Scan a blank form</b>: Use a clean, complete form (for example, a check including its stub) and scan it at 300 DPI as a PNG or PDF. Place a larger sheet of colored paper behind the form and center it on the scanner so the edges are easy to detect and crop.</li>
+      <li><b>Measure the actual dimensions</b>: Measure the outer width and length of the form with a ruler in millimeters (mm; 1 cm = 10 mm, e.g., width 228 mm, length 84.6 mm).</li>
+      <li><b>Include a filled sample</b>: If it is a custom form for your organization, include a filled-out sample so the print fields can be designed to match your workflow.</li>
+      <li><b>Send to the developer</b>: Share the scan, measurements, and sample in the community or send them to <a href="../about.html">the developer</a>. Once the configuration is ready, simply import it to start using it.</li>
+    </ol>
+    <figure>
+      <img class="winimg" src="images/print-irregular.png" alt="Illustration of irregular offset caused by document revision">
+      <figcaption class="TACenter">Irregular offset (usually caused by a revised form)</figcaption>
+    </figure>
+
+    <h2 id="alignment">Part 2: Consistent Offset</h2>
+    <p>
+      Adjust settings under "Common &gt; <a href="../InfoRec/FormPrinter.html">Printer</a>". Do not test-print on A4 paper—use a single actual form (such as a deposit slip) instead. If you test on a photocopy, its content, size, trim, and margins must match the original 100% for the test to be meaningful.
+    </p>
+    <ol>
+      <li><b>Printed on the back</b>: Flip the form over before feeding it into the printer.</li>
+      <li><b>Completely blank (printed outside the form)</b>: In "Printer", add 60 to both the current Top and Left margin values, test-print, and adjust gradually (or add another 60 if still blank).</li>
+      <li><b>Uniform shift</b>: Measure the offset in millimeters (mm) with a ruler and adjust the Top and Left values under "Margins".</li>
+      <li><b>Change feed direction or print orientation (pick one)</b>:
+        <ol>
+          <li><b>Upside down</b>: Rotate the form 180 degrees before loading it into the printer.</li>
+          <li><b>Rotated 90 degrees</b>: Switch "Orientation" (Portrait / Landscape) in "Printer", or rotate the form 90 degrees when loading it.</li>
+        </ol>
+      </li>
+    </ol>
+    <figure>
+      <img class="winimg" src="images/print-backside.png" alt="Illustration of printing on the back side">
+      <figcaption class="TACenter">Printed on the back: flip the form over before feeding</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-blank.png" alt="Illustration of completely blank output">
+      <figcaption class="TACenter">Completely blank: add 60 to both Top and Left margins and test-print</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-offset.png" alt="Illustration of uniform offset">
+      <figcaption class="TACenter">Uniform shift: measure the offset in mm and adjust margins</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-upsidedown.png" alt="Illustration of upside-down printing">
+      <figcaption class="TACenter">Upside down: rotate the form 180 degrees and reprint</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-rotate90.png" alt="Illustration of 90-degree rotated printing">
+      <figcaption class="TACenter">Rotated 90 degrees: switch Portrait/Landscape or rotate the form 90 degrees</figcaption>
+    </figure>
+
+    <h2 id="printer">Part 3: Choosing a Printer</h2>
+    <ol>
+      <li><b>Single-sheet vs. continuous forms</b>: Single-sheet forms (such as deposit slips and checks) work with laser, inkjet, or dot-matrix printers. Continuous forms (such as continuous checks) require a dot-matrix printer with tractor feed; if using a standard printer without tractor feed, separate the sheets first before printing with a laser or inkjet printer.</li>
+      <li><b>Multi-part carbonless forms</b>: For thin paper (such as handwritten invoices), a dot-matrix printer is recommended. For thicker paper that does not jam easily, you can set the copy count in InfoRec to print all copies in one run.</li>
+      <li><b>Pre-numbered forms</b>: For single-sheet forms with serial numbers (such as checks), choose a printer that feeds with the printable side facing up so the print order matches the serial number sequence.</li>
+      <li><b>Form size</b>: Any paper form that physically fits through the printer can be printed on. If the print direction is 90 degrees off from the form's pre-printed text, simply switch the printer orientation to Landscape.</li>
+      <li><b>Needs and running cost</b>: Inkjet printers generally have lower color printing costs (continuous ink tank models are even more economical per page). For heavy print volumes, choose high-capacity toner (laser) or ink (inkjet) office models.</li>
+      <li><b>Multifunction copiers</b>: Their complex paper paths with multiple turns are prone to paper jams and lower efficiency, so they are less suitable for form printing.</li>
+    </ol>
+
+    <h2 id="troubleshoot">Part 4: Common Issues</h2>
+    <ol>
+      <li><b>No output or blank page fed through</b>: Verify that the right printer is selected (network printers must have their IP configured), update the printer driver, switch to a network connection (to avoid USB communication issues), and double-check the margin settings.</li>
+      <li><b>Paper size mismatch</b>:
+        <ol>
+          <li><b>OS printer settings</b>: Add a custom paper size in Windows printer settings. You can also install multiple driver instances for the same printer, each with its own default paper size or tray.</li>
+          <li><b>Physical printer settings</b>: Turn off automatic paper size detection on the printer.</li>
+        </ol>
+      </li>
+      <li><b>Paper jams</b>: Check whether the paper is too thin, damp, or curled, or whether the feed rollers are worn out.</li>
+      <li><b>Inconsistent position or skewed printing</b>: Make sure the paper guides are snug against the form, try feeding the form sideways, or inspect and service worn feed rollers.</li>
+      <li><b>Drift across multiple sheets (gradually scaling up or down)</b>: Usually caused by a mismatched document version or configuration. Verify that the document configuration's dimensions match the physical form; if they match, the form has been revised and needs to be rescanned and redesigned (see <a href="#revision">Part 1: Irregular Offset</a>).</li>
+    </ol>
+    <figure>
+      <img class="winimg" src="images/print-skew.png" alt="Illustration of skewed printing">
+      <figcaption class="TACenter">Skewed output: try feeding sideways or inspect the feed rollers</figcaption>
+    </figure>
+
+    <h2 id="videos">Part 5: Video Tutorials</h2>
+    <ol>
+      <li><a href="https://youtu.be/F9t7F4I0HGs" target="_blank" rel="noopener">Software Download and Installation</a></li>
+      <li><a href="https://youtu.be/6hd9FvsVEQ0" target="_blank" rel="noopener">Importing a Document and Print Alignment Test</a></li>
+    </ol>
+
+    <h2 id="contact">Part 6: Still Having Trouble?</h2>
+    <p>
+      If the issue persists after following the steps above, please ask in the community or contact <a href="../about.html">the developer</a>.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

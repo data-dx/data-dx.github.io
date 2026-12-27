@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Check Issuing Management | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Check Issuing Management</h1>
+    <hr />
+    <p>
+      Designed for checking-account staff at financial institutions to issue blank checkbooks, print account-specific check leaves, and track check number allocation and issue history across banks.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Tools &gt; Check Issuing Management</strong> (enabled when the required templates are downloaded and InfoRec is running a licensed version).</li>
+      <li><b>Prerequisites</b>: Use <a href="FormDocEx.html">Document Exchange</a> to download the 4 required templates (for example, Taiwan Business Bank: check leaf <code>ChkIssue_050_Leaf_1</code>, checkbook cover <code>ChkIssue_050_Cover_1</code>, blank pickup slip <code>ChkIssue_050_BlkReq_1</code>, and pickup slip <code>ChkIssue_050_ReqSlip_1</code>), then test-print each one from the main window to confirm alignment.</li>
+      <li><b>Select or create an account</b>: Pick an existing account from <strong>Account List</strong> at the bottom left, or type <strong>Account Number</strong> and <strong>Account Name</strong> directly (a new account is saved automatically when leaving the field). Click <strong>Clear Data</strong> before handling the next account, or select an account and click <strong>Delete Account</strong> to remove it.</li>
+      <li><b>Assign check number range</b>: Verify <strong>Issue Date</strong> (defaults to today), then enter <strong>Start Number</strong> (supports alphanumeric prefixes such as <code>AA0000001</code>) and <strong>Quantity</strong>. InfoRec calculates <strong>End Number</strong> automatically.</li>
+      <li><b>Select items and print</b>: Check the desired print items on the right and click <strong>Print</strong> (for alignment fine-tuning, see <a href="../use/print-layout.html">Print Layout Adjustment</a>).</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li><b>Issue history check</b>: Before printing checks, InfoRec checks the issue log automatically and warns you if any number in the range has already been issued, preventing duplicate allocation.</li>
+      <li><b>Saved per-account print options</b>: InfoRec remembers each account&rsquo;s previous check printing settings&mdash;such as <strong>Crossed Check</strong>, <strong>Not Negotiable</strong>, and <strong>Text Logo</strong>&mdash;so they can be reused or adjusted on the next issuance.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+    <ol>
+      <li><b>1. Check Printing</b>: Prints the account number, account name, or text logo onto blank check leaves. Check <strong>Print Checks</strong> (which automatically disables the binding options), confirm <strong>Crossed Check</strong>, <strong>Not Negotiable</strong>, <strong>Text Logo</strong>, and <strong>Sheets Printed</strong>, then click <strong>Print</strong>.</li>
+      <li><b>2. Binding and Pickup</b>: When issuing blank checkbooks, check <strong>Checkbook Cover</strong>, <strong>Blank Pickup Slip</strong>, or <strong>Pickup Slip</strong> as needed to print forms for checkbook binding and handover.</li>
+      <li><b>Custom layout</b>: When a specific account requires a custom layout or printed logo, enter the account number and click <strong>Edit Layout</strong> to create and fine-tune an account-specific design file. To revert to the standard template, enter the account number and click <strong>Delete Layout</strong>.</li>
+    </ol>
+
+    <figure id="FormChkIssue">
+      <img class="winimg" src="images/FormChkIssue.png" alt="Check Issuing Management window">
+      <figcaption class="TACenter">Check Issuing Management window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

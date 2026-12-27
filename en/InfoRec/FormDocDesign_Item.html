@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Content Design - Components | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Content Design - Components</h1>
+    <hr />
+    <p>
+      Adds or deletes printable components on a document and controls whether each component is printed.
+    </p>
+
+    <h2>Feature Details</h2>
+
+    <h3>Add Component</h3>
+    <ol>
+      <li><b>Component types</b>: Click an icon below, then click on the document canvas to place it.
+        <ol>
+          <li><b>Variable Text</b><img class="ir-inline-icon" src="images/FormDocDesign_Item_StrDB.png" alt="Variable Text icon">: Dynamically filled from entered data (e.g., date, amount).</li>
+          <li><b>Fixed Text</b><img class="ir-inline-icon" src="images/FormDocDesign_Item_Str.png" alt="Fixed Text icon">: Static text (e.g., "Non-negotiable").</li>
+          <li><b>Variable Image</b><img class="ir-inline-icon" src="images/FormDocDesign_Item_ImgDB.png" alt="Variable Image icon">: Dynamically replaced based on entered data (e.g., photo).</li>
+          <li><b>Fixed Image</b><img class="ir-inline-icon" src="images/FormDocDesign_Item_Img.png" alt="Fixed Image icon">: Static image (e.g., logo, line).</li>
+        </ol>
+      </li>
+      <li><b>Add Repeatedly</b>: When checked, clicking repeatedly on the document places multiple components of the same type continuously.</li>
+      <li><b>Group (Quantity / Spacing)</b>: Adds multiple components at once (such as boxes for an account number or amount) and assigns them to the same group for easier management.</li>
+    </ol>
+
+    <h3>Other Actions</h3>
+    <ol>
+      <li><b>Delete</b>: Deletes the currently selected component.</li>
+      <li><b>Clear All</b>: Removes all components from the document and resets component numbering.</li>
+      <li><b>Print</b>: Controls whether the currently selected component is printed.</li>
+    </ol>
+
+    <figure id="FormDocDesign_Item">
+      <img class="winimg" src="images/FormDocDesign_Item.png" alt="Document Content Design - Components">
+      <figcaption class="TACenter">Components</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

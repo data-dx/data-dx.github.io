@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Area Management | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Area Management</h1>
+    <hr />
+    <p>
+      Manage top-level document categories (areas). Grouping documents by area keeps data collection and form printing organized across any industry or operational domain.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Document &gt; <a href="FormDocInfo.html">Documents</a></strong>, then click the <strong>..</strong> button next to <strong>Area ID</strong>.</li>
+      <li>Add or edit: Click <strong>Add</strong> (or select an existing row), enter <strong>Area ID</strong> and <strong>Area Name</strong>, and click <strong>Save</strong>.</li>
+      <li>Delete: Select the area row to remove, click <strong>Delete</strong>, and confirm.</li>
+      <li>Configure dedicated tables: Select a saved area row, check or uncheck <strong>Use Dedicated Tables</strong>, and confirm.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+    <ol>
+      <li><b>Area ID</b>: A short identifier code for the area (for example, <code>TW-FIN</code> or <code>ISMS</code>).</li>
+      <li><b>Area Name</b>: The full display name of the area (for example, Taiwan Finance or Information Security Management System).</li>
+      <li><b>Use Dedicated Tables / Dedicated Tables</b>: Advanced storage option. When checked, the <strong>Dedicated Tables</strong> column displays &ldquo;&#x2714;&rdquo;, and document records for this area are stored in dedicated database tables instead of the shared table. Newly created areas must be saved before enabling this option. If unchecked later, existing dedicated tables and their data are preserved, but new records will no longer be written to them.</li>
+    </ol>
+
+    <figure id="FormArea">
+      <img class="winimg" src="images/FormArea.png" alt="Area Management window">
+      <figcaption class="TACenter">Area Management window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Input UI Design - Get Data | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Input UI Design - Get Data</h1>
+    <hr />
+    <p>
+      The "Get Data" tab lists lookup functions configured via the "Get Data" button above. When a code is entered in the main window, InfoRec automatically populates related fields from the database table (such as name and address), reducing repetitive typing and entry errors.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Input UI Design &gt; Get Data".</li>
+      <li>Create a query function: Click the "Get Data" button at the top to configure the table, search field, and target input fields. See <a href="FormQueryDesign.html">Get Data</a>.</li>
+      <li>Manage functions: Operate inside the "Assigned Functions" box.
+        <ol>
+          <li>Assign function: Select the code field in "Input Field List", select a table under "Table", then double-click the desired function in "Query Function" or drag it into "Assigned Functions".</li>
+          <li>Remove function: Double-click the function to remove it.</li>
+          <li>Reorder: Drag the function to change its execution order.</li>
+        </ol>
+      </li>
+      <li>Notes:
+        <ol>
+          <li>"Table" only lists tables that have query functions configured for the current document.</li>
+          <li>You can select multiple fields in "Input Field List" to add or remove functions for several fields at once.</li>
+          <li>For query functions targeting the Customer table (<code>CUSTOMER</code>), previewing or printing automatically writes the entered data back to the table: new codes are inserted, and existing codes are updated.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Features</h2>
+
+    <h3>Tables</h3>
+    <ol>
+      <li><b>CUSTOMER</b>: Contact/client records, maintained under "Data &gt; Customer".</li>
+      <li><b>DATA_OWNER</b>: Data Owners, maintained under "Common &gt; Data Owner".</li>
+      <li><b>ITEMS</b>: Item records, maintained under "Data &gt; Items".</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormUIDesign_DataQuery.png" alt="Input UI Design - Get Data tab">
+      <figcaption class="TACenter">Input UI Design - Get Data tab</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

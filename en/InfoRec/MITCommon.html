@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Common | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Common</h1>
+    <hr />
+    <p>
+      The "Common" menu gathers the features most frequently used in daily form-printing tasks, including downloading document configurations, managing basic profiles, configuring printers, and batch printing.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b><a href="FormDocEx.html">Document Exchange</a></b>: Download document configurations from the official website, or import and export configuration files to quickly obtain or share templates.</li>
+      <li><b><a href="FormDataOwner.html">Data Owner</a></b>: Manage basic details, contact persons, and bank accounts for the user or organization using the software, so they can be quickly referenced during printing.</li>
+      <li><b><a href="FormPrinter.html">Printer</a></b>: Specify the printer, paper tray, orientation, and margin fine-tuning for the current document.</li>
+      <li><b><a href="FormImportPrint.html">Import &amp; Print</a></b>: Import external data files to perform batch printing and save time on manual entry.</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

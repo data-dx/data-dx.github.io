@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Help | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Help</h1>
+    <hr />
+    <p>
+      If you run into questions or issues while using InfoRec, use this window to open the InfoRec website, contact the developer, or join the community groups.
+    </p>
+
+    <h2>Features</h2>
+    <ol>
+      <li><b>Developer</b>: Displays the project name (Information Record Labs).</li>
+      <li><b>Website</b>: Opens the <a href="https://www.inforec.dev/InfoRec/" target="_blank" rel="noopener">InfoRec website</a> for user guides, release updates, and the latest downloads.</li>
+      <li><b>Email</b>: Opens your default email client addressed to <a href="mailto:inforec.dev@gmail.com">inforec.dev@gmail.com</a> to contact the developer (pre-filled with an issue report template).</li>
+      <li><b>Telegram</b>: Opens public community groups for questions and discussion:
+        <ol>
+          <li><a href="https://t.me/InfoRec_dev" target="_blank" rel="noopener">t.me/InfoRec_dev</a>: InfoRec tips, usage sharing, and Q&amp;A.</li>
+          <li><a href="https://t.me/IRVault_APP" target="_blank" rel="noopener">t.me/IRVault_APP</a>: IRVault and InfoRec registration discussion.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormContactInfo.png" alt="Help window">
+      <figcaption class="TACenter">Help window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

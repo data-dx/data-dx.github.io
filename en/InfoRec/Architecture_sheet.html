@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Workspace | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Workspace</h1>
+    <hr />
+    <p>
+      The Workspace is located on the left side of the main window and contains 4 tabs. Start by selecting a document in the "Documents" tab (and a Data Owner if needed); all subsequent data entry, printing, and saving will apply to this selection.
+    </p>
+
+    <h2>Features</h2>
+    <h3>Documents</h3>
+    <p>
+      Select a "Source", then click the document you want to use, and select a <a href="FormDataOwner.html">Data Owner</a> if needed (the person or organization using the document, such as the account holder for a check). If the list is empty, import document configurations first via "Common &gt; <a href="FormDocEx.html">Document Exchange</a>".
+    </p>
+    <figure>
+      <img class="winimg" src="images/IR_tabDoc.png" alt="Documents tab">
+      <figcaption class="TACenter">Documents</figcaption>
+    </figure>
+
+    <h3>Customer</h3>
+    <p>
+      Stores external contacts for your documents, such as check payees or mail recipients, searchable by name keyword. Maintain these entries under "Data &gt; <a href="FormCustomer.html">Customer</a>".
+    </p>
+    <figure>
+      <img class="winimg" src="images/IR_tabCustomer.png" alt="Customer tab">
+      <figcaption class="TACenter">Customer</figcaption>
+    </figure>
+
+    <h3>Items</h3>
+    <p>
+      Stores frequently referenced items for data entry—such as currency codes, product names and unit prices, or account codes—which can be organized according to each document's purpose. Maintain these entries under "Data &gt; <a href="FormItems.html">Items</a>".
+    </p>
+    <figure>
+      <img class="winimg" src="images/IR_tabItems.png" alt="Items tab">
+      <figcaption class="TACenter">Items</figcaption>
+    </figure>
+
+    <h3>Print Log</h3>
+    <p>
+      Previously printed entries are kept here so you do not have to re-enter the same information.
+    </p>
+    <ol>
+      <li>Click a record to load its data into the Input Area, where you can edit and reprint it.</li>
+      <li>Use "Record Search" to find past records by field and keyword.</li>
+      <li>To delete unwanted records, double-click an entry or press Delete (hold Ctrl or Shift to select multiple entries).</li>
+      <li>When "Default" is checked under "Save Type", selecting a record automatically chooses "Update", so printing after editing overwrites the original record. To reuse an old record and save it as a new entry (for example, another request for the same person), select the record, switch "Save Type" to "Insert", and then edit; do not click the "Add" button above the Input Area, as it clears all fields.</li>
+      <li>When "Save Only" is checked under "Record Options", the "Print" button changes to "Save", storing the data without printing. You can also enter a name in "Group" to organize a batch of records together.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>Choose which columns appear in the table under <a href="FormDocRecShowSet.html">Record Display</a>.</li>
+      <li>To adjust column widths, click "Adjust Display Columns" above the table, drag or enter the desired widths, and click it again to save.</li>
+    </ol>
+    <figure>
+      <img class="winimg" src="images/IR_tabPrtRecord.png" alt="Print Log tab">
+      <figcaption class="TACenter">Print Log</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

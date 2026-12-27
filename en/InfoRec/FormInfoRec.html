@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Main Window | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Main Window</h1>
+    <hr />
+    <p>
+      The Main Window is where you perform daily data entry and document printing: choose a document in the "Workspace" on the left, fill in the fields and print in the "Input Area" on the right, and access all other features from the "Menu Bar" at the top.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>In the Workspace "Documents" tab, select a "Source".</li>
+      <li>Click the document you want to fill in or print.</li>
+      <li>Enter the required content in the Input Area, then click "Print".</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>If a printer has not been assigned to the document yet, configure it once under "Common &gt; <a href="FormPrinter.html">Printer</a>".</li>
+      <li>Press Enter to move to the next field. Turning off "Preview" lets you enter and print multiple documents continuously without using the mouse, improving efficiency.</li>
+    </ol>
+
+    <h2>Window Areas</h2>
+    <ol>
+      <li><b><a href="architecture_menu.html">Menu Bar</a></b>: Contains 6 menus—Common, Data, Document, Records, Tools, and Support—for all configuration and management features.</li>
+      <li><b><a href="Architecture_sheet.html">Workspace</a></b>: Select documents and Data Owners, browse Customer and Items reference lists, and recall previous Print Log entries for reuse.</li>
+      <li><b><a href="architecture_inputprint.html">Input Area</a></b>: Displays the document form so you can type directly into each field, then preview or print.</li>
+      <li><b>Resize Width</b>: Drag the divider between the Workspace and the Input Area to change the visible width of the Input Area.</li>
+      <li><b>Zoom</b>: In Document mode, adjust the visible area and display scale of the document for easier input.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/InfoRec.png" alt="Main Window">
+      <figcaption class="TACenter">Main Window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

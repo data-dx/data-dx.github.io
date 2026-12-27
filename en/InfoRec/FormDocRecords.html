@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Record Management | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Record Management</h1>
+    <hr />
+    <p>
+      Store key document content in a structured format so saved records can be queried, reported, and used to support operational decisions.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Records &gt; Document Records</strong>.</li>
+      <li><b>Prerequisites</b>:
+        <ol>
+          <li><b>Enable issue logging</b>: In <strong>Document &gt; <a href="FormDocInfo.html">Documents</a> &gt; Advanced Settings</strong>, check <strong>Document Issue Log</strong>.</li>
+          <li><b>Register document numbers</b>: In <strong>Records &gt; <a href="FormDocIssLog.html">Document Issue Log</a></strong>, register the start and end document numbers.</li>
+          <li><b>Configure saved fields</b>: In <strong>Document &gt; Input UI Design &gt; <a href="FormInfoRecSaveSet.html">Record Saving</a></strong>, specify which fields to save.</li>
+          <li><b>Configure record display</b>: In <strong>Document &gt; Input UI Design &gt; <a href="FormDocRecShowSet.html">Record Display</a></strong>, set the visible columns, order, and widths.</li>
+        </ol>
+      </li>
+      <li>Set conditions under <strong>Query Criteria</strong> and click <strong>Search</strong> to view matching entries in <strong>Record List</strong>. From there, you can export reports, batch-update statuses, or print payment receipts.</li>
+    </ol>
+
+    <h2>Feature Details</h2>
+
+    <h3>Query Criteria and Export</h3>
+    <ol>
+      <li><b>Query Criteria</b>: Search by <strong>Due Date</strong> (the date on the document, or maturity date for promissory notes), <strong>Print Date</strong> (the date the document was printed), or <strong>Document ID</strong> range, with optional filters for <strong>Customer ID</strong>, <strong>Notes</strong>, and <strong>Document Status</strong>.</li>
+      <li><b>Sort By and Export</b>: Click <strong>Export Excel</strong> (Excel does not need to be installed; the generated <code>.xlsx</code> file can also be opened in LibreOffice or other spreadsheet apps) or <strong>Export HTML</strong> to generate a report. Sorting by <strong>Due Date</strong> produces a daily summary report with daily subtotals; other sort options produce a standard detail list.</li>
+    </ol>
+
+    <h3>Change Status</h3>
+    <p>
+      Specify a query range (Due Date, Print Date, or Document ID), choose <strong>Old Status</strong> and <strong>New Status</strong>, and click <strong>Execute</strong> to batch-update records across the following 5 statuses:
+    </p>
+    <ol>
+      <li><b>Unused</b>: Numbers not yet printed, automatically assigned in sequence during printing.</li>
+      <li><b>Issued</b>: Printed and recorded; used as the basis for printing payment receipts.</li>
+      <li><b>Voided</b>: Numbers no longer in use (such as misprinted checks or unused invoices from a previous period).</li>
+      <li><b>Accepted</b>: Instruments that have been cleared or honored; once changed to this status, they no longer appear on payment receipts.</li>
+      <li><b>Lost</b>: Marks the document as lost.</li>
+    </ol>
+
+    <h3>Receipt</h3>
+    <ol>
+      <li>First download the payment receipt template (<code>TW-ADM_ACC_0000_1</code>) through <a href="FormDocEx.html">Document Exchange</a>.</li>
+      <li>Specify the <strong>Document ID</strong> range and click <strong>Print</strong> to print payment receipts for records with the <strong>Issued</strong> status.</li>
+    </ol>
+
+    <figure id="FormDocRecords">
+      <img class="winimg" src="images/FormDocRecords.png" alt="Document Record Management window">
+      <figcaption class="TACenter">Document Record Management window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

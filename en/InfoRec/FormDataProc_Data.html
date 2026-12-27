@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Data Processing Settings - Functions | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Data Processing Settings - Functions</h1>
+    <hr />
+    <p>
+      Functions convert data into the format required by your form before printing—such as splitting a date into year, month, and day, or converting a numeric amount into words.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: "Document &gt; Content Design &gt; Processing &gt; Functions".</li>
+      <li>Add a function: Select an item in "Data Items", choose String, Number, or Date under "Category", then double-click the desired function in "Type" or drag it directly into the "Assigned Functions" box.</li>
+      <li>Manage functions: Operate inside the "Assigned Functions" box.
+        <ol>
+          <li>Set parameters: If a function supports parameters, click it and enter the values.</li>
+          <li>Remove a function: Double-click the function to remove it.</li>
+          <li>Reorder: Drag a function to change the execution order.</li>
+        </ol>
+      </li>
+      <li>Notes:
+        <ol>
+          <li>You can multi-select items in "Data Items" to add or remove functions across multiple items at once. Editing parameters while multiple items are selected also applies the changes to all selected items.</li>
+          <li>The "Type" list displays functions using examples, such as "1000 → 1,000".</li>
+          <li>Amount-in-words functions only list options matching the current document's region by default. Check "All Areas" to show functions for other regions.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>Feature Details</h2>
+
+    <h3>String</h3>
+    <ol>
+      <li>
+        <b>Apply Text with Affix</b>: Prints the text as-is with optional text added before or after it.<br>
+        Parameters: "Prefix", "Suffix".
+      </li>
+      <li>
+        <b>Extract Substring</b>: Extracts characters from the beginning or end of the text.<br>
+        Parameters: "L to R", "R to L" (enter the number of characters to extract). When both are filled, the left portion is extracted first, and then the right portion is taken from that result.<br>
+        Example: Setting "R to L" to 4 prints "5678" for input "0912345678".
+      </li>
+      <li>
+        <b>Split by Character</b>: Places each character individually into a series of fields.<br>
+        Parameters: "Prefix", "Suffix".
+      </li>
+      <li>
+        <b>Split by Delimiter</b>: Splits the text by a specified delimiter and fills multiple fields in sequence.<br>
+        Parameter: "Delimiter".<br>
+        Example: Setting "Delimiter" to "-" splits "04-12345678" into "04" and "12345678".
+      </li>
+      <li>
+        <b>Split by Length</b>: Splits the text into fixed-length segments and fills multiple fields in sequence.<br>
+        Parameter: "Char Count".
+      </li>
+      <li>
+        <b>Single Choice (Mark)</b>: When a pre-printed form has multiple choices, prints a mark over the matching option based on the input (without printing the input text itself).<br>
+        Parameters:
+        <ol>
+          <li>"Symbol": The mark to print, such as "✓" (defaults to "○" if left blank).</li>
+          <li>
+            "Value Content":
+            <ol>
+              <li>Left blank: Uses the entered number to match the option by position.</li>
+              <li>Specific characters entered: Matches the last character of the input against the order of characters specified here.</li>
+            </ol>
+          </li>
+        </ol>
+        Examples:
+        <ol>
+          <li>Left blank: If a payment method has two options ("Cash, Check"), entering "2" prints the mark over "Check".</li>
+          <li>Specific characters entered: If an envelope has pre-printed administrative unit suffixes such as "縣, 市" (County, City), entering "縣市" in "Value Content" and typing "臺中市" (ending in "市", the 2nd character) prints the mark over "市".</li>
+        </ol>
+      </li>
+      <li>
+        <b>Remove Last Character (By Set)</b>: Prints the text while conditionally removing its last character.<br>
+        Parameter: "Target Range"
+        <ol>
+          <li>Left blank: Always removes the last character of the input.</li>
+          <li>Specific characters entered: Removes the last character only if it appears in the specified set.</li>
+        </ol>
+        Examples:
+        <ol>
+          <li>Left blank: Input "臺中市" prints as "臺中".</li>
+          <li>Specific characters entered: On an envelope with pre-printed "縣, 市", setting "Target Range" to "縣市" prints "臺中" for input "臺中市" (often paired with "Single Choice (Mark)" to print "○" over the pre-printed "市").</li>
+        </ol>
+      </li>
+      <li>
+        <b>Center Align with Padding</b>: Centers the text within a specified character length, with optional spacing or text inserted between characters and a suffix at the end.<br>
+        Parameters:
+        <ol>
+          <li>"Max Length": Total character capacity of the field; shorter input is padded with spaces on both sides to center it.</li>
+          <li>"Padding Char": Space or text inserted between each character.</li>
+          <li>"Suffix": Text appended at the end, such as an honorific or title.</li>
+        </ol>
+        Example: For a vertical envelope recipient field with "Max Length" set to 20, "Padding Char" left blank, and "Suffix" set to " 啟", input "王小明" is formatted as "王 小 明 啟" and centered in the field.
+      </li>
+    </ol>
+
+    <h3>Number</h3>
+    <ol>
+      <li>
+        <b>1000 → 1,000</b>: Adds thousands separators.<br>
+        Parameters: "Prefix", "Suffix", "Decimal Places".<br>
+        Example: With Prefix "NT$" and Suffix "-", "1000" prints as "NT$1,000-".
+      </li>
+      <li>
+        <b>1000 → 1 0 0 0</b>: Places digits one by one from left to right across multiple boxes, suitable for fields like bank account numbers.<br>
+        Parameters:
+        <ol>
+          <li>"Prefix": Entering "-" fills all empty boxes to the left with "-"; any other string or symbol is printed only once.</li>
+          <li>"Suffix": Printed directly after the digits.</li>
+        </ol>
+      </li>
+      <li>
+        <b>1000 → &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 0 0 0</b>: Places digits one by one from right to left across multiple boxes, suitable for monetary amounts.<br>
+        Parameters: "Prefix", "Suffix".<br>
+        Example: On a 5-box check amount field (ten-thousands to ones) with Prefix "$", "100" prints as "$ 1 0 0".
+      </li>
+      <li><b>1.23 → ONE AND 23/100 ONLY</b>: Converts a numeric amount into English words.</li>
+      <li><b>1.23 → 1 Yuan 2 Jiao 3 Fen (CN)</b>: Converts a numeric amount into Simplified Chinese currency format.</li>
+      <li><b>1234 → YI ER SAN SI (CN)</b>: Converts a number into Simplified Chinese formal financial characters, placed one character per box.</li>
+      <li><b>1.23 → 1 Yuan 2 Jiao 3 Fen (HK)</b>: Converts a numeric amount into Hong Kong Chinese currency format.</li>
+      <li><b>1234 → YI ER SAN SI (HK)</b>: Converts a number into Hong Kong Traditional Chinese formal financial characters, placed one character per box.</li>
+      <li><b>1.23 → 1 Yuan 2 Jiao 3 Fen (TW)</b>: Converts a numeric amount into Taiwan Chinese currency format.</li>
+      <li>
+        <b>1234 → YI ER SAN SI (TW)</b>: Converts a number into Taiwan Traditional Chinese formal financial characters, placed one character per box.<br>
+        Example: On a 5-box check amount field with Prefix "-", "100" prints as "- - 壹 零 零".
+      </li>
+      <li><b>123456 → 12 3 4 5 6 (Merge Unit, TW)</b>: Same as above, but merges digits at or above ten-thousand into the first box—useful for forms that provide only one box for ten-thousands and above.</li>
+      <li><b>1.23 → UN CON 23/100 EUROS</b>: Converts a numeric amount into Spanish words.</li>
+      <li>
+        <b>1.23 → Amount in words (by document region)</b>: Converts a numeric amount into words according to the region, currently supporting 38 countries/regions.<br>
+        Parameters:
+        <ol>
+          <li>"Prefix", "Suffix".</li>
+          <li>"Region code": e.g., "TW". Uses the document's region if left blank.</li>
+          <li>"Not amount (Y)": Enter "Y" to convert the number only, without currency unit words.</li>
+        </ol>
+      </li>
+      <li>
+        <b>Auto-index by Step</b>: When printing multiple copies of a document or label at once, generates sequential numbers starting from 1 with a specified step.<br>
+        Parameter: "Step Value" — the increment per copy (defaults to 1 if left blank; 1 produces 1, 2, 3; 2 produces 1, 3, 5).<br>
+        Example: For a shipment of 3 boxes printing 3 labels at once, assigning this function to the box number field with "Step Value" set to 1 (or blank) prints 1, 2, 3 across the 3 labels (paired with a total-box field set to "3", you can print "3-1", "3-2", "3-3").
+      </li>
+    </ol>
+
+    <h3>Date</h3>
+    <ol>
+      <li>
+        <b>Monthly View</b>: When printing multiple copies at once, increments the date by 1 month on each successive copy.<br>
+        Example: To print 24 monthly installment checks at once, assign this function to the check date field, check "Monthly" when printing, and set "Copies" to 24. Each check will advance by 1 month from the starting date.
+      </li>
+      <li>
+        <b>2024/7/20 → 2024-7-20</b>: Formats a Gregorian (AD) date with delimiters.<br>
+        Parameters: "Delimiter 1", "Delimiter 2". Placed between year, month, and day (e.g., "/" or "-"); defaults to "-" if left blank.
+      </li>
+      <li><b>2026/2/1 → 2026 2 1</b>: Splits a Gregorian (AD) date into separate year, month, and day values.</li>
+      <li>
+        <b>2026/2/1 → 115-2-1</b>: Converts a date to the Taiwan ROC calendar year and formats it with delimiters.<br>
+        Parameters: "Delimiter 1", "Delimiter 2". Placed between year, month, and day (e.g., "/" or "-"); defaults to "-" if left blank.
+      </li>
+      <li><b>2026/2/1 → 115 2 1</b>: Converts a date to the Taiwan ROC calendar year and splits it into separate year, month, and day values.</li>
+    </ol>
+
+    <figure>
+      <img class="winimg" src="images/FormDataProc_DataStr.png" alt="Data Processing Settings - Functions tab">
+      <figcaption class="TACenter">Data Processing Settings - Functions tab</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>

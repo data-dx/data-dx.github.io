@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Document Issue Log | InfoRec</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/redirect.js"></script>
+</head>
+
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>Document Issue Log</h1>
+    <hr />
+    <p>
+      For documents with pre-printed serial numbers (such as checks or invoices), register the issued number range in advance so each printed record is linked to its document number for easy lookup and tracking.
+    </p>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Location: <strong>Records &gt; Document Issue Log</strong> (<strong>Document Issue Log</strong> must first be enabled for the document in <a href="FormDocInfo.html">Document Management</a>).</li>
+      <li><b>Add</b>: Click <strong>Add</strong>, enter <strong>Start Number</strong> and <strong>Sheets</strong>, and InfoRec will calculate <strong>End Number</strong> automatically.</li>
+      <li><b>Register</b>: Click <strong>Register</strong> to create the range. InfoRec binds it to the document and data owner currently selected in the main window and displays it in <strong>Issue Log List</strong> below.</li>
+      <li><b>Delete</b>: Select an entry in <strong>Issue Log List</strong> and click <strong>Delete</strong>.</li>
+    </ol>
+    <p class="ir-note"><b>Notes:</b></p>
+    <ol>
+      <li>Supports pure numeric or alphanumeric serial numbers (such as check prefixes). Start and end numbers must have the same length; for example, to register numbers 1&ndash;100, enter <code>001</code> as the start number.</li>
+      <li>Documents without pre-printed serial numbers can also use custom sequential numbers for tracking.</li>
+      <li>Financial documents (such as checks) are tracked by bank account number; non-financial documents (such as invoices or custom-numbered forms) are tracked by <strong>Data Owner ID</strong>.</li>
+    </ol>
+
+    <figure id="FormDocIssLog">
+      <img class="winimg" src="images/FormDocIssLog.png" alt="Document Issue Log window">
+      <figcaption class="TACenter">Document Issue Log window</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
+</html>
