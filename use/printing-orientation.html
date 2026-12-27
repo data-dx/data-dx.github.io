@@ -1,89 +1,73 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
-
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>印表機操作說明｜InfoRec</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- 統一新版樣式 -->
   <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>印表機操作說明</h1>
+    <hr />
+    <p>
+      了解印表機的進紙方向、列印面與順序特性，可減少放錯紙張與套印偏位的情況（選購建議請參閱<a href="printselect.html">印表機選擇</a>）。
+    </p>
 
-  <h1>印表機操作說明</h1>
-  <hr>
+    <h2>了解印表機特性</h2>
+    <ol>
+      <li><b>列印尺寸</b>：印表機可支援的最大列印寬度與長度。</li>
+      <li><b>列印方向</b>：
+        <ol>
+          <li><b>直印（圖 1、圖 2）</b>：列印文字方向與文件原始印刷方向相同。</li>
+          <li><b>橫印（圖 3、圖 4）</b>：列印文字方向與文件原始印刷方向互相垂直（旋轉 90 度）。當文件寬度超過 A4 寬度（210 mm）但未超過 297 mm，或直印進紙容易歪斜時，可改用橫印。</li>
+        </ol>
+      </li>
+      <li><b>列印順序</b>：印表機為「先進先印」或「後進先印」，會影響多張套印時的放紙順序。</li>
+      <li><b>列印面</b>：對於含流水編號的文件（如支票），若需由編號小開始列印，建議選用「列印面朝上」的印表機（圖 1），操作較直覺。</li>
+    </ol>
 
-  <p class="ir-lead">
-    若您準備採購印表機，或需確認現有設備是否適合進行文件套印，
-    建議同時參考 <a href="printselect.html" target="content">印表機選擇</a>。
-  </p>
+    <h2>直印與橫印示意</h2>
 
-  <h2>一、了解印表機特性</h2>
-  <ol>
-    <li>
-      <strong>列印尺寸：</strong>
-      指印表機可支援的最大列印寬度與長度。
-    </li>
+    <figure>
+      <img src="images/PrintUse02.png" width="120" height="120" alt="直印示意">
+      <figcaption class="TACenter">圖 1・直印：列印方向與文件印刷字相同</figcaption>
+    </figure>
 
-    <li>
-      <strong>列印方向：</strong>
-      <ul>
-        <li>
-          <strong>直向（圖1、圖2）：</strong>
-          列印文字方向與文件原始印刷方向相同。
-        </li>
-        <li>
-          <strong>橫向（圖3、圖4）：</strong>
-          列印文字方向與文件原始印刷方向<strong>互相垂直</strong（旋轉 90 度）。
-          <ul>
-            <li>
-              當印表機僅支援 A4 寬度（210mm），但文件寬度超過 210mm、
-              且未超過 297mm 時，可透過橫向列印完成。
-            </li>
-            <li>
-              若文件於進紙過程中容易發生歪斜，亦可嘗試改為橫向列印改善。
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </li>
+    <figure>
+      <img src="images/PrintUse01.png" width="360" height="240" alt="直印放紙方式">
+      <figcaption class="TACenter">圖 2・投入紙張時，使列印方向與文件印刷字一致</figcaption>
+    </figure>
 
-    <li>
-      <strong>列印順序：</strong>
-      印表機的「先進先印」或「後進先印」設計，會影響套印時的邊界與順序設定。
-    </li>
+    <figure>
+      <img src="images/PrintUse04.png" width="120" height="120" alt="橫印示意">
+      <figcaption class="TACenter">圖 3・橫印：列印方向與文件印刷字垂直（90 度）</figcaption>
+    </figure>
 
-    <li>
-      <strong>列印面：</strong>
-      對於有流水編號的文件（如支票），
-      若需由編號小的文件開始列印，建議選用<strong>列印面朝上</strong>的印表機（圖1），
-      操作上較為直覺。
-    </li>
-  </ol>
+    <figure>
+      <img src="images/PrintUse03.png" width="360" height="240" alt="橫印放紙方式">
+      <figcaption class="TACenter">圖 4・投入紙張時，使列印方向與文件印刷字垂直（90 度）</figcaption>
+    </figure>
+  </main>
 
-  <h2>二、直印與橫印示意</h2>
-
-  <div class="ir-card p-3 mb-4 text-center">
-    <img src="images/PrintUse02.png" width="120" height="120" alt="直印示意">
-    <div class="mt-2">圖1・直印：列印方向與文件印刷字相同</div>
-  </div>
-
-  <div class="ir-card p-3 mb-4 text-center">
-    <img src="images/PrintUse01.png" width="360" height="240" alt="直印方式">
-    <div class="mt-2">圖2・投入紙張時，使列印方向與文件印刷字一致</div>
-  </div>
-
-  <div class="ir-card p-3 mb-4 text-center">
-    <img src="images/PrintUse04.png" width="120" height="120" alt="橫印示意">
-    <div class="mt-2">圖3・橫印：列印方向與文件印刷字垂直（90 度）</div>
-  </div>
-
-  <div class="ir-card p-3 mb-4 text-center">
-    <img src="images/PrintUse03.png" width="360" height="240" alt="橫印方式">
-    <div class="mt-2">圖4・投入紙張時，使列印方向與文件印刷字垂直（90 度）</div>
-  </div>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
