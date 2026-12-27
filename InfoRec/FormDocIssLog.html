@@ -1,56 +1,57 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>文件領用登錄｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>文件領用登錄｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-    <!-- 編輯日期：2026/7/21 -->
-  </head>
-
-  <body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
     <h1>文件領用登錄</h1>
     <hr />
-
+    <!-- 同 FormImportPrint.html 格式（ir-doc）；欄位與行為照 Src/3_info/FrmDocIssLog.dfm/.pas 與 Translations_zh-TW.ini [FormDocIssLog] -->
     <p>
-      供支票、發票或訂有編號的文件進行領用登錄，當文件紀錄存檔（列印）後，可依編號紀錄內容進行查詢。
+      文件本身有印刷編號（如支票、發票）時，可先登錄領用的編號區間，讓後續套印時將每筆紀錄與文件編號綁定，方便查詢與追蹤。
     </p>
 
-    <h2>文件編號</h2>
-    <ol class="ol-l1">
-      <li>有編號文件：如支票、發票等文件，本身有印刷唯一的編號。</li>
-      <li>無編號文件：請以自訂編號的方式對文件進行編號。</li>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「紀錄 &gt; 文件領用登錄」（該文件需先於<a href="FormDocInfo.html">文件資訊管理</a>設定文件領用登錄）。</li>
+      <li><b>新增</b>：按「新增」，輸入「文件起號」與「張數」，系統會自動推算「文件迄號」。</li>
+      <li><b>登錄</b>：按「登錄」完成建立，系統會以主視窗指定的文件及資料擁有者作為領用對象，並顯示於下方「文件領用一覽表」。</li>
+      <li><b>刪除</b>：在下方一覽表點選該筆紀錄後按「刪除」即可。</li>
+    </ol>
+    <p class="ir-note"><b>備註：</b></p>
+    <ol>
+      <li>支援純數字或英文字母加數字（如支票字軌），起訖編號位數須一致；例如要登錄 1～100 號，起號請輸入 <code>001</code>。</li>
+      <li>本身無印刷編號的文件，亦可自訂連續文件編號進行管理。</li>
     </ol>
 
-    <h2>領用登錄流程</h2>
-    <ol class="ol-l1">
-      <li>將領取的文件（如支票）先行編號登錄，使文件列印紀錄可依編號存檔。</li>
-      <li>
-        領用登錄：（以一本支票或發票為例）
-        <ul class="ul-l1">
-          <li>編號起號：輸入首張編號。</li>
-          <li>張數：一本的張數。</li>
-          <li>編號迄號：系統會自動推算出最後的文件編號。</li>
-        </ul>
-      </li>
-      <li>
-        登錄完成後，系統將依文件編號創建空白的紀錄，屬性預設為「未使用」。
-      </li>
-    </ol>
-
-    <figure>
-      <img
-        class="winimg"
-        src="images/FormDocIssLog.png"
-        alt="文件領用登錄管理視窗"
-      />
-      <figcaption>文件領用登錄管理視窗</figcaption>
+    <figure id="FormDocIssLog">
+      <img class="winimg" src="images/FormDocIssLog.png" alt="文件領用登錄視窗">
+      <figcaption class="TACenter">文件領用登錄視窗</figcaption>
     </figure>
-  </body>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>
