@@ -19,7 +19,7 @@
 
     <h2>文件改版</h2>
     <p>
-      只有部分項目位置不對時，通常是文件改版。小幅偏移可自行於「文件 &gt; <a href="../InfoRec/FormDocDesign.html">內容設計</a>」微調；改版較大或不便自行設定時，可依下列方式準備資料，請開發者協助建立新版設定檔：
+      列印結果出現「沒有規則的偏移」（部分準確、部分偏移）時，通常是文件改版。小幅偏移可自行於「文件 &gt; <a href="../InfoRec/FormDocDesign.html">內容設計</a>」微調；改版較大或不便自行設定時，可依下列方式準備資料，請開發者協助建立新版設定檔：
     </p>
     <ol>
       <li><b>掃描空白文件</b>：使用全新且完整的文件（例如支票含存根），以 300 DPI 掃描為 PNG 圖檔或 PDF。掃描時於背面墊一張大於文件的色紙並將文件置中，以利辨識邊緣與剪裁。</li>
@@ -27,6 +27,10 @@
       <li><b>附上填寫範例</b>：若為單位專用表格，請一併提供填寫範例，以利依需求設計欄位。</li>
       <li><b>提供給開發者</b>：將掃描檔、尺寸及填寫範例於社群提出或傳給<a href="../about.html">開發者</a>，完成設定後即可匯入使用。</li>
     </ol>
+    <figure>
+      <img class="winimg" src="images/print-irregular.png" alt="沒有規則的偏移（文件改版）示意">
+      <figcaption class="TACenter">沒有規則的偏移（通常為文件改版所致）</figcaption>
+    </figure>
 
     <h2>選擇印表機</h2>
     <ol>
@@ -43,27 +47,58 @@
       <li><b>進紙方向</b>：依印表機特性注意正反面、方向及進紙順序（直印與橫印方式請參閱<a href="printing-orientation.html">印表機操作說明</a>）。</li>
       <li><b>固定紙張</b>：文件須以檔板夾穩，無法固定時改用手動進紙匣或自製靠板。</li>
       <li><b>改用橫印</b>：文件寬度超過印表機寬度限制，或直印進紙容易歪斜時，將文件旋轉 90 度放入並改用橫印。</li>
-      <li><b>紙張大小不符</b>：調整印表機的紙張偵測，或於 Windows 印表機設定新增自訂紙張。</li>
+      <li><b>紙張大小不符</b>：調整印表機的紙張偵測，或於 Windows 印表機設定新增自訂紙張（若印表機有最小紙張限制，可設為大於等於最小限制，再以邊界調整整體位置；同台印表機亦可安裝多份驅動各自預設紙張或紙匣）。</li>
     </ol>
 
     <h2>整體位置調整</h2>
     <p>
-      於「常用 &gt; <a href="../InfoRec/FormPrinter.html">印表機</a>」調整。建議直接以原件試印；若以影本試印，影本的內容、大小與邊界須與原件 100% 一致，試印才有意義。
+      於「常用 &gt; <a href="../InfoRec/FormPrinter.html">印表機</a>」調整。請勿以 A4 紙試印，建議直接用單張現成原件（例如存款單）試印；若以影本試印，影本的內容、大小、裁切與邊界須與原件 100% 一致，試印才有意義。
     </p>
     <ol>
+      <li><b>印在背面</b>：將文件翻面後再送入印表機。</li>
+      <li><b>完全空白（沒印到表格內）</b>：於「印表機」將邊界上、左各加 60 試印，再逐步修正。</li>
       <li><b>整體偏移</b>：用尺量出偏移的公釐數（mm），修改「邊界」的上、左數值。</li>
-      <li><b>完全沒印到表格內</b>：邊界上、左各加 60 試印，再逐步修正。</li>
-      <li><b>轉了 90 度</b>：調整「列印方向」，或將文件轉 90 度放入印表機。</li>
-      <li><b>上下顛倒</b>：將文件轉 180 度放入印表機。</li>
+      <li><b>上下顛倒</b>：將文件旋轉 180 度後放入印表機。</li>
+      <li><b>轉了 90 度</b>：於「印表機」切換「列印方向」（直印／橫印），或將文件轉 90 度放入印表機。</li>
     </ol>
+    <figure>
+      <img class="winimg" src="images/print-backside.png" alt="印在背面示意">
+      <figcaption class="TACenter">印在背面：翻面後再送入印表機</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-blank.png" alt="完全空白示意">
+      <figcaption class="TACenter">完全空白：邊界上、左各加 60 試印</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-offset.png" alt="整體偏移示意">
+      <figcaption class="TACenter">整體偏移：量測偏移公釐數後調整邊界</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-upsidedown.png" alt="上下顛倒示意">
+      <figcaption class="TACenter">上下顛倒：文件旋轉 180 度後再印</figcaption>
+    </figure>
+    <figure>
+      <img class="winimg" src="images/print-rotate90.png" alt="轉了 90 度示意">
+      <figcaption class="TACenter">轉了 90 度：切換直印／橫印或將文件轉 90 度</figcaption>
+    </figure>
 
     <h2>常見問題排除</h2>
     <ol>
       <li><b>沒有印出或僅跳頁空白</b>：確認印表機選擇正確（網路印表機須先設好 IP）、更新印表機驅動程式、改採網路連線（避免 USB 連線異常），並重新確認邊界設定。</li>
       <li><b>夾紙</b>：檢查紙張是否過薄、潮濕或不平整，或進紙滾輪是否老化。</li>
-      <li><b>每次列印位置不同或歪斜</b>：確認紙張檔板已夾緊，可嘗試改用橫向進紙，或檢修磨損的進紙滾輪。</li>
+      <li><b>每次列印位置不同或斜一邊</b>：確認紙張檔板已夾緊，可嘗試改用橫向進紙，或檢修磨損的進紙滾輪。</li>
       <li><b>每張偏移量不同（逐漸放大或縮小）</b>：檢查文件底圖是否與紙本版本一致、長寬尺寸是否量測正確及底圖剪裁有無誤差，必要時於<a href="../InfoRec/FormDocInfo.html">文件管理</a>更新底圖或尺寸。</li>
       <li><b>連續式表格</b>：除裁切為單張套印外，亦可於 Windows 新增使用「自訂紙張」的印表機，並於「印表機」設定中選用該紙張名稱。</li>
+    </ol>
+    <figure>
+      <img class="winimg" src="images/print-skew.png" alt="列印斜一邊示意">
+      <figcaption class="TACenter">斜一邊：改用橫向進紙或檢修進紙滾輪</figcaption>
+    </figure>
+
+    <h2>操作教學影片</h2>
+    <ol>
+      <li><a href="https://youtu.be/F9t7F4I0HGs" target="_blank" rel="noopener">軟體下載及安裝</a></li>
+      <li><a href="https://youtu.be/6hd9FvsVEQ0" target="_blank" rel="noopener">文件引用及套印測試</a></li>
     </ol>
 
     <h2>仍無法正確列印</h2>
