@@ -1,253 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>系統架構說明｜InfoRec</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>系統架構｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
-
-  <style>
-    .ir-page figure {
-      display: flex;
-      flex-direction: column;
-      align-items: center;      /* 關鍵：讓內部的網頁圖表或圖片強制左右居中 */
-      justify-content: center;
-      width: 100%;
-      margin: 1.5rem auto;
-    }
-
-    /* 限制 Mermaid 的最大寬度，並確保在小螢幕時也能置中縮放 */
-    .mermaid {
-      width: 100%;
-      max-width: 800px;         /* 配合內容區美學的最佳寬度 */
-      display: flex;
-      justify-content: center;
-    }
-
-    /* 🎯 互動式超連結美學（直接覆蓋內建圖表樣式） */
-    .mermaid .clickable .label,
-    .mermaid .clickable .label span {
-      color: #4fc1ff !important;            /* 清晰的互動連結藍 */
-      text-decoration: underline !important; /* 畫上標準超連結底線 */
-      font-weight: bold;
-    }
-    
-    .architecture-list {
-      padding-left: 0;
-      list-style-position: inside;
-    }
-    .architecture-diagram-section {
-      width: 100%;
-      padding-left: 0;
-      list-style-type: none; /* 移除包覆圖表的圓點，維持視覺乾淨 */
-    }
-  </style>
-
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    
-    function initAndRun() {
-      mermaid.initialize({ 
-        startOnLoad: true,
-        theme: 'dark',               /* 圖表核心維持深色，確保跨主題清晰度 */
-        themeVariables: {
-          fontSize: '15px',
-          fontFamily: '"Microsoft JhengHei", sans-serif',
-          mainBkg: '#2d323f',         /* 方塊背景：深灰藍 */
-          nodeBorder: '#5c677d',      /* 方塊邊框：中灰藍 */
-          nodeTextColor: '#e2e8f0',   /* 方塊文字：柔白 */
-          lineColor: '#94a3b8',       /* 線條顏色：鋼鐵灰 */
-          textColor: '#e2e8f0'        /* 一般文字顏色 */
-        }
-      });
-      // 💡 關鍵防呆：強制主動去掃描網頁中的 pre.mermaid 並畫出來，避免生命週期錯過
-      mermaid.run();
-    }
-
-    // 確保網頁不論在哪種預覽環境下開好，都能主動出圖
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAndRun);
-    } else {
-      initAndRun();
-    }
-  </script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>系統架構</h1>
+    <hr />
+    <!-- 同 ir-doc 格式；對齊 FrmInfoRec 主視窗與六大功能選單 -->
+    <p>
+      InfoRec 是運作於 Windows 的資訊紀錄與文件套印管理工具，完整主視窗畫面與操作請見<a href="FormInfoRec.html">主視窗</a>。
+    </p>
 
-  <h1>系統架構說明</h1>
-  <hr>
+    <h2>主視窗區域</h2>
+    <ol>
+      <li><b><a href="architecture_menu.html">功能表</a></b>：位於視窗上方，依功能分為六大選單（常用、資料、文件、紀錄、工具、支援）。</li>
+      <li><b><a href="Architecture_sheet.html">工作頁</a></b>：位於視窗左側，包含常用文件、分類查詢、列印記錄等分頁，用於切換文件與檢視紀錄。</li>
+      <li><b><a href="architecture_inputprint.html">輸入區域</a></b>：位於視窗右側，顯示所選文件的填寫表單，提供資料輸入、存檔與套印。</li>
+    </ol>
 
-  <p>
-    InfoRec 軟體是運作於 Windows 作業系統下的一個資訊紀錄管理工具，亦提供文件套印、資訊管理等附加價值。
-  </p>
-
-  <p>
-    主視窗的畫面說明請見<a href="FormInfoRec.html">主視窗</a>。
-  </p>
-
-  <h2>互動式系統架構圖</h2>
-  
-  <ol class="ol-l1 architecture-list">
-    <li>
-      <strong>常用與資料架構</strong>
-      <ul class="ul-l1 architecture-diagram-section">
-        <li>
-          <figure id="diagram-common-data">
-            <pre class="mermaid" style="cursor: pointer;">
-                graph TD
-                    主控[資訊紀錄管理工具] --> 常用[常用]
-                    主控 --> 資料[資料]
-                    
-                    %% 【常用】分支
-                    常用 --> 文件交換1[文件交換]
-                    文件交換1 --> 資料擁有者1[資料擁有者]
-                    資料擁有者1 --> 印表機[印表機]
-                    印表機 --> 匯入套印[匯入套印]
-
-                    %% 【資料】分支
-                    資料 --> 資料擁有者2[資料擁有者]
-                    資料擁有者2 --> 客戶資料[客戶資料]
-                    客戶資料 --> 項目管理[項目管理]
-                    項目管理 --> 資料交換[資料交換]   
-
-                    %% 點擊智慧跳轉連結
-                    click 主控 href "FormInfoRec.html"
-                    click 常用 href "MITCommon.html" "常用管理說明"
-                    click 資料 href "MITdata.html" "資料管理說明"
-                    click 文件交換1 href "FormDocEx.html"
-                    click 資料擁有者1 href "FormDataOwner.html"
-                    click 印表機 href "FormPrinter.html"
-                    click 匯入套印 href "FormImportPrint.html"
-                    click 資料擁有者2 href "FormDataOwner.html"
-                    click 客戶資料 href "FormCustomer.html"
-                    click 項目管理 href "FormItems.html"
-                    click 資料交換 href "FormDocEx.html"
-            </pre>
-            <figcaption>資訊紀錄管理工具 - 核心架構圖（常用、資料）</figcaption>
-          </figure>
-        </li>
-      </ul>
-    </li>
-    
-    <li>
-      <strong>文件模組架構</strong>
-      <ul class="ul-l1 architecture-diagram-section">
-        <li>
-          <figure id="diagram-document">
-            <pre class="mermaid" style="cursor: pointer;">
-                graph TD
-                    主控[資訊紀錄管理工具] --> 文件[文件]
-
-                    %% 【文件】分支
-                    文件 --> 文件管理[文件管理]
-                    文件 --> 內容設計[內容設計]
-                    文件 --> 輸入管理設計[輸入管理設計]    
-                    文件 --> 建立副本[建立副本]
-
-                    文件管理 --> 領域管理[領域管理]
-                    領域管理 --> 文件來源[文件來源]
-                    文件來源 --> 文件類型[文件類型]
-
-                    內容設計 --> 資料配置[資料配置]
-                    資料配置 --> 資料處理[資料處理]
-
-                    輸入管理設計 --> 資料取得[資料取得]
-                    資料取得 --> 紀錄儲存[紀錄儲存]
-                    紀錄儲存 --> 紀錄顯示[紀錄顯示]
-                    紀錄顯示 --> 輸入版面[輸入版面]
-
-                    %% 點擊智慧跳轉連結
-                    click 主控 href "FormInfoRec.html"
-                    click 文件 href "MITDoc.html" "文件管理說明"
-                    click 文件管理 href "FormDocInfo.html"
-                    click 內容設計 href "FormDocDesign.html"
-                    click 輸入管理設計 href "FormUIDesign.html"
-                    click 建立副本 href "MICopyCreation.html"
-                    click 領域管理 href "FormArea.html"
-                    click 文件來源 href "FormDocSrc.html"
-                    click 文件類型 href "FormDocKind.html"
-                    click 資料配置 href "FormDataAlloc.html"
-                    click 資料處理 href "FormDataProc.html"
-                    click 資料取得 href "FormQueryDesign.html"
-                    click 紀錄儲存 href "FormInfoRecSaveSet.html"
-                    click 紀錄顯示 href "FormDocRecShowSet.html"
-                    click 輸入版面 href "FormLayout.html"
-            </pre>
-            <figcaption>資訊紀錄管理工具 - 核心架構圖（文件）</figcaption>
-          </figure>
-        </li>
-      </ul>
-    </li>
-
-    <li>
-      <strong>紀錄、工具與支援架構</strong>
-      <ul class="ul-l1 architecture-diagram-section">
-        <li>
-          <figure id="diagram-records-tools-support">
-            <pre class="mermaid" style="cursor: pointer;">
-                graph TD
-                    主控[資訊紀錄管理工具] --> 紀錄[紀錄]
-                    主控 --> 工具[工具]
-                    主控 --> 支援[支援]
-
-                    %% 【紀錄】分支
-                    紀錄 --> 文件領用登錄[文件領用登錄]
-                    文件領用登錄 --> 文件紀錄管理[文件紀錄管理]
-
-                    %% 【工具】分支
-                    工具 --> 偏好設定[偏好設定]
-                    偏好設定 --> 金融業支票核發[金融業支票核發]
-
-                    %% 【支援】分支
-                    支援 --> 授權與啟用[授權與啟用]
-                    授權與啟用 --> 軟體說明與協助[軟體說明與協助]
-                    軟體說明與協助 --> 網頁[網頁]       
-
-                    %% 點擊智慧跳轉連結
-                    click 主控 href "FormInfoRec.html"
-                    click 紀錄 href "MITRecords.html"
-                    click 文件領用登錄 href "FormDocIssLog.html"
-                    click 文件紀錄管理 href "FormDocRecords.html"
-
-                    click 工具 href "MITTool.html"
-                    click 偏好設定 href "FormPrefs.html"
-                    click 金融業支票核發 href "FormChkIssue.html"
-                    
-                    click 支援 href "MITSupport.html"
-                    click 授權與啟用 href "FormSignUp.html"
-                    click 軟體說明與協助 href "FormContactInfo.html"
-                    click 網頁 href "https://www.inforec.dev/"
-            </pre>
-            <figcaption>資訊紀錄管理工具 - 核心架構圖（紀錄、工具、支援）</figcaption>
-          </figure>
-        </li>
-      </ul>
-    </li>
-  </ol>
-
-  <footer id="footerBlock" class="ir-footer">©&nbsp;<span id="siteYear"></span>&nbsp;InfoRec 專案原創著作權人所有。</footer>
+    <h2>功能選單架構</h2>
+    <ol>
+      <li><b><a href="MITCommon.html">常用</a></b>：集中日常套印核心操作，包含<a href="FormDocEx.html">文件交換</a>、<a href="FormDataOwner.html">資料擁有者</a>、<a href="FormPrinter.html">印表機</a>、<a href="FormImportPrint.html">匯入套印</a>。</li>
+      <li><b><a href="MITdata.html">資料</a></b>：維護套印時引用的基礎資料，包含<a href="FormDataOwner.html">資料擁有者</a>、<a href="FormCustomer.html">客戶管理</a>、<a href="FormItems.html">項目管理</a>、<a href="FormDataEx.html">資料交換</a>。</li>
+      <li><b><a href="MITDoc.html">文件</a></b>：建立與設計文件設定檔，包含<a href="FormDocInfo.html">文件管理</a>（<a href="FormArea.html">領域</a>／<a href="FormDocSrc.html">來源</a>／<a href="FormDocKind.html">類型</a>）、<a href="FormDocDesign.html">內容設計</a>（<a href="FormDataAlloc.html">資料分配</a>／<a href="FormDataProc.html">資料處理</a>）、<a href="FormUIDesign.html">輸入介面設計</a>（<a href="FormQueryDesign.html">資料取得</a>／<a href="FormInfoRecSaveSet.html">紀錄儲存</a>／<a href="FormDocRecShowSet.html">紀錄顯示</a>／<a href="FormLayout.html">輸入版面</a>）、<a href="FormDocEx.html">文件交換</a>、<a href="MICopyCreation.html">建立副本</a>。</li>
+      <li><b><a href="MITRecords.html">紀錄</a></b>：管理具流水編號的文件歷史紀錄，包含<a href="FormDocIssLog.html">文件領用登錄</a>、<a href="FormDocRecords.html">文件記錄管理</a>。</li>
+      <li><b><a href="MITTool.html">工具</a></b>：系統設定與專用工具，包含<a href="FormPrefs.html">偏好設定</a>、<a href="FormChkIssue.html">金融業支票核發管理系統</a>。</li>
+      <li><b><a href="MITSupport.html">支援</a></b>：包含<a href="../license-activation-tw.html">註冊</a>、<a href="FormContactInfo.html">說明與協助</a>、<a href="home.html">網站</a>。</li>
+    </ol>
+  </main>
 
   <script>
-    (function() {
-      // 系統安全高度通知與動態防禦機制
-      function notifyHeight() {
-        if (window.parent && window.parent.postMessage) {
-          window.parent.postMessage({ frameHeight: document.body.scrollHeight }, '*');
-        }
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
       }
-      window.addEventListener('load', notifyHeight);
-      window.addEventListener('resize', notifyHeight);
-      
-      // 年份自動更新
-      var yearEl = document.getElementById('siteYear');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
     })();
   </script>
 </body>

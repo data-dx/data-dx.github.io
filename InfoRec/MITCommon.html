@@ -1,43 +1,51 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>常用功能｜InfoRec</title>
+  <title>常用｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>常用</h1>
+    <hr />
+    <!-- 同 MITSupport.html 格式（ir-doc）；項目名稱照 FrmInfoRec.dfm「常用」選單與 Translations_zh-TW.ini -->
+    <p>
+      「常用」選單集中日常套印作業最常使用的功能，包含下載設定檔、維護基本資料、設定印表機與批次套印。
+    </p>
 
-  <h1>常用功能</h1>
-  <hr>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b><a href="FormDocEx.html">文件交換</a></b>：從官網下載或以檔案匯入、匯出文件設定檔，快速取得各類表單設定。</li>
+      <li><b><a href="FormDataOwner.html">資料擁有者</a></b>：維護使用者或所屬單位的基本資料、聯絡人與金融帳號，於套印時快速引用。</li>
+      <li><b><a href="FormPrinter.html">印表機</a></b>：指定目前文件所使用的印表機、進紙匣、列印方向與邊界微調。</li>
+      <li><b><a href="FormImportPrint.html">匯入套印</a></b>：匯入外部資料檔案執行整批套印，節省逐筆輸入時間。</li>
+    </ol>
+    <p class="ir-note"><b>備註：</b></p>
+    <ol>
+      <li>「印表機」與「匯入套印」須先於主視窗選取文件才會啟用；「匯入套印」另須為已註冊版本。</li>
+    </ol>
+  </main>
 
-  <p class="ir-lead">
-    InfoRec 軟體（以下簡稱 InfoRec）的常用功能集合了日常套印工作的核心操作。使用者在此即可快速完成文件交換、管理主體資料、配置列印設備及執行整批套印，滿足多數日常作業流程。
-  </p>
-
-  <h2>一、 功能項目說明</h2>
-  <ol class="ol-l1">
-    <li>
-      <a href="FormDocEx.html">文件交換</a>：
-      可提供文件設定檔引用、匯出備份與分享。文件設定檔，就能讓系統支援該文件的資料輸入、資料處理、列印及後續資料分析相關運用，實現跨設備引用。
-    </li>
-    <li>
-      <a href="FormDataOwner.html">資料擁有者</a>：
-      管理文件填寫（輸入）者所管控的機關、公司、個人的基本資料及金融帳號（主要用於金融業的文件及表單作業），以便在套印時快速引用，提升輸入效率。
-    </li>
-    <li>
-      <a href="FormPrinter.html">印表機</a>：
-      指定文件於套印時所使用的實體印表機、紙匣、列印大小、方向及邊界設定，以確保文件、單據套印之精准度。
-    </li>
-    <li>
-      <a href="FormImportPrint.html">匯入套印</a>：
-      以匯入外部資料檔案的方式，進行資料的整批批次套印作業，大幅節省人工逐筆輸入的時間。
-    </li>
-  </ol>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>

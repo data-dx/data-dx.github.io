@@ -1,55 +1,51 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>紀錄｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>紀錄｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-  </head>
-
-  <body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
     <h1>紀錄</h1>
     <hr />
-
-    <p class="ir-lead">
-      文件必須要有編號（如支票、統一發票），如果文件本身沒有編號，也可以自訂編號。本功能套印後的資料可以保留並以文件編號進行管理，可供日後查詢或分析管理。
+    <!-- 同 MITSupport.html 格式（ir-doc）；項目名稱照 FrmInfoRec.dfm「紀錄」選單與 Translations_zh-TW.ini -->
+    <p>
+      「紀錄」選單用於管理具流水編號的文件（如支票、統一發票，或自訂編號），將套印後的資料依編號留存，供日後查詢、報表匯出與追蹤分析。
     </p>
 
-    <ol class="ol-l1">
-      <li>
-        <strong>前置作業</strong>
-        <ul class="ul-l1">
-          <li>
-            <a href="FormDocInfo.html" target="content">文件管理：</a>文件管理
-            &gt; 進階設定 &gt; 功能設定的「文件領用登錄」需要選取。
-          </li>
-          <li>
-            <a href="FormInfoRecSaveSet.html" target="content"
-              >文件紀錄儲存設定：</a
-            >設定文件上面的紀錄與資料表的對應關係。
-          </li>
-        </ul>
-      </li>
-
-      <li>
-        <strong>紀錄管理</strong>
-        <ul class="ul-l1">
-          <li>
-            <a href="FormDocIssLog.html" target="content">文件領用登錄：</a
-            >將文件編號進行登錄，當輸入文件資料時，系統依設定將輸入(套印)資料寫入指定的文件編號，有利於後續分析管理。
-          </li>
-          <li>
-            <a href="FormDocRecords.html" target="content">文件記錄管理：</a
-            >可對文件紀錄進行查詢分析、產生報表以、套印領款簽收單..等記錄管理作業。
-          </li>
-        </ul>
-      </li>
+    <h2>前置作業</h2>
+    <ol>
+      <li><b><a href="FormDocInfo.html">文件管理</a></b>：於「進階設定 &gt; 功能設定」勾選「文件領用登錄」。</li>
+      <li><b><a href="FormInfoRecSaveSet.html">紀錄儲存設計</a></b>：設定文件欄位與紀錄資料表的對應關係。</li>
     </ol>
-  </body>
+
+    <h2>功能說明</h2>
+    <ol>
+      <li><b><a href="FormDocIssLog.html">文件領用登錄</a></b>：登錄文件的起訖流水編號；套印時系統會自動依序帶入編號並寫入紀錄。</li>
+      <li><b><a href="FormDocRecords.html">文件記錄管理</a></b>：依日期或編號查詢歷史紀錄、匯出 Excel／HTML 報表、批次變更文件狀態及列印領款簽收回條。</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>

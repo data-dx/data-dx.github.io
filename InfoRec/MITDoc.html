@@ -1,122 +1,70 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>文件｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>文件｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-  </head>
-
-  <body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
     <h1>文件</h1>
     <hr />
-
+    <!-- 同 MITSupport.html 格式（ir-doc）；項目名稱照 FrmInfoRec.dfm「文件」選單與 Translations_zh-TW.ini -->
     <p>
-      管理、設計文件相關資訊，如文件基本資料、填寫紀錄（列印）內容的資料分配、資料處理、輸入介面、資料引用、資料儲存、紀錄顯示。
+      「文件」選單用於建立、設計與管理文件設定檔，涵蓋文件尺寸底圖、套印版面、資料處理與輸入介面規劃。
     </p>
 
-    <ol class="ol-l1">
-      <li>
-        <a href="FormDocInfo.html" target="content">文件管理</a>：
-        <ul class="ul-l1">
-          <li>
-            建立及管理文件的基本資料，如領域、來源、文件編號、文件大小、文件樣式、輸入介面模式，是否列印底圖。紀錄是否自動存成暫存檔、使用文件編號（格式化存檔）。
-          </li>
-          <li>
-            支援功能：
-            <ul class="ul-l2">
-              <li>
-                <a href="FormArea.html" target="content">領域管理</a
-                >：文件依不同的來源或特殊性質進行分類，如
-                TW-FIN（臺灣金融業）、ISMS（資訊安全管理制度）。
-              </li>
-              <li>
-                <a href="FormDocSrc.html" target="content">來源管理</a
-                >：來源為領域分支，例如金融業
-                700（中華郵政股份有限公司）、資訊管理制度 09（存取控制）。
-              </li>
-              <li>
-                <a href="FormDocKind.html" target="content">文件編號</a
-                >：依來源現有的文件編號，或指定自訂的文件編號，如金融業
-                01（支票）、資訊管理制度 409001（網路申請單）。
-              </li>
-            </ul>
-          </li>
-        </ul>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b><a href="FormDocInfo.html">文件管理</a></b>：建立及管理文件的基本資訊、紙張尺寸、底圖與進階選項。
+        <ol>
+          <li><b><a href="FormArea.html">領域管理</a></b>：依用途或產業將文件分類（如 <code>TW-FIN</code>、<code>ISMS</code>）。</li>
+          <li><b><a href="FormDocSrc.html">文件來源管理</a></b>：維護領域底下的發行單位或來源（如 <code>700</code> 中華郵政）。</li>
+          <li><b><a href="FormDocKind.html">文件類型管理</a></b>：維護來源底下的文件編號與類型（如 <code>01</code> 支票）。</li>
+        </ol>
       </li>
-
-      <li>
-        <a href="FormDocDesign.html" target="content">內容設計</a>：
-        <ul class="ul-l1">
-          <li>設定資料呈現在文件裡面的內容、字型、顏色、圖片位置等。</li>
-          <li>
-            支援功能：
-            <ul class="ul-l2">
-              <li>
-                <a href="FormDataAlloc.html" target="content">資料配置</a
-                >：將資料設定由誰取得、引用（完整的資料）或共享（部份資料）。
-              </li>
-              <li>
-                <a href="FormDataProc.html" target="content">資料處理</a
-                >：將資料進行分割或格式轉換處理。
-              </li>
-            </ul>
-          </li>
-        </ul>
+      <li><b><a href="FormDocDesign.html">內容設計</a></b>：設定文件上各套印項目的位置、字型、顏色與圖片。
+        <ol>
+          <li><b><a href="FormDataAlloc.html">資料分配</a></b>：設定輸入資料如何對應、引用或共享至各套印項目。</li>
+          <li><b><a href="FormDataProc.html">資料處理</a></b>：設定日期、數字、字串分割轉換與列印前自動排版規則。</li>
+        </ol>
       </li>
-
-      <li>
-        <a href="FormUIDesign.html" target="content">輸入管理設計</a>：
-        <ul class="ul-l1">
-          <li>設計資料輸入欄位及操作限制。</li>
-          <li>可增加非列印的查詢欄位（如依客戶代號查詢客戶資料）。</li>
-          <li>
-            支援功能：
-            <ul class="ul-l2">
-              <li>
-                <a href="FormQueryDesign.html" target="content">資料取得</a
-                >：引用其他資料表的資料，簡化輸入工作。可由代號或關鍵字查詢資料。
-              </li>
-              <li>
-                <a href="FormDocRecShowSet.html" target="content">紀錄顯示</a
-                >：決定主視窗的「列印紀錄」或文件紀錄管理的「紀錄一覽表」，顯示哪些紀錄中的項目。
-              </li>
-              <li>
-                <a href="FormInfoRecSaveSet.html" target="content">紀錄儲存</a
-                >：決定哪些紀錄項目要存檔，存入哪個紀錄欄位。
-              </li>
-              <li>
-                <a href="FormLayout.html" target="content">輸入版面</a
-                >：當文件紀錄內容超過 20
-                個項目時，自訂輸入版面，可以提升操作體驗。
-              </li>
-            </ul>
-          </li>
-        </ul>
+      <li><b><a href="FormUIDesign.html">輸入介面設計</a></b>：規劃輸入欄位的順序、限制、自動化運算與輔助查詢。
+        <ol>
+          <li><b><a href="FormQueryDesign.html">資料取得</a></b>：設定從客戶、項目等資料表查詢並帶入欄位。</li>
+          <li><b><a href="FormInfoRecSaveSet.html">紀錄儲存</a></b>：指定要保存的紀錄欄位與對應關係。</li>
+          <li><b><a href="FormDocRecShowSet.html">紀錄顯示</a></b>：設定主視窗「列印記錄」與文件記錄管理要顯示的欄位。</li>
+          <li><b><a href="FormLayout.html">輸入版面</a></b>：自訂輸入欄位的排列位置與寬度，提升多欄位文件的填寫體驗。</li>
+        </ol>
       </li>
-
-      <li>
-        <a href="FormDocEx.html" target="content">文件交換</a
-        >：管理文件設定檔的「匯入／匯出／轉製」功能。
-      </li>
-
-      <li>
-        <a href="MICopyCreation.html" target="content">建立副本</a>：
-        <ul class="ul-l1">
-          <li>
-            同一版本的文件，因為使用者的不同產生副本，以利於產生差異的套印內容。
-          </li>
-          <li>
-            例：同一家銀行的支票，不同帳號需列印不同名稱、商標圖案，此功能可以為每個帳號建立一份客製化的副本設定，除了名稱、商標外，其他的文件設計完全共享。
-          </li>
-        </ul>
-      </li>
+      <li><b><a href="FormDocEx.html">文件交換</a></b>：匯入、匯出或從官網下載文件設定檔。</li>
+      <li><b><a href="MICopyCreation.html">建立副本</a></b>：由既有文件產生客製化副本（例如同銀行不同帳號各自套印專屬商標與戶名），其餘設計完全共用。</li>
     </ol>
-  </body>
+    <p class="ir-note"><b>備註：</b></p>
+    <ol>
+      <li>「內容設計」「輸入介面設計」「建立副本」須先於主視窗選取文件才會啟用。</li>
+    </ol>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>

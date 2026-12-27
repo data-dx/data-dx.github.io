@@ -1,30 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>工具｜InfoRec</title>
   <link rel="stylesheet" href="../css/site.css">
-
   <script src="../js/redirect.js"></script>
-  <script src="../js/page-note.js"></script>
 </head>
 
-<body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
+    <h1>工具</h1>
+    <hr />
+    <!-- 同 MITSupport.html 格式（ir-doc）；項目名稱照 FrmInfoRec.dfm「工具」選單與 Translations_zh-TW.ini -->
+    <p>
+      「工具」選單提供系統介面偏好調整與專用管理工具。
+    </p>
 
-  <h1>工具</h1>
-  <hr>
+    <h2>功能說明</h2>
+    <ol>
+      <li><b><a href="FormPrefs.html">偏好設定</a></b>：調整語系、字型、介面風格（如暗色系）、數字格式與密碼登入等個人化設定。</li>
+      <li><b><a href="FormChkIssue.html">金融業支票核發管理系統</a></b>：供金融機構支票存款經辦人員處理空白支票簿核發、存戶專屬支票套印與領用紀錄追蹤。</li>
+    </ol>
+  </main>
 
-  <p class="ir-lead">軟體使用介面設定，以符合使用者習慣。</p>
-
-  <ol class="ol-l1">
-    <li>
-      <a href="FormPrefs.html" target="content">偏好設定：</a> 有關使用者操作介面呈現的語系、字型類別、字型大小、視窗大小及風格(如暗色系)等顯示相關設定。
-    </li>
-    <li>
-      <a href="FormChkIssue.html" target="content">金融業支票核發管理系統：</a> 金融業核發製作支票本，供支票存款客戶使用。
-    </li>
-  </ol>
-
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
 </body>
 </html>
