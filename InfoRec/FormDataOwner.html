@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>資料擁有者｜InfoRec</title>
-  <link rel="canonical" href="https://www.inforec.dev/InfoRec/?page=InfoRec/FormDataOwner.html" />
   <link rel="stylesheet" href="../css/site.css">
   <script src="../js/redirect.js"></script>
 </head>
@@ -13,41 +12,41 @@
   <main class="ir-page ir-doc">
     <h1>資料擁有者</h1>
     <hr />
-    <!-- 與 FormPrinter.html 同大綱（開頭 → 步驟 → 備註 → 功能說明 → 截圖）；分頁與欄位名稱照 InfoRec 繁中語言檔 [FormData_Owner]、[FormData_OwnerMsg] -->
+    <!-- 同 FormCustomer.html 格式（ir-doc）；分頁與欄位名稱照 Translations_zh-TW.ini [FormData_Owner] -->
     <p>
-      資料擁有者是使用文件的個人或公司（機關）。建立後，填寫文件時輸入代號，即可帶入名稱、統一編號、銀行帳號等相關資料。
+      「資料擁有者」指使用本軟體管理或套印文件的個人、公司或機關，本視窗用來管理其相關資料。
     </p>
 
+    <h2>使用方式</h2>
     <ol>
-      <li>開啟「常用 &gt; 資料擁有者」，按「新增」，輸入代號、名稱等資料，按「存檔」。</li>
-      <li>套印支票、存款單等金融文件時，於「銀行資料」選擇領域代號，輸入銀行代號及帳號，按「存檔」。</li>
+      <li>位置：「常用 &gt; 資料擁有者」。</li>
+      <li><b>新增／刪除</b>：按「新增」填寫相關資料後按「存檔」（編輯中不儲存可按「放棄」）；要移除資料則於下方一覽表選取後按「刪除」。</li>
+      <li><b>建立銀行帳號</b>：管理或套印金融機構相關文件（如支票、存款單）時，須為資料擁有者建立銀行資料。</li>
     </ol>
-    <p class="ir-note">
-      備註：
-    </p>
+    <p class="ir-note"><b>備註：</b></p>
     <ol>
       <li>須先建立資料擁有者，才能建立銀行帳號。</li>
-      <li>輸入銀行代號（例如 700）即帶出銀行名稱（中華郵政股份有限公司）。</li>
-      <li>刪除資料擁有者時，其文件領取與列印紀錄會一併刪除。</li>
+      <li>輸入銀行代號（例如 <code>700</code>）即自動帶出銀行名稱（中華郵政股份有限公司）。</li>
+      <li>刪除資料擁有者時，其文件領用與列印紀錄會一併刪除。</li>
     </ol>
 
     <h2>功能說明</h2>
     <ol>
-      <li>資料擁有者：文件使用者的基本資料。</li>
-      <li>聯絡人資料：文件使用者的承辦人，例如公司的會計。</li>
-      <li>銀行資料：用於文件內容處理及歷史資料的查詢分析。</li>
+      <li><b>資料擁有者</b>：代號與名稱為必填欄位，其餘如簡稱、別名、統編證號、電話、傳真與地址可視需要填寫。</li>
+      <li><b>聯絡人資料</b>：可填寫代表接洽或承辦事宜的聯絡人資料（例如會計人員）。</li>
+      <li><b>銀行資料</b>：管理資料擁有者的金融機構帳號，供支票、存款單等金融文件套印及歷史紀錄查詢使用。</li>
     </ol>
 
-    <figure>
-      <img class="winimg" src="images/FormDataOwner_User.png" alt="資料擁有者">
+    <figure id="FormDataOwner_User">
+      <img class="winimg" src="images/FormDataOwner_User.png" alt="資料擁有者管理－資料擁有者工作頁">
       <figcaption class="TACenter">資料擁有者</figcaption>
     </figure>
-    <figure>
-      <img class="winimg" src="images/FormDataOwner_Contact.png" alt="聯絡人資料">
+    <figure id="FormDataOwner_Contact">
+      <img class="winimg" src="images/FormDataOwner_Contact.png" alt="資料擁有者管理－聯絡人資料工作頁">
       <figcaption class="TACenter">聯絡人資料</figcaption>
     </figure>
-    <figure>
-      <img class="winimg" src="images/FormDataOwner_BankAccount.png" alt="銀行資料">
+    <figure id="FormDataOwner_BankAccount">
+      <img class="winimg" src="images/FormDataOwner_BankAccount.png" alt="資料擁有者管理－銀行資料工作頁">
       <figcaption class="TACenter">銀行資料</figcaption>
     </figure>
   </main>
