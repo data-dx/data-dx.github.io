@@ -1,69 +1,77 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>匯入套印｜InfoRec</title>
-    <link rel="stylesheet" href="../css/site.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>匯入套印｜InfoRec</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/redirect.js"></script>
+</head>
 
-    <script src="../js/redirect.js"></script>
-    <script src="../js/page-note.js"></script>
-    <!-- 2027-7-11 -->
-  </head>
-
-  <body class="ir-page">
+<body class="ir-content-body">
+  <main class="ir-page ir-doc">
     <h1>匯入套印</h1>
     <hr />
-
+    <!-- 同 FormDataEx.html 格式（ir-doc）；欄位與行為照 Src/2_prt/FrmImportPrt.dfm/.pas 與 Translations_zh-TW.ini [FormImportPrt] -->
     <p>
-      匯入套印適用於整批、大量套印作業，將匯入資料取代人工逐筆紀錄，可節省時間並降低錯誤率。
+      適用於大量批次套印，可從 <code>.xlsx</code>、<code>.tsv</code> 或 <code>.txt</code> 檔案匯入多筆已建好的資料，或調出先前「僅存檔」的記錄群組一次套印，省去逐筆輸入並降低錯誤率。
     </p>
 
-    <h2>注意事項：</h2>
-    <ol class="ol-l1">
-      <li>
-        文件需先進行單筆測試，以確保套印內容正確無誤及套印位置正確，才可以使用本功能。
-      </li>
-      <li>匯入筆數無上限，但請先測試 3~5 筆，確認無誤後，再進行大量套印。</li>
-      <li>
-        範例與匯入檔案提供 XLSX 及 .tsv（純文字檔）兩種格式，即使環境未安裝
-        Office 辦公軟體，仍可順利執行匯入套印功能。
-      </li>
+    <h2>使用方式</h2>
+    <ol>
+      <li>位置：「常用 &gt; 匯入套印」（需先於主視窗指定文件）。</li>
+      <li>先完成至少一筆單筆套印後，選擇「範例期間」按「範例」產生格式檔，依格式填妥要套印的多筆資料。</li>
+      <li>於「取得資料」按「匯入資料」載入檔案，或輸入「記錄群組」再按「查詢」調出已存檔資料。</li>
+      <li>確認下方列表與列印選項後，按「列印」開始套印。</li>
+    </ol>
+    <p class="ir-note"><b>備註：</b></p>
+    <ol>
+      <li>建議先以單筆套印確認內容與位置無誤，並作為範例檔的基準紀錄；第 1 次以 3～5 筆小量測試確認後，再進行大量套印。</li>
+      <li>匯入全程免安裝 Microsoft Excel，支援 <code>.xlsx</code>、<code>.tsv</code> 與 <code>.txt</code>（舊版 <code>.xls</code> 請先另存為 <code>.xlsx</code> 或 <code>.tsv</code>）。</li>
+      <li>範例檔固定存於程式目錄下的 <code>importFile\</code>（一律產出 <code>.tsv</code>；已安裝 Excel 時同步產出 <code>.xlsx</code> 並自動開啟）。</li>
     </ol>
 
-    <h2>操作說明：</h2>
-    <ol class="ol-l1">
-      <li>
-        範例：每種文件的匯入格式皆不相同，「範例」功能將提供正確的格式，並將您單筆套印已列印之紀錄作為範例供使用者參考。
+    <h2>功能說明</h2>
+    <ol>
+      <li><b>範例期間／範例</b>：依所選期間抓取既有紀錄與欄位，產生並更新該文件的匯入格式檔。</li>
+      <li><b>取得資料</b>：
+        <ol>
+          <li><b>匯入資料</b>：載入 <code>.xlsx</code>、<code>.tsv</code> 或 <code>.txt</code> 檔案。</li>
+          <li><b>記錄群組／查詢</b>：輸入「記錄群組」按「查詢」，調出於「主視窗 &gt; 列印記錄 &gt; 記錄處理 &gt; 僅存檔」已存檔的群組（留空查詢可列出全部）。</li>
+        </ol>
       </li>
-      <li>匯入資料：將您依循前述「範例」格式所輸入的資料，整批匯入資料庫。</li>
-      <li>
-        列印範圍：若您的印表機無法自動進紙，或者您欲逐張列印，可選擇單筆列印。
-      </li>
-      <li>
-        預覽列印：可先預覽再列印，但數量若過於龐大時，因系統需要產生大量的底圖，處理速度將會變慢；若經過數輪測試確認無誤後，即可取消勾選預覽列印，直接印出即可。
-      </li>
+      <li><b>狀態資訊</b>：顯示載入筆數、文件編號欄位及是否啟用領用登錄自動配號。</li>
+      <li><b>標籤起始格</b>：A4 標籤紙可指定從第幾格開始印，避免浪費已印過的標籤。</li>
+      <li><b>列印</b>：印表機無法自動進紙時可改選「單筆」。</li>
     </ol>
 
-    <figure>
-      <img
-        class="winimg"
-        src="images/FormImportPrint_UI.png"
-        alt="匯入套印管理視窗"
-      />
-      <figcaption>匯入套印管理視窗</figcaption>
+    <figure id="FormImportPrint_UI">
+      <img class="winimg" src="images/FormImportPrint_UI.png" alt="匯入套印視窗">
+      <figcaption class="TACenter">匯入套印視窗</figcaption>
     </figure>
 
-    <figure>
-      <img
-        class="winimg"
-        src="images/FormImportPrint_File.png"
-        alt="匯入檔案格式（範例）"
-      />
-      <figcaption>匯入檔案格式（範例）</figcaption>
+    <figure id="FormImportPrint_File">
+      <img class="winimg" src="images/FormImportPrint_File.png" alt="匯入檔案格式範例">
+      <figcaption class="TACenter">匯入檔案格式（範例）</figcaption>
     </figure>
-  </body>
+  </main>
+
+  <script>
+    (function () {
+      function postHeight() {
+        try {
+          var h = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          parent.postMessage({ type: 'inforec-iframe-height', height: h }, '*');
+        } catch (e) {}
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 300);
+      setTimeout(postHeight, 900);
+    })();
+  </script>
+</body>
 </html>
